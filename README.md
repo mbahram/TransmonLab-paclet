@@ -8,7 +8,14 @@ Transmon cQED simulation: pulse design, pulse sequences, parameter sweeps and Li
 
 ## Install
 
-Download the `.paclet` file from the latest release on this repository's Releases page, then in Wolfram Language:
+Install the latest release directly:
+
+```wolfram
+PacletInstall["https://wolfr.am/TransmonLab", ForceVersionInstall -> True]
+Needs["WolframQuantumComputation`TransmonLab`"]
+```
+
+Or download the `.paclet` file from this repository's Releases page, then:
 
 ```wolfram
 PacletInstall["/path/to/WolframQuantumComputation__TransmonLab-1.0.0.paclet"]
