@@ -1,0 +1,443 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     17107,        434]
+NotebookOptionsPosition[     10916,        310]
+NotebookOutlinePosition[     12009,        339]
+CellTagsIndexPosition[     11966,        336]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Readout & State Analysis", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell["\<\
+Analyze single-shot IQ data and infer qubit states. Bayesian state tomography \
+fits histogram blobs from IQ shots; ReadoutInference produces a posterior on \
+physical parameters such as measurement efficiency, photon number, and gate \
+fidelity. Visualization tools render Bloch vectors and IQ-derived states on \
+the Bloch sphere.\
+\>", "GuideAbstract",
+ CellID->38413307,ExpressionUUID->"4e9cf114-f998-4fb8-b79a-90c56564119f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["IQ Shot Analysis", "GuideFunctionsSubsection",
+ CellID->789354034,ExpressionUUID->"bfb29fd2-1746-4e5b-8c8d-a3a1bab48da7"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQAnalysis"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQAnalysis", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4d2c7255-91cc-4448-8aec-6a762634be5f"],
+ " \[LongDash] ",
+ "histogram fitting and Bayesian tomography from raw single-shot IQ data"
+}], "GuideText",
+ CellID->1622978094,ExpressionUUID->"b17cdd59-6ba9-4636-b17d-0dd2b4bac768"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQSyntheticData"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQSyntheticData", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "26b07954-a511-4fcc-b5bb-2a5f9e18f33b"],
+ " \[LongDash] ",
+ "physics-faithful synthetic IQ data generator for testing and calibration"
+}], "GuideText",
+ CellID->1447589432,ExpressionUUID->"2ba45ac6-812a-4992-802d-33be8dd1ab7c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ReadoutInference"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/ReadoutInference", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "a6754b2d-823c-42b2-bd81-0bdc6967755a"],
+ " \[LongDash] ",
+ "backward inference of efficiency, photon number, dephasing rates, and gate \
+fidelity from IQ data + TransmonSystem"
+}], "GuideText",
+ CellID->1721704083,ExpressionUUID->"ee72fdc1-64e9-4f76-a18a-8a6647b7d561"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Bloch Sphere Visualization", "GuideFunctionsSubsection",
+ CellID->1547916916,ExpressionUUID->"ba676f7f-f0b3-4f77-bbc9-c659b85740a3"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BlochVector"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BlochVector", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "bec3699d-6d64-43ee-83de-1df0eb6f979e"],
+ " \[LongDash] ",
+ "extract the Bloch vector {x, y, z} from a state vector or a 2x2 density \
+matrix"
+}], "GuideText",
+ CellID->2039591092,ExpressionUUID->"f2cf449d-4977-4277-88b1-14092adc072f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BlochSpherePlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BlochSpherePlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f5a54a1f-c665-4c24-9035-e7c1b95e4bc1"],
+ " \[LongDash] ",
+ "render points or vectors on a Bloch sphere with great-circle and axis \
+annotations"
+}], "GuideText",
+ CellID->420331958,ExpressionUUID->"e2ec98b2-3ff3-41f3-a621-46f8a6c28f4c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQBlochSpherePlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochSpherePlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "f7dbba5e-12c2-4523-8573-ce3d3d604148"],
+ " \[LongDash] ",
+ "Bloch sphere directly from an IQAnalysis result, with shot clouds projected \
+to the sphere"
+}], "GuideText",
+ CellID->1973060541,ExpressionUUID->"4dcb8c73-f612-453c-9713-fd3e4c8b51d0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQBlochVectorAround"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "95c9c7a9-6853-412e-a149-7499507ddbb9"],
+ " \[LongDash] ",
+ "ensemble Bloch vector with uncertainty extracted around an IQAnalysis fit"
+}], "GuideText",
+ CellID->810581828,ExpressionUUID->"f099cf7b-5ace-4012-ba5f-11d31f41fa74"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[ButtonBox["TransmonLab",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"GuideMoreAbout",
+ CellID->993269025,ExpressionUUID->"ddf388f1-a026-4845-b476-08f9c27b067d"],
+
+Cell[TextData[ButtonBox["Dispersive Readout",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/guide/DispersiveReadout"]], \
+"GuideMoreAbout",
+ CellID->791437883,ExpressionUUID->"29382a0d-5285-48b0-a7cd-d7b34b03174d"],
+
+Cell[TextData[ButtonBox["Continuous Measurement & Trajectories",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/guide/ContinuousMeasurement"]]\
+, "GuideMoreAbout",
+ CellID->1407121219,ExpressionUUID->"d97c3bf1-ac8a-4aa2-8068-75675e07fa31"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[TextData[ButtonBox["Krantz et al., A Quantum Engineer\[CloseCurlyQuote]s \
+Guide (arXiv:1904.06560)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/1904.06560"], None}]], "GuideRelatedLinks",
+ CellID->1304387619,ExpressionUUID->"619ecf38-a708-4e13-9a38-5e3e7594b47d"],
+
+Cell[TextData[ButtonBox["Gambetta et al., Protocols for optimal readout \
+(arXiv:0709.4264)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/0709.4264"], None}]], "GuideRelatedLinks",
+ CellID->574432246,ExpressionUUID->"cea7ca79-e16b-48dc-a492-4932ac80df62"],
+
+Cell[TextData[ButtonBox["Blais et al., Circuit Quantum Electrodynamics \
+(arXiv:2005.12667)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/2005.12667"], None}]], "GuideRelatedLinks",
+ CellID->633444251,ExpressionUUID->"69885b09-03ec-48c6-b082-2240ae46a790"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["\<\
+WolframQuantumComputation/TransmonLab/guide/ReadoutAndStateAnalysis\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"d010188d-ee88-4436-8441-e83d1f2da989"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["state tomography", "Keywords",
+ CellID->270011406,ExpressionUUID->"6e81a005-3a8e-4057-b72a-95034d38ebd3"],
+
+Cell["IQ analysis", "Keywords",
+ CellID->1195878507,ExpressionUUID->"d3df74d1-2379-4037-8406-c353e4bccd2a"],
+
+Cell["Bayesian tomography", "Keywords",
+ CellID->126088457,ExpressionUUID->"a4541ff2-6755-439d-99bd-ef3534c94558"],
+
+Cell["Bloch sphere", "Keywords",
+ CellID->293963970,ExpressionUUID->"9068cd5d-861f-42b2-a61d-8dad4c9427ef"],
+
+Cell["Bloch vector", "Keywords",
+ CellID->1401974738,ExpressionUUID->"de47c961-1a60-4e0c-b8a8-3e7466aa4702"],
+
+Cell["single-shot readout", "Keywords",
+ CellID->401496314,ExpressionUUID->"b65e0c0b-adad-44cc-859e-2b6ca11ded67"],
+
+Cell["blob fitting", "Keywords",
+ CellID->1119550536,ExpressionUUID->"d8bb5061-56cc-49c3-8cf1-a41596a6066e"],
+
+Cell["EM algorithm", "Keywords",
+ CellID->293961442,ExpressionUUID->"56cc98e3-1169-435a-9320-50b7eff00f26"],
+
+Cell["MLE", "Keywords",
+ CellID->835326177,ExpressionUUID->"7f62c2e9-de6b-4bfe-813d-4760c004497b"],
+
+Cell["readout fidelity", "Keywords",
+ CellID->139475536,ExpressionUUID->"bc908777-4c1d-4a63-b1ec-8e9f47bb38f3"],
+
+Cell["synthetic data", "Keywords",
+ CellID->1126329524,ExpressionUUID->"d9db947f-3138-4cd3-816e-ffaa630804ab"],
+
+Cell["calibration", "Keywords",
+ CellID->663641060,ExpressionUUID->"a4eda21c-ac70-4cd2-8604-6df4b4d01cee"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "ReadoutAndStateAnalysis", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "state tomography", "IQ analysis", "Bayesian tomography", "Bloch sphere",
+       "Bloch vector", "single-shot readout", "blob fitting", "EM algorithm", 
+      "MLE", "readout fidelity", "synthetic data", "calibration"}, "summary" -> 
+    "", "paclet" -> "WolframQuantumComputation/TransmonLab", "uri" -> 
+    "WolframQuantumComputation/TransmonLab/guide/ReadoutAndStateAnalysis", 
+    "type" -> "Guide", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 121, 1, 70, "GuideTitle",ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3",
+ CellID->942062912],
+Cell[700, 25, 439, 7, 70, "GuideAbstract",ExpressionUUID->"4e9cf114-f998-4fb8-b79a-90c56564119f",
+ CellID->38413307]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1176, 37, 109, 1, 70, "GuideFunctionsSection",ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774",
+ CellID->1866139230],
+Cell[CellGroupData[{
+Cell[1310, 42, 127, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"bfb29fd2-1746-4e5b-8c8d-a3a1bab48da7",
+ CellID->789354034],
+Cell[1440, 45, 578, 14, 70, "GuideText",ExpressionUUID->"b17cdd59-6ba9-4636-b17d-0dd2b4bac768",
+ CellID->1622978094],
+Cell[2021, 61, 590, 14, 70, "GuideText",ExpressionUUID->"2ba45ac6-812a-4992-802d-33be8dd1ab7c",
+ CellID->1447589432],
+Cell[2614, 77, 635, 15, 70, "GuideText",ExpressionUUID->"ee72fdc1-64e9-4f76-a18a-8a6647b7d561",
+ CellID->1721704083]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3286, 97, 138, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"ba676f7f-f0b3-4f77-bbc9-c659b85740a3",
+ CellID->1547916916],
+Cell[3427, 100, 590, 15, 70, "GuideText",ExpressionUUID->"f2cf449d-4977-4277-88b1-14092adc072f",
+ CellID->2039591092],
+Cell[4020, 117, 600, 15, 70, "GuideText",ExpressionUUID->"e2ec98b2-3ff3-41f3-a621-46f8a6c28f4c",
+ CellID->420331958],
+Cell[4623, 134, 613, 15, 70, "GuideText",ExpressionUUID->"4dcb8c73-f612-453c-9713-fd3e4c8b51d0",
+ CellID->1973060541],
+Cell[5239, 151, 598, 14, 70, "GuideText",ExpressionUUID->"f099cf7b-5ace-4012-ba5f-11d31f41fa74",
+ CellID->810581828]
+}, Open  ]]
+}, Open  ]],
+Cell[5864, 169, 118, 1, 70, "GuideTutorialsSection",ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8",
+ CellID->415694126],
+Cell[CellGroupData[{
+Cell[6007, 174, 189, 2, 70, "GuideMoreAboutSection",ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50",
+ CellID->23220180],
+Cell[6199, 178, 237, 5, 70, "GuideMoreAbout",ExpressionUUID->"ddf388f1-a026-4845-b476-08f9c27b067d",
+ CellID->993269025],
+Cell[6439, 185, 250, 5, 70, "GuideMoreAbout",ExpressionUUID->"29382a0d-5285-48b0-a7cd-d7b34b03174d",
+ CellID->791437883],
+Cell[6692, 192, 274, 5, 70, "GuideMoreAbout",ExpressionUUID->"d97c3bf1-ac8a-4aa2-8068-75675e07fa31",
+ CellID->1407121219]
+}, Open  ]],
+Cell[6981, 200, 124, 1, 70, "GuideRelatedLinksSection",ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049",
+ CellID->415694148],
+Cell[7108, 203, 296, 5, 70, "GuideRelatedLinks",ExpressionUUID->"619ecf38-a708-4e13-9a38-5e3e7594b47d",
+ CellID->1304387619],
+Cell[7407, 210, 281, 5, 70, "GuideRelatedLinks",ExpressionUUID->"cea7ca79-e16b-48dc-a492-4932ac80df62",
+ CellID->574432246],
+Cell[7691, 217, 282, 5, 70, "GuideRelatedLinks",ExpressionUUID->"69885b09-03ec-48c6-b082-2240ae46a790",
+ CellID->633444251],
+Cell[CellGroupData[{
+Cell[7998, 226, 110, 1, 70, "MetadataSection",ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2",
+ CellID->311882160],
+Cell[8111, 229, 476, 12, 70, "History",ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[8612, 245, 123, 1, 70, "CategorizationSection",ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b",
+ CellID->1122911449],
+Cell[8738, 248, 133, 2, 70, "Categorization",ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475",
+ CellID->686433507],
+Cell[8874, 252, 165, 2, 70, "Categorization",ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c",
+ CellID->605800465],
+Cell[9042, 256, 162, 2, 70, "Categorization",ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e",
+ CellID->468444828],
+Cell[9207, 260, 196, 4, 70, "Categorization",ExpressionUUID->"d010188d-ee88-4436-8441-e83d1f2da989",
+ CellID->1141877058]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[9440, 269, 111, 1, 70, "KeywordsSection",ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead",
+ CellID->1427428552],
+Cell[9554, 272, 111, 1, 70, "Keywords",ExpressionUUID->"6e81a005-3a8e-4057-b72a-95034d38ebd3",
+ CellID->270011406],
+Cell[9668, 275, 107, 1, 70, "Keywords",ExpressionUUID->"d3df74d1-2379-4037-8406-c353e4bccd2a",
+ CellID->1195878507],
+Cell[9778, 278, 114, 1, 70, "Keywords",ExpressionUUID->"a4541ff2-6755-439d-99bd-ef3534c94558",
+ CellID->126088457],
+Cell[9895, 281, 107, 1, 70, "Keywords",ExpressionUUID->"9068cd5d-861f-42b2-a61d-8dad4c9427ef",
+ CellID->293963970],
+Cell[10005, 284, 108, 1, 70, "Keywords",ExpressionUUID->"de47c961-1a60-4e0c-b8a8-3e7466aa4702",
+ CellID->1401974738],
+Cell[10116, 287, 114, 1, 70, "Keywords",ExpressionUUID->"b65e0c0b-adad-44cc-859e-2b6ca11ded67",
+ CellID->401496314],
+Cell[10233, 290, 108, 1, 70, "Keywords",ExpressionUUID->"d8bb5061-56cc-49c3-8cf1-a41596a6066e",
+ CellID->1119550536],
+Cell[10344, 293, 107, 1, 70, "Keywords",ExpressionUUID->"56cc98e3-1169-435a-9320-50b7eff00f26",
+ CellID->293961442],
+Cell[10454, 296, 98, 1, 70, "Keywords",ExpressionUUID->"7f62c2e9-de6b-4bfe-813d-4760c004497b",
+ CellID->835326177],
+Cell[10555, 299, 111, 1, 70, "Keywords",ExpressionUUID->"bc908777-4c1d-4a63-b1ec-8e9f47bb38f3",
+ CellID->139475536],
+Cell[10669, 302, 110, 1, 70, "Keywords",ExpressionUUID->"d9db947f-3138-4cd3-816e-ffaa630804ab",
+ CellID->1126329524],
+Cell[10782, 305, 106, 1, 70, "Keywords",ExpressionUUID->"a4eda21c-ac70-4cd2-8604-6df4b4d01cee",
+ CellID->663641060]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,1438 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     50681,       1429]
+NotebookOptionsPosition[     37906,       1150]
+NotebookOutlinePosition[     39136,       1185]
+CellTagsIndexPosition[     39056,       1180]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["IQBlochVectorAround", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"db0032e8-d556-4b77-b8a5-acc58ba779d0"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["IQBlochVectorAround"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["iq", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d76b980c-5843-47c3-8eb6-ee4ea3b6146a"],
+ "\[LineSeparator]",
+ "returns the per-component Bayesian posterior summary {Around[\
+\[LeftAngleBracket]\[Sigma]x\[RightAngleBracket], \[Delta]x], Around[\
+\[LeftAngleBracket]\[Sigma]y\[RightAngleBracket], \[Delta]y], Around[\
+\[LeftAngleBracket]\[Sigma]z\[RightAngleBracket], \[Delta]z]} for an \
+IQAnalysis object.",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"57670f48-8f24-4639-bbd2-f66669d4c343"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["IQBlochVectorAround"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   StyleBox["data", "TI"], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "27abe577-e67c-4d25-aef1-45b27049cc04"],
+ "\[LineSeparator]",
+ "runs IQAnalysis on raw IQ shot data (an Association with \"x\", \"y\", \
+\"z\" keys) and returns the same posterior summary.",
+ "\n",
+ Cell["   ", "ModInfo",ExpressionUUID->"2773fd05-adda-4b78-9f8a-0b5021116b3b"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["IQBlochVectorAround"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["arg", "TI"], ",", " ", 
+    StyleBox["opts", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "eee32745-b532-436e-89e1-42eeb14a41ae"],
+ "\[LineSeparator]",
+ "forwards options to IQAnalysis (e.g. \"SignConvention\", \
+\"CalibrationData\", \"DecodingMethod\")."
+}], "Usage",
+ CellID->38413307,ExpressionUUID->"2cd93aa1-cf72-448c-b7f5-04f4f14eb750"],
+
+Cell["\<\
+IQBlochVectorAround is a pure function: it does not store data.\
+\>", "Notes",
+ CellID->1798147401,ExpressionUUID->"7605572e-a791-4e63-be46-0070bcd7e6fd"],
+
+Cell["\<\
+The means are the posterior expectations of each Bloch component under the \
+constrained joint posterior P(r | data, |r| \[LessEqual] 1). The standard \
+deviations are the square roots of the posterior covariance diagonal.\
+\>", "Notes",
+ CellID->844681989,ExpressionUUID->"0b3bbde1-da33-4c11-91ff-e41359a72811"],
+
+Cell["\<\
+The same summary is exposed on an IQAnalysis object as the property \
+iq[\"BlochVectorAround\"]; the function form is a convenience accessor that \
+also accepts raw data.\
+\>", "Notes",
+ CellID->2073722686,ExpressionUUID->"b672bd8e-eaf6-467a-979b-7614f66e9cca"],
+
+Cell["\<\
+For the full posterior (samples, covariance, ellipsoid axes), use \
+iq[\"BlochCredibleRegion\"] or iq[\"BlochDistribution\"].\
+\>", "Notes",
+ CellID->1370450921,ExpressionUUID->"f7050e30-026c-4533-911b-2ae5caf80cdd"],
+
+Cell["\<\
+IQBlochVectorAround requires the three-basis tomography path. A single- or \
+two-basis input has no posterior over the Bloch ball; \
+iq[\"BlochVectorAround\"] returns Missing[\"InsufficientBases\"] in that case.\
+\>", "Notes",
+ CellID->1728409084,ExpressionUUID->"f852c064-efdd-40d7-8f53-f5f50f9c6c3c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQAnalysis"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQAnalysis", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "6b829e1b-5bf1-4791-85f7-df572cd0e9c2"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQBlochSpherePlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQBlochSpherePlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "72f5e0cb-511a-4a76-aac2-56a447514856"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQTrajectory"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQTrajectory", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "090c6a2d-367a-42a7-bcc1-873164f24a7c"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQPlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQPlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "44997429-f0f9-4b35-ac6f-4c91f22d06d6"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["IQSyntheticData"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/IQSyntheticData", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "378c9a57-4633-4032-987d-39e934157e4c"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BlochVector"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BlochVector", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "fc13bd24-d295-4044-b39e-d6bee81dc2be"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BlochSpherePlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BlochSpherePlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "1ced1f5e-f739-4814-bba7-26dcb50587c4"]
+}], "SeeAlso",
+ CellID->639866715,ExpressionUUID->"4b7a977a-cd76-4e8a-9690-8a1a9d27bcfd"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[TextData[ButtonBox["TransmonLabOverview",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/tutorial/TransmonLabOverview"]\
+], "Tutorials",
+ CellID->125422419,ExpressionUUID->"5d8cc8aa-e52b-4f9c-9c0b-1d5fc8417089"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["TransmonLab",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"InlineFormula",ExpressionUUID->"69d3aeee-e72b-451b-b84e-e89d01931f77"]], \
+"MoreAbout",
+ CellID->993269025,ExpressionUUID->"fce08045-11e1-4ba9-84de-074ed2f7e989"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`TransmonLab`\>\"", 
+  "]"}]], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+Posterior Bloch summary for a |+x\[RightAngleBracket] state, computed from an \
+IQAnalysis object:\
+\>", "ExampleText",
+ CellID->1440440268,ExpressionUUID->"a5de2bc0-6dbf-4c27-b42e-38eb81398f41"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"iq", " ", "=", " ", 
+   RowBox[{"IQAnalysis", "[", "\n", "   ", 
+    RowBox[{"IQSyntheticData", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1.0", ",", " ", "0.0", ",", " ", "0.0"}], "}"}], ",", " ", 
+      RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "1"}], ",", " ", "\n", 
+      "    ", 
+      RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1500"}]}], "]"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"IQBlochVectorAround", "[", "iq", "]"}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1885745508,ExpressionUUID->"37aa6c50-ada1-4815-b84a-f3ac7cc05585"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"0.964", "0.008"},
+     "Around"],
+    Around[0.9639112140996927, 0.008141635542910202]], ",", 
+   InterpretationBox[
+    TemplateBox[{"-0.056", "0.026"},
+     "Around"],
+    Around[-0.055603736757734314`, 0.025896859919379223`]], ",", 
+   InterpretationBox[
+    TemplateBox[{"-0.001", "0.027"},
+     "Around"],
+    Around[-0.0013289227731807887`, 0.026575534687292127`]]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->906972661,ExpressionUUID->"d1bdb889-ce63-4b3d-969d-452fcd968002"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "6b030306-68f2-4a04-b558-0a31609ceb29"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1014704891,ExpressionUUID->"3f76372f-a31a-41c7-9c7d-7000bab3114d"],
+
+Cell["\<\
+Pass raw IQ shot data directly: IQBlochVectorAround runs IQAnalysis \
+internally:\
+\>", "ExampleText",
+ CellID->1643162295,ExpressionUUID->"3dd39621-1019-4de4-ab01-2a896bda125b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "0.0", ",", " ", "1.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "5"}], ",", " ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1000"}]}], "]"}], "[", "\n", 
+   "  ", "\"\<MeasurementData\>\"", "]"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->466287952,ExpressionUUID->"d6bb02ae-3394-4dbc-9c6a-d77a7ca5a2ad"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"0.036", "0.032"},
+     "Around"],
+    Around[0.036241434954957484`, 0.03208605267005357]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.026", "0.032"},
+     "Around"],
+    Around[0.02617929338397292, 0.03195158606438853]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.976", "0.009"},
+     "Around"],
+    Around[0.9762486637618233, 0.009103337559257067]]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1219130955,ExpressionUUID->"1d5b7c74-ea44-480e-9092-ca2f207b5781"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "d24492ba-6b67-40b9-a43c-c2b851b34f98"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1231767977,ExpressionUUID->"82884f24-a4ea-4a09-8d54-06d567cd5075"],
+
+Cell["Access individual posterior components:", "ExampleText",
+ CellID->1022834448,ExpressionUUID->"a66dbbf3-ecaa-4bba-923e-969574013003"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"IQBlochVectorAround", "[", "iq", "]"}], "[", 
+  RowBox[{"[", "3", "]"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->2079083723,ExpressionUUID->"34655b36-e94f-4a33-a74a-5ae06bbd4b94"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TemplateBox[{"-0.001", "0.027"},
+   "Around"],
+  Around[-0.0013289227731807887`, 0.026575534687292127`]]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1647647956,ExpressionUUID->"c28d7f1d-1172-4c24-b5b1-0544fb71a36b"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[CellGroupData[{
+
+Cell["Around |0\[RightAngleBracket]", "ExampleSubsection",
+ CellID->236636333,ExpressionUUID->"5f9fc7c8-3879-4727-bbd2-06d43a602202"],
+
+Cell["\<\
+The ground state has posterior mean (0, 0, 1) within shot-noise tolerance:\
+\>", "ExampleText",
+ CellID->316971077,ExpressionUUID->"dddaa3cf-73ec-4979-897b-7e9277038eb4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "0.0", ",", " ", "1.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "21"}], ",", " ", "\n", 
+     "   ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1500"}]}], "]"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1940059632,ExpressionUUID->"0979e37c-bc47-40c5-905b-3acf715d6519"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"-0.001", "0.027"},
+     "Around"],
+    Around[-0.0014004894260837939`, 0.026929449003984647`]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.007", "0.027"},
+     "Around"],
+    Around[0.006959924674448618, 0.026503250173041438`]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.951", "0.008"},
+     "Around"],
+    Around[0.9511023802793835, 0.00827505659794617]]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->607069022,ExpressionUUID->"a9d5d68b-f170-44cc-beef-87f69242948e"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Around |1\[RightAngleBracket]", "ExampleSubsection",
+ CellID->778033887,ExpressionUUID->"349b0e45-eb15-4300-8d97-9f6168c01fe6"],
+
+Cell["The excited state has posterior mean (0, 0, -1):", "ExampleText",
+ CellID->584888712,ExpressionUUID->"3059c0b8-0feb-49e8-b08a-3a74cba98d3c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "0.0", ",", " ", 
+       RowBox[{"-", "1.0"}]}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "22"}], ",", " ", "\n", 
+     "   ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1500"}]}], "]"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->122181400,ExpressionUUID->"6c12b302-dbc8-436f-8230-c44b947d3573"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"0.002", "0.027"},
+     "Around"],
+    Around[0.002185895070599442, 0.02702351857904322]], ",", 
+   InterpretationBox[
+    TemplateBox[{"-0.010", "0.026"},
+     "Around"],
+    Around[-0.00961823338609073, 0.026312140479196156`]], ",", 
+   InterpretationBox[
+    TemplateBox[{"-0.966", "0.009"},
+     "Around"],
+    Around[-0.9656623568739111, 0.008700808504399273]]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->697178203,ExpressionUUID->"57d9a26e-d286-4a71-a276-eb83771ec7e9"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Around a custom target", "ExampleSubsection",
+ CellID->2137773191,ExpressionUUID->"2397e48e-f6a7-406e-b6e7-1f25d0b9b90b"],
+
+Cell["\<\
+For a generic state (e.g. the equatorial state at azimuth \[Pi]/4), the \
+posterior mean recovers the prepared Bloch vector:\
+\>", "ExampleText",
+ CellID->309654430,ExpressionUUID->"4d6ea14a-a0e2-4965-a778-c88c8b91019d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Cos", "[", 
+        RowBox[{"Pi", "/", "4"}], "]"}], ",", " ", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"Pi", "/", "4"}], "]"}], ",", " ", "0.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "23"}], ",", " ", "\n", 
+     "   ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1500"}]}], "]"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->705999891,ExpressionUUID->"c6710bfc-a5a8-4df5-b586-7263c7940637"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"0.669", "0.018"},
+     "Around"],
+    Around[0.6694967148192235, 0.01822946277384627]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.702", "0.018"},
+     "Around"],
+    Around[0.7016525972708686, 0.01795957802403069]], ",", 
+   InterpretationBox[
+    TemplateBox[{"-0.004", "0.026"},
+     "Around"],
+    Around[-0.003906809364434282, 0.02621755363378346]]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1529790625,ExpressionUUID->"2194364a-c972-419d-be7f-3abc01f16c9d"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell["\<\
+IQBlochVectorAround works from a partial measurement basis only if all three \
+bases are present. IQAnalysis must run the full tomography path. With only x \
+and y bases, the posterior is undefined:\
+\>", "ExampleText",
+ CellID->1835215168,ExpressionUUID->"998fc26a-91fb-4729-bb5d-d116e062b81c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1.0", ",", " ", "0.0", ",", " ", "0.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "24"}], ",", " ", "\n", 
+     "   ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1000"}], ",", " ", 
+     RowBox[{"\"\<Bases\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<x\>\"", ",", " ", "\"\<y\>\""}], "}"}]}]}], "]"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->672101769,ExpressionUUID->"e8677233-cc8b-4939-88ee-35582ef36290"],
+
+Cell[BoxData[
+ RowBox[{"Missing", "[", "\<\"InsufficientBases\"\>", "]"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1448509852,ExpressionUUID->"90bfa890-bedb-4f33-9770-12b08e188f19"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell["\<\
+Posterior Bloch summaries are the natural starting point for process \
+tomography: collect IQBlochVectorAround for many input states and fit the \
+channel that maps input to output Bloch vectors:\
+\>", "ExampleText",
+ CellID->1266982074,ExpressionUUID->"b96d56dd-d876-43eb-ae2d-bedc1359622d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"IQBlochVectorAround", "[", "\n", "  ", 
+    RowBox[{"IQAnalysis", "[", "\n", "   ", 
+     RowBox[{"IQSyntheticData", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Sin", "[", "\[Theta]", "]"}], ",", " ", "0.0", ",", " ", 
+         RowBox[{"Cos", "[", "\[Theta]", "]"}]}], "}"}], ",", " ", "\n", 
+       "    ", 
+       RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", 
+        RowBox[{"25", " ", "+", " ", "i"}]}], ",", " ", 
+       RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1000"}]}], "]"}], "]"}], 
+    "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\[Theta]", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", 
+       RowBox[{"Pi", "/", "2"}], ",", " ", "\n", "   ", "Pi"}], "}"}]}], 
+    "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", " ", "1"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->970884424,ExpressionUUID->"c4f7fddc-7845-4e12-8d36-b88fb96cad15"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{
+      InterpretationBox[
+       TemplateBox[{"-0.052", "0.032"},
+        "Around"],
+       Around[-0.05179666890835672, 0.03203884839230369]], ",", 
+      InterpretationBox[
+       TemplateBox[{"-0.001", "0.032"},
+        "Around"],
+       Around[-0.0010817807704173702`, 0.03237185032086642]], ",", 
+      InterpretationBox[
+       TemplateBox[{"0.942", "0.012"},
+        "Around"],
+       Around[0.9422722146071719, 0.011991121879853664`]]}], "}"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{
+      InterpretationBox[
+       TemplateBox[{"0.968", "0.008"},
+        "Around"],
+       Around[0.96767175125071, 0.008302067522768124]], ",", 
+      InterpretationBox[
+       TemplateBox[{"0.065", "0.032"},
+        "Around"],
+       Around[0.06507762568677251, 0.03244239030752111]], ",", 
+      InterpretationBox[
+       TemplateBox[{"-0.031", "0.033"},
+        "Around"],
+       Around[-0.030796824666264253`, 0.032679015765092856`]]}], "}"}], "}"}],
+    ",", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{
+      InterpretationBox[
+       TemplateBox[{"-0.031", "0.033"},
+        "Around"],
+       Around[-0.031178620136921666`, 0.03263249864195913]], ",", 
+      InterpretationBox[
+       TemplateBox[{"0.018", "0.032"},
+        "Around"],
+       Around[0.017899064762716604`, 0.03216839789994258]], ",", 
+      InterpretationBox[
+       TemplateBox[{"-0.971", "0.010"},
+        "Around"],
+       Around[-0.9712926504270605, 0.010108091040688216`]]}], "}"}], "}"}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->916113430,ExpressionUUID->"48f02b08-4268-4f5a-8e35-afa075d95ca2"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell["\<\
+IQBlochVectorAround[iq] is exactly the property accessor \
+iq[\"BlochVectorAround\"]:\
+\>", "ExampleText",
+ CellID->438421512,ExpressionUUID->"5315838b-bf29-48a0-9ead-838d9058c687"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"IQBlochVectorAround", "[", "iq", "]"}], " ", "===", " ", 
+  RowBox[{"iq", "[", "\"\<BlochVectorAround\>\"", "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1222207036,ExpressionUUID->"add27cb0-577b-40f0-8e5c-e470033b423a"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1502557250,ExpressionUUID->"1b668ceb-f4f0-411f-ba36-f3b4ffa6e568"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "9c6badc3-63bb-47d6-a6dc-3fe091045d8c"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->8122978,ExpressionUUID->"cf6cd2d1-00f2-45b7-8b39-874b71de5036"],
+
+Cell["\<\
+The Around[] component standard deviations equal \
+Sqrt[Diagonal[iq[\"BlochCredibleRegion\"][\"Covariance\"]]]:\
+\>", "ExampleText",
+ CellID->395161749,ExpressionUUID->"23d69f28-8055-45aa-9ed3-bf51b1d0e9a3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"IQBlochVectorAround", "[", "iq", "]"}], "[", 
+    RowBox[{"[", 
+     RowBox[{"All", ",", " ", "2"}], "]"}], "]"}], ",", " ", "\n", " ", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{"Diagonal", "[", 
+     RowBox[{
+      RowBox[{"iq", "[", "\"\<BlochCredibleRegion\>\"", "]"}], 
+      "[", "\"\<Covariance\>\"", "]"}], "]"}], "]"}]}], "}"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->748746049,ExpressionUUID->"a3b6b5bd-b92a-48ac-b6d6-676407bff0ce"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+    "0.008141635542910202`", ",", "0.025896859919379223`", ",", 
+     "0.026575534687292127`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "0.008141635542910202`", ",", "0.025896859919379223`", ",", 
+     "0.026575534687292127`"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1720093408,ExpressionUUID->"9b174610-ea19-41aa-97f0-82d933363876"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell["\<\
+IQBlochVectorAround on a single-basis IQAnalysis returns \
+Missing[\"InsufficientBases\"]; full state tomography requires three bases:\
+\>", "ExampleText",
+ CellID->1872846089,ExpressionUUID->"79855fae-9066-404e-8ea1-883810ff764f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "0.0", ",", " ", "1.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "26"}], ",", " ", "\n", 
+     "   ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "1000"}], ",", " ", 
+     RowBox[{"\"\<Bases\>\"", " ", "->", " ", 
+      RowBox[{"{", "\"\<z\>\"", "}"}]}]}], "]"}], "]"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1215203386,ExpressionUUID->"dd3d3b33-8ce9-4ebc-b685-11870e50cdb5"],
+
+Cell[BoxData[
+ RowBox[{"Missing", "[", "\<\"InsufficientBases\"\>", "]"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->682158918,ExpressionUUID->"604fcf8d-fd82-43fc-b039-e641529ab293"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "28597272-abcd-48ff-aa93-d9b1b22dbd7a"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->308994375,ExpressionUUID->"33dc2696-8059-4d5d-bc8a-8ca6da2df58f"],
+
+Cell["\<\
+With very few shots, the posterior is broad; the Around[] standard deviations \
+become large, signaling unreliable inference. Use more shots for tighter \
+credible regions:\
+\>", "ExampleText",
+ CellID->1352252598,ExpressionUUID->"3fc23339-788d-4583-a510-c958eb5893fe"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"IQBlochVectorAround", "[", "\n", " ", 
+  RowBox[{"IQAnalysis", "[", "\n", "  ", 
+   RowBox[{"IQSyntheticData", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1.0", ",", " ", "0.0", ",", " ", "0.0"}], "}"}], ",", " ", 
+     RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "27"}], ",", " ", 
+     RowBox[{"\"\<NShots\>\"", " ", "->", " ", "60"}]}], "]"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1398118594,ExpressionUUID->"1a49afd3-7410-40c2-97c2-a39826b514e2"],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"IQAnalysis", "::", "nonphysical"}], "MessageName"], 
+  RowBox[{":", " "}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "Linear", " ", "inversion", " ", "Bloch", " ", "vector", " ", "has"}], 
+    " ", "|", "R", "|"}], " ", "=", " "}], 
+  TagBox[
+   InterpretationBox[
+    StyleBox["\<\"1.014\"\>",
+     ShowStringCharacters->False],
+    1.0135461082037966`,
+    AutoDelete->True],
+   NumberForm[#, {4, 3}]& ], 
+  RowBox[{" ", 
+   RowBox[{
+    RowBox[{">", " ", 
+     RowBox[{"1.", " ", "The", " ", "state", " ", "is", " ", "unphysical"}]}],
+     ";", " ", 
+    RowBox[{"MLE", " ", "result", " ", "should", " ", "be", " ", 
+     RowBox[{"preferred", "."}]}]}]}]}]], "Message", "MSG",
+ CellID->2108547323,ExpressionUUID->"1a54f4bc-bdec-48a0-8129-0eacf1c094de"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    TemplateBox[{"0.94", "0.04"},
+     "Around"],
+    Around[0.9401809923724479, 0.04220654371738217]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.00", "0.11"},
+     "Around"],
+    Around[0.0028156798446883286`, 0.10930755309240141`]], ",", 
+   InterpretationBox[
+    TemplateBox[{"0.11", "0.11"},
+     "Around"],
+    Around[0.11412331874209422`, 0.11027001712098891`]]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->654317749,ExpressionUUID->"a3e57afe-54bf-4136-87f3-83e00f4b5056"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"],
+
+Cell["\<\
+A scan of posterior Bloch summaries along the equator illustrates how shot \
+noise shrinks the Around[] uncertainties as the prepared state moves away \
+from |0\[RightAngleBracket]/|1\[RightAngleBracket]:\
+\>", "ExampleText",
+ CellID->2143360989,ExpressionUUID->"4abe9bc9-00a4-46b9-ac1f-37010e5b0de5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Map", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"IQBlochVectorAround", "[", "\n", "   ", 
+     RowBox[{"IQAnalysis", "[", "\n", "    ", 
+      RowBox[{"IQSyntheticData", "[", 
+       RowBox[{"#", ",", " ", 
+        RowBox[{"\"\<RandomSeed\>\"", " ", "->", " ", "28"}], ",", " ", "\n", 
+        "     ", 
+        RowBox[{"\"\<NShots\>\"", " ", "->", " ", "800"}]}], "]"}], "]"}], 
+     "]"}], " ", "&"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1.0", ",", " ", "0.0", ",", " ", "0.0"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"0.0", ",", " ", "1.0", ",", " ", "\n", "   ", "0.0"}], "}"}], ",",
+      " ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1.0", ",", " ", "1.0", ",", " ", "0.0"}], "}"}], "/", 
+      RowBox[{"Sqrt", "[", "2", "]"}]}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1990839125,ExpressionUUID->"a81bfe5f-bd1c-469e-b8c1-5e1a546bc14b"],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"IQAnalysis", "::", "nonphysical"}], "MessageName"], 
+  RowBox[{":", " "}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "Linear", " ", "inversion", " ", "Bloch", " ", "vector", " ", "has"}], 
+    " ", "|", "R", "|"}], " ", "=", " "}], 
+  TagBox[
+   InterpretationBox[
+    StyleBox["\<\"1.014\"\>",
+     ShowStringCharacters->False],
+    1.0139803697485186`,
+    AutoDelete->True],
+   NumberForm[#, {4, 3}]& ], 
+  RowBox[{" ", 
+   RowBox[{
+    RowBox[{">", " ", 
+     RowBox[{"1.", " ", "The", " ", "state", " ", "is", " ", "unphysical"}]}],
+     ";", " ", 
+    RowBox[{"MLE", " ", "result", " ", "should", " ", "be", " ", 
+     RowBox[{"preferred", "."}]}]}]}]}]], "Message", "MSG",
+ CellID->595475550,ExpressionUUID->"d32cbb1b-42e6-4043-9c0d-a296c631a393"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     InterpretationBox[
+      TemplateBox[{"0.990", "0.006"},
+       "Around"],
+      Around[0.9903104237019535, 0.006332154882098784]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.000", "0.034"},
+       "Around"],
+      Around[0.0006001514336135271, 0.03413710163910706]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.035", "0.033"},
+       "Around"],
+      Around[0.03500226780982764, 0.033302395093045625`]]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     InterpretationBox[
+      TemplateBox[{"-0.02", "0.04"},
+       "Around"],
+      Around[-0.022107478086978688`, 0.03655640463688075]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.972", "0.011"},
+       "Around"],
+      Around[0.9722440586657958, 0.010572954723159276`]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.03", "0.04"},
+       "Around"],
+      Around[0.03268556874340295, 0.035795197227475095`]]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     InterpretationBox[
+      TemplateBox[{"0.700", "0.021"},
+       "Around"],
+      Around[0.6996407136871886, 0.020935400957419314`]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.687", "0.022"},
+       "Around"],
+      Around[0.686841423432401, 0.021546428419098575`]], ",", 
+     InterpretationBox[
+      TemplateBox[{"0.062", "0.035"},
+       "Around"],
+      Around[0.06239329421015723, 0.03490127043224317]]}], "}"}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1648955391,ExpressionUUID->"24b0dd2a-d7b0-457c-9475-0f6e4b83fb08"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["\<\
+WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"7c9a9028-fbf8-4b08-8138-daa64295a152"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "IQBlochVectorAround", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "Bloch vector", "Around", "posterior", "Bayesian", "uncertainty", 
+      "IQ analysis", "tomography", "credible region", "qubit"}, "summary" -> 
+    "", "paclet" -> "WolframQuantumComputation/TransmonLab", "uri" -> 
+    "WolframQuantumComputation/TransmonLab/ref/IQBlochVectorAround", "type" -> 
+    "Symbol", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ExtendedExamples"->{
+  Cell[14328, 430, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+   CellTags->"ExtendedExamples",
+   CellID->533848431]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ExtendedExamples", 38862, 1173}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 117, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
+ CellID->1224892054],
+Cell[696, 25, 2295, 57, 70, "Usage",ExpressionUUID->"2cd93aa1-cf72-448c-b7f5-04f4f14eb750",
+ CellID->38413307],
+Cell[2994, 84, 164, 3, 70, "Notes",ExpressionUUID->"7605572e-a791-4e63-be46-0070bcd7e6fd",
+ CellID->1798147401],
+Cell[3161, 89, 322, 5, 70, "Notes",ExpressionUUID->"0b3bbde1-da33-4c11-91ff-e41359a72811",
+ CellID->844681989],
+Cell[3486, 96, 271, 5, 70, "Notes",ExpressionUUID->"b672bd8e-eaf6-467a-979b-7614f66e9cca",
+ CellID->2073722686],
+Cell[3760, 103, 226, 4, 70, "Notes",ExpressionUUID->"f7050e30-026c-4533-911b-2ae5caf80cdd",
+ CellID->1370450921],
+Cell[3989, 109, 312, 5, 70, "Notes",ExpressionUUID->"f852c064-efdd-40d7-8f53-f5f50f9c6c3c",
+ CellID->1728409084]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4338, 119, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+ CellID->1559318232],
+Cell[4800, 134, 2618, 71, 70, "SeeAlso",ExpressionUUID->"4b7a977a-cd76-4e8a-9690-8a1a9d27bcfd",
+ CellID->639866715]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7455, 210, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+ CellID->792424486],
+Cell[7893, 224, 251, 5, 70, "Tutorials",ExpressionUUID->"5d8cc8aa-e52b-4f9c-9c0b-1d5fc8417089",
+ CellID->125422419]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8181, 234, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+ CellID->38303248],
+Cell[8300, 237, 326, 7, 70, "MoreAbout",ExpressionUUID->"fce08045-11e1-4ba9-84de-074ed2f7e989",
+ CellID->993269025]
+}, Open  ]],
+Cell[8641, 247, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+ CellID->47113304],
+Cell[CellGroupData[{
+Cell[9137, 264, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+ CellID->1718580883],
+Cell[9671, 280, 198, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+ CellID->1969679695]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9906, 288, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+ CellID->880084151],
+Cell[10351, 302, 205, 4, 70, "ExampleText",ExpressionUUID->"a5de2bc0-6dbf-4c27-b42e-38eb81398f41",
+ CellID->1440440268],
+Cell[CellGroupData[{
+Cell[10581, 310, 592, 14, 70, "Input",ExpressionUUID->"37aa6c50-ada1-4815-b84a-f3ac7cc05585",
+ CellID->1885745508],
+Cell[11176, 326, 573, 17, 70, "Output",ExpressionUUID->"d1bdb889-ce63-4b3d-969d-452fcd968002",
+ CellID->906972661]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11786, 348, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"3f76372f-a31a-41c7-9c7d-7000bab3114d",
+ CellID->1014704891],
+Cell[12032, 355, 188, 4, 70, "ExampleText",ExpressionUUID->"3dd39621-1019-4de4-ab01-2a896bda125b",
+ CellID->1643162295],
+Cell[CellGroupData[{
+Cell[12245, 363, 522, 11, 70, "Input",ExpressionUUID->"d6bb02ae-3394-4dbc-9c6a-d77a7ca5a2ad",
+ CellID->466287952],
+Cell[12770, 376, 560, 16, 70, "Output",ExpressionUUID->"1d5b7c74-ea44-480e-9092-ca2f207b5781",
+ CellID->1219130955]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13379, 398, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"82884f24-a4ea-4a09-8d54-06d567cd5075",
+ CellID->1231767977],
+Cell[13625, 405, 138, 1, 70, "ExampleText",ExpressionUUID->"a66dbbf3-ecaa-4bba-923e-969574013003",
+ CellID->1022834448],
+Cell[CellGroupData[{
+Cell[13788, 410, 224, 5, 70, "Input",ExpressionUUID->"34655b36-e94f-4a33-a74a-5ae06bbd4b94",
+ CellID->2079083723],
+Cell[14015, 417, 252, 6, 70, "Output",ExpressionUUID->"c28d7f1d-1172-4c24-b5b1-0544fb71a36b",
+ CellID->1647647956]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14328, 430, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+ CellTags->"ExtendedExamples",
+ CellID->533848431],
+Cell[CellGroupData[{
+Cell[14840, 447, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+ CellID->1293636265],
+Cell[CellGroupData[{
+Cell[15107, 456, 133, 1, 70, "ExampleSubsection",ExpressionUUID->"5f9fc7c8-3879-4727-bbd2-06d43a602202",
+ CellID->236636333],
+Cell[15243, 459, 180, 3, 70, "ExampleText",ExpressionUUID->"dddaa3cf-73ec-4979-897b-7e9277038eb4",
+ CellID->316971077],
+Cell[CellGroupData[{
+Cell[15448, 466, 529, 12, 70, "Input",ExpressionUUID->"0979e37c-bc47-40c5-905b-3acf715d6519",
+ CellID->1940059632],
+Cell[15980, 480, 566, 16, 70, "Output",ExpressionUUID->"a9d5d68b-f170-44cc-beef-87f69242948e",
+ CellID->607069022]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16595, 502, 133, 1, 70, "ExampleSubsection",ExpressionUUID->"349b0e45-eb15-4300-8d97-9f6168c01fe6",
+ CellID->778033887],
+Cell[16731, 505, 146, 1, 70, "ExampleText",ExpressionUUID->"3059c0b8-0feb-49e8-b08a-3a74cba98d3c",
+ CellID->584888712],
+Cell[CellGroupData[{
+Cell[16902, 510, 551, 13, 70, "Input",ExpressionUUID->"6c12b302-dbc8-436f-8230-c44b947d3573",
+ CellID->122181400],
+Cell[17456, 525, 564, 16, 70, "Output",ExpressionUUID->"57d9a26e-d286-4a71-a276-eb83771ec7e9",
+ CellID->697178203]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18069, 547, 127, 1, 70, "ExampleSubsection",ExpressionUUID->"2397e48e-f6a7-406e-b6e7-1f25d0b9b90b",
+ CellID->2137773191],
+Cell[18199, 550, 230, 4, 70, "ExampleText",ExpressionUUID->"4d6ea14a-a0e2-4965-a778-c88c8b91019d",
+ CellID->309654430],
+Cell[CellGroupData[{
+Cell[18454, 558, 654, 16, 70, "Input",ExpressionUUID->"c6710bfc-a5a8-4df5-b586-7263c7940637",
+ CellID->705999891],
+Cell[19111, 576, 559, 16, 70, "Output",ExpressionUUID->"2194364a-c972-419d-be7f-3abc01f16c9d",
+ CellID->1529790625]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19731, 599, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+ CellID->1020263627],
+Cell[19999, 606, 305, 5, 70, "ExampleText",ExpressionUUID->"998fc26a-91fb-4729-bb5d-d116e062b81c",
+ CellID->1835215168],
+Cell[CellGroupData[{
+Cell[20329, 615, 668, 15, 70, "Input",ExpressionUUID->"e8677233-cc8b-4939-88ee-35582ef36290",
+ CellID->672101769],
+Cell[21000, 632, 185, 3, 70, "Output",ExpressionUUID->"90bfa890-bedb-4f33-9770-12b08e188f19",
+ CellID->1448509852]
+}, Open  ]]
+}, Open  ]],
+Cell[21212, 639, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+ CellID->2061341341],
+Cell[CellGroupData[{
+Cell[21481, 648, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+ CellID->258228157],
+Cell[21732, 655, 302, 5, 70, "ExampleText",ExpressionUUID->"b96d56dd-d876-43eb-ae2d-bedc1359622d",
+ CellID->1266982074],
+Cell[CellGroupData[{
+Cell[22059, 664, 984, 25, 70, "Input",ExpressionUUID->"c4f7fddc-7845-4e12-8d36-b88fb96cad15",
+ CellID->970884424],
+Cell[23046, 691, 1698, 51, 70, "Output",ExpressionUUID->"48f02b08-4268-4f5a-8e35-afa075d95ca2",
+ CellID->916113430]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[24793, 748, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+ CellID->2123667759],
+Cell[25055, 755, 191, 4, 70, "ExampleText",ExpressionUUID->"5315838b-bf29-48a0-9ead-838d9058c687",
+ CellID->438421512],
+Cell[CellGroupData[{
+Cell[25271, 763, 261, 5, 70, "Input",ExpressionUUID->"add27cb0-577b-40f0-8e5c-e470033b423a",
+ CellID->1222207036],
+Cell[25535, 770, 131, 2, 70, "Output",ExpressionUUID->"1b668ceb-f4f0-411f-ba36-f3b4ffa6e568",
+ CellID->1502557250]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25703, 777, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"cf6cd2d1-00f2-45b7-8b39-874b71de5036",
+ CellID->8122978],
+Cell[25946, 784, 217, 4, 70, "ExampleText",ExpressionUUID->"23d69f28-8055-45aa-9ed3-bf51b1d0e9a3",
+ CellID->395161749],
+Cell[CellGroupData[{
+Cell[26188, 792, 506, 13, 70, "Input",ExpressionUUID->"a3b6b5bd-b92a-48ac-b6d6-676407bff0ce",
+ CellID->748746049],
+Cell[26697, 807, 433, 12, 70, "Output",ExpressionUUID->"9b174610-ea19-41aa-97f0-82d933363876",
+ CellID->1720093408]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27191, 826, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+ CellID->1305812373],
+Cell[27446, 833, 241, 4, 70, "ExampleText",ExpressionUUID->"79855fae-9066-404e-8ea1-883810ff764f",
+ CellID->1872846089],
+Cell[CellGroupData[{
+Cell[27712, 841, 625, 13, 70, "Input",ExpressionUUID->"dd3d3b33-8ce9-4ebc-b685-11870e50cdb5",
+ CellID->1215203386],
+Cell[28340, 856, 184, 3, 70, "Output",ExpressionUUID->"604fcf8d-fd82-43fc-b039-e641529ab293",
+ CellID->682158918]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28561, 864, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"33dc2696-8059-4d5d-bc8a-8ca6da2df58f",
+ CellID->308994375],
+Cell[28806, 871, 279, 5, 70, "ExampleText",ExpressionUUID->"3fc23339-788d-4583-a510-c958eb5893fe",
+ CellID->1352252598],
+Cell[CellGroupData[{
+Cell[29110, 880, 508, 11, 70, "Input",ExpressionUUID->"1a49afd3-7410-40c2-97c2-a39826b514e2",
+ CellID->1398118594],
+Cell[29621, 893, 802, 24, 70, "Message",ExpressionUUID->"1a54f4bc-bdec-48a0-8129-0eacf1c094de",
+ CellID->2108547323],
+Cell[30426, 919, 556, 16, 70, "Output",ExpressionUUID->"a3e57afe-54bf-4136-87f3-83e00f4b5056",
+ CellID->654317749]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[31021, 940, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+ CellID->1653164318],
+Cell[CellGroupData[{
+Cell[31303, 949, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+ CellID->589267740],
+Cell[31555, 956, 311, 5, 70, "ExampleText",ExpressionUUID->"4abe9bc9-00a4-46b9-ac1f-37010e5b0de5",
+ CellID->2143360989],
+Cell[CellGroupData[{
+Cell[31891, 965, 948, 24, 70, "Input",ExpressionUUID->"a81bfe5f-bd1c-469e-b8c1-5e1a546bc14b",
+ CellID->1990839125],
+Cell[32842, 991, 801, 24, 70, "Message",ExpressionUUID->"d32cbb1b-42e6-4043-9c0d-a296c631a393",
+ CellID->595475550],
+Cell[33646, 1017, 1568, 47, 70, "Output",ExpressionUUID->"24b0dd2a-d7b0-457c-9475-0f6e4b83fb08",
+ CellID->1648955391]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[35275, 1071, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+ CellID->311882160],
+Cell[35388, 1074, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[35889, 1090, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+ CellID->1755438392],
+Cell[36377, 1105, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+ CellID->686433507],
+Cell[36514, 1109, 165, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+ CellID->605800465],
+Cell[36682, 1113, 162, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+ CellID->468444828],
+Cell[36847, 1117, 190, 4, 70, "Categorization",ExpressionUUID->"7c9a9028-fbf8-4b08-8138-daa64295a152",
+ CellID->1141877058]
+}, Closed]],
+Cell[37052, 1124, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[CellGroupData[{
+Cell[37187, 1129, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+ CellID->1872225408],
+Cell[37310, 1132, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+ CellID->1562036412],
+Cell[37462, 1136, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+ CellID->158391909],
+Cell[37602, 1140, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+ CellID->1360575930],
+Cell[37741, 1144, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+ CellID->793782254]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

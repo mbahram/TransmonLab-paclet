@@ -1,0 +1,1782 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     72153,       1773]
+NotebookOptionsPosition[     58421,       1476]
+NotebookOutlinePosition[     59648,       1511]
+CellTagsIndexPosition[     59568,       1506]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["T1FromNoise", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"70463362-74ac-4f65-8f3c-daf4a910cfad"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["T1FromNoise"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/T1FromNoise", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["sys", "TI"], ",", 
+    StyleBox["noise", "TI"], ",", 
+    StyleBox["matrixElement", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "1d5e2c20-11f9-4483-89e3-dabfbfaf20f7"],
+ "\[LineSeparator]",
+ "returns the relaxation time T1 of ",
+ StyleBox["sys", "TI"],
+ " driven by ",
+ StyleBox["noise", "TI"],
+ " with the given coupling matrix element."
+}], "Usage",
+ CellID->38413307,ExpressionUUID->"2c02c7ef-1745-4da5-914c-1e0159c46c68"],
+
+Cell["\<\
+T1FromNoise applies Fermi's golden rule: \[CapitalGamma]_1 = |\
+\[CenterEllipsis]M\[CenterEllipsis]|^2 S(\[Omega]_q), where S(\[Omega]_q) is \
+the noise PSD evaluated at the qubit transition frequency and M is the \
+coupling matrix element.\
+\>", "Notes",
+ CellID->1798147401,ExpressionUUID->"4c294deb-4502-44b2-8dd3-1ccf8a43ab16"],
+
+Cell["\<\
+T1 = 1/\[CapitalGamma]_1 in seconds. If \[CapitalGamma]_1 \[LessEqual] 0 \
+(zero or negative noise spectrum), T1 Infinity.\
+\>", "Notes",
+ CellID->844681989,ExpressionUUID->"de6c1f60-0849-4017-8891-f091774998b3"],
+
+Cell["\<\
+The matrix element argument has units consistent with S(\[Omega]) so that the \
+product M^2 \[CenterDot] S(\[Omega]) is a rate. For voltage noise on a \
+transmon, M is the charge matrix element times bias coupling.\
+\>", "Notes",
+ CellID->2073722686,ExpressionUUID->"9a9bb047-a17d-4c19-95fa-f402dcb47d09"],
+
+Cell["\<\
+The noise PSD is sampled at angular frequency \[Omega] = \
+2\[Pi]\[CenterDot]f_q, where f_q = sys[\"QubitFrequency\"] in Hz.\
+\>", "Notes",
+ CellID->1370450921,ExpressionUUID->"5c49f54c-ee45-4f36-866e-3d894c4e26d1"],
+
+Cell["\<\
+For 1/f noise (S \[Tilde] 1/\[Omega]^\[Gamma]), higher qubit frequencies give \
+lower S(\[Omega]_q) and therefore longer T1. For white noise (S = const), T1 \
+is frequency-independent.\
+\>", "Notes",
+ CellID->1728409084,ExpressionUUID->"e8a151f8-5150-400b-b487-d62e25ad76d8"],
+
+Cell[TextData[{
+ "For an order-of-magnitude estimate, modern transmons have T1 \[Tilde] 50 \
+\[Mu]s-1 ms with charge-noise amplitudes of order 10",
+ Cell[BoxData[
+  SuperscriptBox["", 
+   RowBox[{
+    RowBox[{"-", "5"}], "-", "10"}]]], "InlineFormula",ExpressionUUID->
+  "d22ede68-84dc-4424-a92d-07210025d661"],
+ "-6 (e^2/Hz) and matrix elements \[Tilde] e."
+}], "Notes",
+ CellID->2129122227,ExpressionUUID->"8728e3e6-6ceb-4a93-9ebb-d21648bb9551"],
+
+Cell["\<\
+Boundary conditions: zero noise amplitude and zero matrix element both return \
+Infinity (no decay channel and no coupling to the noise respectively). No \
+message is emitted in either case.\
+\>", "Notes",
+ CellID->1477033945,ExpressionUUID->"420ad87b-d3ef-415e-b847-bf8a4dcb332b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["NoisePSD"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/NoisePSD", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "fe97c6d2-f62a-41f9-95ae-899537d3f13b"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FilterFunction"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/FilterFunction", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cb857c90-ef32-4286-aa28-9376a60f113a"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TphiFromNoise"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TphiFromNoise", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "3509431f-c493-4984-8af2-d969844027eb"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SweetSpotAnalysis"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/SweetSpotAnalysis", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "65fef117-ca1d-49a0-b8bb-ec0ba29704d4"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonSystem"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonSystem", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "b60ae574-4da2-414c-8704-31bd6b296b75"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonPhysics"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonPhysics", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "283da883-88c9-4d25-8dea-ebbcc5068e82"]
+}], "SeeAlso",
+ CellID->639866715,ExpressionUUID->"bba9aa13-905a-4395-8ee4-3187aa29c729"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[TextData[ButtonBox["TransmonLab Overview",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/tutorial/TransmonLabOverview"]\
+], "Tutorials",
+ CellID->125422419,ExpressionUUID->"e95644d9-a338-4b1a-b99f-f4fd7ea62072"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["TransmonLab",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"InlineFormula",ExpressionUUID->"ce1204a7-7605-4bbc-b6dd-0d18e6dd245e"]], \
+"MoreAbout",
+ CellID->993269025,ExpressionUUID->"143fcfad-5e3b-42ed-bb52-ba162ffbefec"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`TransmonLab`\>\"", 
+  "]"}]], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["Start with a default TransmonSystem:", "ExampleText",
+ CellID->1440440268,ExpressionUUID->"0c4374bd-c81b-4461-8468-8aa3e224839b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"sys", " ", "=", " ", 
+  RowBox[{"TransmonSystem", "[", "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1885745508,ExpressionUUID->"99a442d4-7064-425a-a1f4-0ad5fef6ee48"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["TransmonSystem",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              
+              LineBox[{{0.425, 0.74}, {0.22, 0.74}, {0.22, 0.26}, {0.78, 
+               0.26}, {0.78, 0.74}, {0.575, 0.74}}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[2], 
+              LineBox[{{0.38, 0.12}, {0.62, 0.4}}], 
+              LineBox[{{0.38, 0.4}, {0.62, 0.12}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[2], 
+              LineBox[{{0.43, 0.58}, {0.43, 0.88}}], 
+              LineBox[{{0.57, 0.58}, {0.57, 0.88}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[Omega]\"", "\"q\""], "\"/2\[Pi]: \""}, 
+                   "RowDefault"], "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.10 GHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[Omega]\"", "\"r\""], "\"/2\[Pi]: \""}, 
+                   "RowDefault"], "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"6.00 GHz\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"g/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"100.00 MHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"\[Chi]/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"-2.18 MHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              
+              LineBox[{{0.425, 0.74}, {0.22, 0.74}, {0.22, 0.26}, {0.78, 
+               0.26}, {0.78, 0.74}, {0.575, 0.74}}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[2], 
+              LineBox[{{0.38, 0.12}, {0.62, 0.4}}], 
+              LineBox[{{0.38, 0.4}, {0.62, 0.12}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[2], 
+              LineBox[{{0.43, 0.58}, {0.43, 0.88}}], 
+              LineBox[{{0.57, 0.58}, {0.57, 0.88}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[Omega]\"", "\"q\""], "\"/2\[Pi]: \""}, 
+                   "RowDefault"], "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.10 GHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[Omega]\"", "\"r\""], "\"/2\[Pi]: \""}, 
+                   "RowDefault"], "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"6.00 GHz\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"g/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"100.00 MHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"\[Chi]/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"-2.18 MHz\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"\[Alpha]/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"-220.00 MHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"\[Kappa]/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"1.00 MHz\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"T\"", "\"1\""], "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox["\"50.0 \[Mu]s\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"T\"", "\"2\""], "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox["\"30.0 \[Mu]s\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[CapitalOmega]\"", "\"max\""], 
+                    "\"/2\[Pi]: \""}, "RowDefault"], "SummaryItemAnnotation"],
+                  "\[InvisibleSpace]", 
+                 TagBox["\"30.00 MHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"n\"", "\"crit\""], "\": \""}, 
+                   "RowDefault"], "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox["\"20.3\"", ShowStringCharacters -> False], 
+                    20.25, AutoDelete -> True], NumberForm[#, 3]& ], 
+                  "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                 "\"\[CapitalDelta]/2\[Pi]: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"-900.00 MHz\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{
+                    SubscriptBox["\"\[CapitalGamma]\"", "\"Purcell\""], 
+                    "\"/2\[Pi]: \""}, "RowDefault"], "SummaryItemAnnotation"],
+                  "\[InvisibleSpace]", 
+                 TagBox["\"12.35 kHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`TransmonSystem[<|
+   "QubitFrequency" -> 5.1*^9, "ResonatorFrequency" -> 6.*^9, 
+    "Anharmonicity" -> -220000000, "Coupling" -> 100000000, "CavityLinewidth" -> 
+    1000000, "T1" -> Rational[1, 20000], "T2" -> Rational[3, 100000], 
+    "OmegaMax" -> 60000000 Pi, "EpsilonMax" -> 10000000 Pi, "NMax" -> 5, 
+    "DriveElement" -> "Qubit", "ReadoutElement" -> "Resonator", "EJ" -> None, 
+    "EC" -> None, "EJMax" -> None, "JunctionAsymmetry" -> 0, "FluxBias" -> 0, 
+    "Detuning" -> -9.*^8, "Chi" -> -2.182539682539683*^6, 
+    "ChiRadPerSec" -> -1.3713301265669733`*^7, "CriticalPhotonNumber" -> 
+    20.25, "PurcellRate" -> 12345.679012345678`, "Gamma1" -> 20000., 
+    "GammaPhi" -> 23333.333333333336`, "gRadPerSec" -> 200000000 Pi, 
+    "KappaRadPerSec" -> 2000000 Pi, "SelfKerr" -> 137174.21124828534`, 
+    "NKappa" -> 7.289999999999999, "FluxSensitivity" -> None|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->906972661,ExpressionUUID->"440d1690-9fb2-45fc-8015-d3a94a5f1064"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "7aafe9a2-cff5-45d5-909e-ea94e59ed159"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1014704891,ExpressionUUID->"79e6aee1-19fd-41ad-adf6-49578b7a7ca6"],
+
+Cell["\<\
+Define a white-noise spectrum with amplitude A chosen so that the predicted \
+T_1 lands in the modern-transmon range (50 \[Mu]s for the canonical matrix \
+element below). The amplitude has units such that A^2 carries the dimensions \
+of the noise PSD (e.g. charge: e^2/Hz; voltage: V^2/Hz):\
+\>", "ExampleText",
+ CellID->1643162295,ExpressionUUID->"3279abfd-9af0-4188-a3cd-58a4344dbc6e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"nW", " ", "=", " ", 
+  RowBox[{"NoisePSD", "[", 
+   RowBox[{"\"\<White\>\"", ",", " ", "1.4*^-2"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->466287952,ExpressionUUID->"476ac34a-36c3-4e8f-b24e-3d90fea41e48"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["NoisePSD",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"White\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"1.4\"", "\[Times]", 
+                    SuperscriptBox["10", "\"-2\""]}], ShowStringCharacters -> 
+                    False], 0.014, AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"White\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"1.4\"", "\[Times]", 
+                    SuperscriptBox["10", "\"-2\""]}], ShowStringCharacters -> 
+                    False], 0.014, AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`NoisePSD[<|
+   "Type" -> "White", "Amplitude" -> 0.014, "Function" -> 
+    Function[WolframQuantumComputation`TransmonLab`NoiseModel`PackagePrivate`\
+omega$, 0.014^2]|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1219130955,ExpressionUUID->"c1d9db5f-5326-4a18-9fc1-5da04372b750"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "80e9b8e6-3b29-4032-82fc-d2c21d8f2b81"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1231767977,ExpressionUUID->"065360c8-f37f-4848-94d6-0cdba3937db4"],
+
+Cell["\<\
+Predict T_1 with a unit-normalized coupling matrix element M = 10^4. The \
+product M^2 \[CenterDot] A^2 gives the relaxation rate \[CapitalGamma]_1; for \
+these values T_1 \[Tilde] 50 \[Mu]s, consistent with a modern superconducting \
+transmon:\
+\>", "ExampleText",
+ CellID->1022834448,ExpressionUUID->"8f2721f4-e775-45df-afbe-2af86cee1332"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", "nW", ",", " ", "1.*^4"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->2079083723,ExpressionUUID->"6ce5fbe0-d3cd-47a6-949a-d36bb15c5b37"],
+
+Cell[BoxData["0.000051020408163265294`"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1647647956,ExpressionUUID->"90c83a22-c412-45a2-ac37-4175e9e45db9"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "645650cc-c618-4193-b3ab-612e79c9a14f"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1828162164,ExpressionUUID->"f29828b4-7508-46c5-84fc-2d2960983a25"],
+
+Cell["\<\
+Increasing the matrix element by 10 (M = 10^5) drops T_1 by 100 (T_1 \
+\[Proportional] 1/M^2). The expected value is 0.5 \[Mu]s:\
+\>", "ExampleText",
+ CellID->1181742516,ExpressionUUID->"dbb63c7d-10b7-470c-bd74-64588982d302"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", "nW", ",", " ", "1.*^5"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->124542358,ExpressionUUID->"a7b8f8d1-d411-424b-bcd7-037f9224f2a6"],
+
+Cell[BoxData["5.10204081632653`*^-7"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1497418339,ExpressionUUID->"975c8ffa-1cac-4c12-809a-6cb5f1f99943"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "b53eb7a0-6c74-4356-8aac-2c1df23c1cfc"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1584493268,ExpressionUUID->"edae71a3-5150-43be-9c01-4e0b732c778c"],
+
+Cell["\<\
+Switch to a 1/f noise spectrum. The amplitude is chosen so that at the qubit \
+frequency the resulting T_1 lands in the modern-transmon range:\
+\>", "ExampleText",
+ CellID->346861392,ExpressionUUID->"c6feb8a5-4ec4-434b-9d49-bb77874ec593"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"n1f", " ", "=", " ", 
+  RowBox[{"NoisePSD", "[", 
+   RowBox[{"\"\<1/f\>\"", ",", " ", "1.*^3"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1799810710,ExpressionUUID->"718427ea-f120-456e-87c3-e399482c27b1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["NoisePSD",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"1/f\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"1.\"", "\[Times]", 
+                    SuperscriptBox["10", "\"3\""]}], ShowStringCharacters -> 
+                    False], 1000., AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"1/f\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"1.\"", "\[Times]", 
+                    SuperscriptBox["10", "\"3\""]}], ShowStringCharacters -> 
+                    False], 1000., AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Exponent: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["1", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`NoisePSD[<|
+   "Type" -> "1/f", "Amplitude" -> 1000., "Exponent" -> 1, "Function" -> 
+    Function[WolframQuantumComputation`TransmonLab`NoiseModel`PackagePrivate`\
+omega$, 1000.^2 (2 (Pi/Max[
+          Abs[
+          WolframQuantumComputation`TransmonLab`NoiseModel`PackagePrivate`\
+omega$], 1.*^-20]))^1]|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->425162846,ExpressionUUID->"0e4e219a-3635-4701-b019-9f6d4ff93888"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "f3034fbb-4dd5-4657-9240-680a9f2e0cd5"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->205835290,ExpressionUUID->"41e60bd3-6a04-492b-bde0-e944252c0494"],
+
+Cell["\<\
+1/f noise samples at the qubit frequency (5.1 GHz). With M = 10^4 the \
+predicted T_1 is again in the 50 \[Mu]s range:\
+\>", "ExampleText",
+ CellID->113145864,ExpressionUUID->"10e3d5af-bc91-444f-b61f-5053f01c7174"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", "n1f", ",", " ", "1.*^4"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->872659080,ExpressionUUID->"08dc5c82-2644-422c-824f-b3c93273b195"],
+
+Cell[BoxData["0.000051`"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->224976626,ExpressionUUID->"774e862d-e82b-457b-8300-f8463e5a3b08"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[CellGroupData[{
+
+Cell["From 1/f noise", "ExampleSubsection",
+ CellID->236636333,ExpressionUUID->"d0ef51f2-f7de-470a-b6b9-cfb4d869d3c3"],
+
+Cell["\<\
+Pass any 1/f exponent \[Gamma]. Lower exponents flatten the spectrum and \
+shorten T1:\
+\>", "ExampleText",
+ CellID->316971077,ExpressionUUID->"da98f046-dbca-45a4-89b4-38bc1333a04f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", 
+   RowBox[{"NoisePSD", "[", 
+    RowBox[{"\"\<1/f\>\"", ",", " ", "1.*^-6", ",", " ", "0.9"}], "]"}], ",", 
+   " ", "1.*^4"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1940059632,ExpressionUUID->"7117a597-5b54-4bfa-93d0-4df37f467add"],
+
+Cell[BoxData["5.455231164732061`*^12"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->607069022,ExpressionUUID->"53aee5a0-02d8-4f7b-b81e-fbf7cc64f7a2"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "6a702914-1704-4a9a-8d43-132ce8b6d980"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->778033887,ExpressionUUID->"ff7f818b-bb1e-4052-8eba-01671efa12b1"],
+
+Cell[CellGroupData[{
+
+Cell["From white noise", "ExampleSubsection",
+ CellID->2137773191,ExpressionUUID->"1fd025ee-ecde-447d-93e4-ae706b62b7b8"],
+
+Cell["\<\
+White noise gives T1 = 1/(M^2 A^2), independent of qubit frequency:\
+\>", "ExampleText",
+ CellID->309654430,ExpressionUUID->"9f69eff3-64a3-48c3-9e75-a7dd528625d7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", 
+   RowBox[{"NoisePSD", "[", 
+    RowBox[{"\"\<White\>\"", ",", " ", "3.*^-10"}], "]"}], ",", " ", 
+   "1.*^4"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->705999891,ExpressionUUID->"a5126f09-be5c-4db7-babe-1ecb048dd43b"],
+
+Cell[BoxData["1.1111111111111111`*^11"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1529790625,ExpressionUUID->"b3584df5-b392-44da-8c64-d65a6f87d69d"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "488b782e-e0b2-4d14-90f3-148ad2b42985"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->2055855393,ExpressionUUID->"8b0dd68c-bd45-40f9-a114-e1dc80099262"],
+
+Cell[CellGroupData[{
+
+Cell["From a custom PSD", "ExampleSubsection",
+ CellID->2012660369,ExpressionUUID->"d69f93dc-41a2-4c90-8154-8dceab8f7b37"],
+
+Cell["\<\
+Any callable Function works - here, a Lorentzian-shape custom spectrum:\
+\>", "ExampleText",
+ CellID->741568542,ExpressionUUID->"0fd2d909-d34d-434e-b9ba-6dd8fe5f7211"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", "\n", " ", 
+   RowBox[{"NoisePSD", "[", 
+    RowBox[{"\"\<Custom\>\"", ",", " ", "\n", "  ", 
+     RowBox[{"Function", "[", 
+      RowBox[{"\[Omega]", ",", " ", "\n", "   ", 
+       RowBox[{"1.*^-15", " ", "/", " ", 
+        RowBox[{"(", 
+         RowBox[{"1.0", " ", "+", " ", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"\[Omega]", " ", "/", " ", 
+             RowBox[{"(", 
+              RowBox[{"2", " ", "\[Pi]", " ", "1.*^7"}], ")"}]}], ")"}], " ", 
+           "^", "2"}]}], ")"}]}]}], "]"}]}], "]"}], ",", " ", "1.*^4"}], 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1378937250,ExpressionUUID->"c5d7d88f-9a67-4953-918c-ce5c958f58d5"],
+
+Cell[BoxData["2.6010099999999995`*^12"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1129456178,ExpressionUUID->"f112747f-f8cd-465d-92a9-720283a1c4d8"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell[CellGroupData[{
+
+Cell["Predicting T1 from measured noise spectra", "ExampleSubsection",
+ CellID->961891743,ExpressionUUID->"320f9594-98bb-4dc6-a7c2-6694f4e2870c"],
+
+Cell["\<\
+Charge-noise measurements often give a 1/f^\[Gamma] fit with \[Gamma] = 1.1 \
+and A = 3\[Times]10^-6. Feed those directly:\
+\>", "ExampleText",
+ CellID->89954396,ExpressionUUID->"688ab462-aafb-44a4-9d49-fa374e34fdc3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"nMeas", " ", "=", " ", 
+  RowBox[{"NoisePSD", "[", 
+   RowBox[{"\"\<1/f\>\"", ",", " ", "3.*^-6", ",", " ", "1.1"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->2146904112,ExpressionUUID->"efde0ef7-4972-4ca5-91bc-413c62eb4f54"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["NoisePSD",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"1/f\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"3.\"", "\[Times]", 
+                    SuperscriptBox["10", "\"-6\""]}], ShowStringCharacters -> 
+                    False], 3.*^-6, AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.95, 0.92, 0.88]], 
+              EdgeForm[None], 
+              RectangleBox[{0, 0}, {1, 1}, RoundingRadius -> 0.08], 
+              RGBColor[0.8, 0.3, 0.2], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw1UWtIU2EY9hbRCFSYZSiaDmrZBcxQwewJMWdI4a0CnUaCl/zjNKE2c0Uh
+FV28ljpsIC4x0ZmYZYYLXRbzuqY5yzm2trmzucwfO4lZ0c729cDh45zzvc/t
+jSgoyyz08fLyinE9zPkfv9uVDRN3rahiy3lGURPsvJoKp9BA3mXIfRsc4KdR
+YyisZjVjSI4WhbpEEG8k/18ih1/06LVOA0krgzeosIjCN1pV5L4CR9jU/dDH
+NjgymC+jcGTNnr5wcZbMv0fDsSu+m7vNYGk7BImsj/C+rlvc17dC+FSoLCgp
+H/fW4wC/dozmTiHpaRttkxgJ/wwO2Z+kPBDoIXNNazvUKG0vnXsopIjeJ9Cn
+ys/lnjEjxo05rEsViduEK0R/HnU7xAv59Vooaa5L4TO66AFbdJqB+NGi8ka0
+X/iWFZluwUXwuf3N2zlTxN8XyLIbRzllJhhFDOFXHE9PCEroniB+dRDWVdB5
+mRaUM/YEy/iQk7ysvTRH/OsR+3zjdsSYBp5tGBDYnybh5mlJHgN+JRVZtgan
+keoRQOqtArF02kzyGcEez4qUSikwavzab0jX7Rl5EDlB8prAfaUPblYuwxPH
+hE5f/z+95kmS34z8F72ms/E2hDN2wiwIuazjiCcNpA8LOlsGQ/ZXz6C4iMEK
+fKPCdq4HGEk/VqT8bamOs1jBsLHlVgwrk0Kfufbt6YtC/fkSFqeLwk+GjqbQ
+7VS1xxabSH82OBXJm40DJpxwE9rh/y6wJ4i1QPq0w7DEO0o3zcNtr2YV3Yt9
+w6M2NenXAfsu7kEfGYXpKQYOZEffrL53mCJ9f8e1nrF858kFBLkNroGDQp4s
+xkz6X4P4qka4N3cJbjr+D8RVjbRFCaxkH+volPeK7khU+AewmJdb
+               "]]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.05, 1.05}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Type: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"1/f\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Amplitude: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"3.\"", "\[Times]", 
+                    SuperscriptBox["10", "\"-6\""]}], ShowStringCharacters -> 
+                    False], 3.*^-6, AutoDelete -> True], 
+                   ScientificForm[#, 3]& ], "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Exponent: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["1.1`", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`NoisePSD[<|
+   "Type" -> "1/f", "Amplitude" -> 3.*^-6, "Exponent" -> 1.1, "Function" -> 
+    Function[WolframQuantumComputation`TransmonLab`NoiseModel`PackagePrivate`\
+omega$, 3.*^-6^2 (2 (Pi/Max[
+          Abs[
+          WolframQuantumComputation`TransmonLab`NoiseModel`PackagePrivate`\
+omega$], 1.*^-20]))^1.1]|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1734133647,ExpressionUUID->"3022ad8b-4d68-458d-b97b-5329fa68416a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "62aff5f4-4392-4238-9aa4-192465f4f690"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->970884424,ExpressionUUID->"3922bd01-f85a-42ca-b2df-480ec8d8969c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"T1FromNoise", "[", 
+  RowBox[{"sys", ",", " ", "nMeas", ",", " ", "1.*^4"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1874553881,ExpressionUUID->"83de08e0-8151-412c-b6c3-4629bf2b69db"],
+
+Cell[BoxData["5.29766734484835`*^13"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->134518926,ExpressionUUID->"bbde5c6b-6bb4-4144-bf33-19f8edf375fe"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell[CellGroupData[{
+
+Cell["Relation to Gamma1", "ExampleSubsection",
+ CellID->1071486973,ExpressionUUID->"d9dbc776-8c40-48e4-8261-94e9906d25c1"],
+
+Cell["\<\
+\[CapitalGamma]_1 = 1/T1 is the relaxation rate. Inverting T1FromNoise gives \
+\[CapitalGamma]_1 directly:\
+\>", "ExampleText",
+ CellID->1028400922,ExpressionUUID->"dbf0f198-739d-42dd-9195-89e8f1ceb5d5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"1.0", " ", "/", " ", 
+  RowBox[{"T1FromNoise", "[", 
+   RowBox[{"sys", ",", " ", "nW", ",", " ", "1.*^4"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->77195591,ExpressionUUID->"2563d1c7-294f-4f5b-a46d-c75be04094c2"],
+
+Cell[BoxData["19600.000000000004`"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1307979569,ExpressionUUID->"eecfdbbb-796b-4aca-9a4e-f933f32efb67"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "a65bd55c-6388-44dc-a2d6-03800428bfe8"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1222207036,ExpressionUUID->"7b5853c4-fe6a-46af-aebe-3512234dc895"],
+
+Cell[CellGroupData[{
+
+Cell["Fermi's golden rule formula", "ExampleSubsection",
+ CellID->8122978,ExpressionUUID->"80a7386a-45ab-44c6-9c00-a10c57748438"],
+
+Cell["\<\
+T1FromNoise samples the PSD at \[Omega]_q = 2\[Pi]\[CenterDot]f_q. For a \
+default qubit at 5.1 GHz with white noise A = 10^-12, the sampled value is \
+10^-24:\
+\>", "ExampleText",
+ CellID->395161749,ExpressionUUID->"072767f2-185e-45e8-9d15-170653071e0c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"nW", "[", 
+  RowBox[{"2", " ", "\[Pi]", " ", "5.1*^9"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->748746049,ExpressionUUID->"9b1092e5-719f-4917-9b15-cf9a3d90adbe"],
+
+Cell[BoxData["0.00019600000000000002`"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1720093408,ExpressionUUID->"961e61e3-64fe-4f4d-8271-a4af3ce0414f"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["WolframQuantumComputation/TransmonLab/ref/T1FromNoise", "Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"9944f4f8-0359-4876-8e82-5e00e168f316"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "T1FromNoise", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "T1", "relaxation", "Fermi golden rule", "decoherence", "noise", 
+      "matrix element", "qubit", "transmon", "Krantz", "longitudinal decay"}, 
+    "summary" -> "", "paclet" -> "WolframQuantumComputation/TransmonLab", 
+    "uri" -> "WolframQuantumComputation/TransmonLab/ref/T1FromNoise", "type" -> 
+    "Symbol", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ExtendedExamples"->{
+  Cell[38737, 945, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+   CellTags->"ExtendedExamples",
+   CellID->533848431]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ExtendedExamples", 59374, 1499}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 109, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
+ CellID->1224892054],
+Cell[688, 25, 859, 24, 70, "Usage",ExpressionUUID->"2c02c7ef-1745-4da5-914c-1e0159c46c68",
+ CellID->38413307],
+Cell[1550, 51, 341, 6, 70, "Notes",ExpressionUUID->"4c294deb-4502-44b2-8dd3-1ccf8a43ab16",
+ CellID->1798147401],
+Cell[1894, 59, 222, 4, 70, "Notes",ExpressionUUID->"de6c1f60-0849-4017-8891-f091774998b3",
+ CellID->844681989],
+Cell[2119, 65, 315, 5, 70, "Notes",ExpressionUUID->"9a9bb047-a17d-4c19-95fa-f402dcb47d09",
+ CellID->2073722686],
+Cell[2437, 72, 225, 4, 70, "Notes",ExpressionUUID->"5c49f54c-ee45-4f36-866e-3d894c4e26d1",
+ CellID->1370450921],
+Cell[2665, 78, 285, 5, 70, "Notes",ExpressionUUID->"e8a151f8-5150-400b-b487-d62e25ad76d8",
+ CellID->1728409084],
+Cell[2953, 85, 447, 10, 70, "Notes",ExpressionUUID->"8728e3e6-6ceb-4a93-9ebb-d21648bb9551",
+ CellID->2129122227],
+Cell[3403, 97, 291, 5, 70, "Notes",ExpressionUUID->"420ad87b-d3ef-415e-b847-bf8a4dcb332b",
+ CellID->1477033945]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3731, 107, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+ CellID->1559318232],
+Cell[4193, 122, 2269, 61, 70, "SeeAlso",ExpressionUUID->"bba9aa13-905a-4395-8ee4-3187aa29c729",
+ CellID->639866715]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6499, 188, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+ CellID->792424486],
+Cell[6937, 202, 252, 5, 70, "Tutorials",ExpressionUUID->"e95644d9-a338-4b1a-b99f-f4fd7ea62072",
+ CellID->125422419]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7226, 212, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+ CellID->38303248],
+Cell[7345, 215, 326, 7, 70, "MoreAbout",ExpressionUUID->"143fcfad-5e3b-42ed-bb52-ba162ffbefec",
+ CellID->993269025]
+}, Open  ]],
+Cell[7686, 225, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+ CellID->47113304],
+Cell[CellGroupData[{
+Cell[8182, 242, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+ CellID->1718580883],
+Cell[8716, 258, 198, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+ CellID->1969679695]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8951, 266, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+ CellID->880084151],
+Cell[9396, 280, 135, 1, 70, "ExampleText",ExpressionUUID->"0c4374bd-c81b-4461-8468-8aa3e224839b",
+ CellID->1440440268],
+Cell[CellGroupData[{
+Cell[9556, 285, 197, 4, 70, "Input",ExpressionUUID->"99a442d4-7064-425a-a1f4-0ad5fef6ee48",
+ CellID->1885745508],
+Cell[9756, 291, 10322, 216, 70, "Output",ExpressionUUID->"440d1690-9fb2-45fc-8015-d3a94a5f1064",
+ CellID->906972661]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20115, 512, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"79e6aee1-19fd-41ad-adf6-49578b7a7ca6",
+ CellID->1014704891],
+Cell[20361, 519, 397, 6, 70, "ExampleText",ExpressionUUID->"3279abfd-9af0-4188-a3cd-58a4344dbc6e",
+ CellID->1643162295],
+Cell[CellGroupData[{
+Cell[20783, 529, 241, 5, 70, "Input",ExpressionUUID->"476ac34a-36c3-4e8f-b24e-3d90fea41e48",
+ CellID->466287952],
+Cell[21027, 536, 6308, 128, 70, "Output",ExpressionUUID->"c1d9db5f-5326-4a18-9fc1-5da04372b750",
+ CellID->1219130955]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27384, 670, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"065360c8-f37f-4848-94d6-0cdba3937db4",
+ CellID->1231767977],
+Cell[27630, 677, 351, 6, 70, "ExampleText",ExpressionUUID->"8f2721f4-e775-45df-afbe-2af86cee1332",
+ CellID->1022834448],
+Cell[CellGroupData[{
+Cell[28006, 687, 214, 4, 70, "Input",ExpressionUUID->"6ce5fbe0-d3cd-47a6-949a-d36bb15c5b37",
+ CellID->2079083723],
+Cell[28223, 693, 151, 2, 70, "Output",ExpressionUUID->"90c83a22-c412-45a2-ac37-4175e9e45db9",
+ CellID->1647647956]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28423, 701, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"f29828b4-7508-46c5-84fc-2d2960983a25",
+ CellID->1828162164],
+Cell[28669, 708, 235, 4, 70, "ExampleText",ExpressionUUID->"dbb63c7d-10b7-470c-bd74-64588982d302",
+ CellID->1181742516],
+Cell[CellGroupData[{
+Cell[28929, 716, 213, 4, 70, "Input",ExpressionUUID->"a7b8f8d1-d411-424b-bcd7-037f9224f2a6",
+ CellID->124542358],
+Cell[29145, 722, 148, 2, 70, "Output",ExpressionUUID->"975c8ffa-1cac-4c12-809a-6cb5f1f99943",
+ CellID->1497418339]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[29342, 730, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"edae71a3-5150-43be-9c01-4e0b732c778c",
+ CellID->1584493268],
+Cell[29588, 737, 248, 4, 70, "ExampleText",ExpressionUUID->"c6feb8a5-4ec4-434b-9d49-bb77874ec593",
+ CellID->346861392],
+Cell[CellGroupData[{
+Cell[29861, 745, 239, 5, 70, "Input",ExpressionUUID->"718427ea-f120-456e-87c3-e399482c27b1",
+ CellID->1799810710],
+Cell[30103, 752, 7678, 157, 70, "Output",ExpressionUUID->"0e4e219a-3635-4701-b019-9f6d4ff93888",
+ CellID->425162846]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[37830, 915, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"41e60bd3-6a04-492b-bde0-e944252c0494",
+ CellID->205835290],
+Cell[38075, 922, 224, 4, 70, "ExampleText",ExpressionUUID->"10e3d5af-bc91-444f-b61f-5053f01c7174",
+ CellID->113145864],
+Cell[CellGroupData[{
+Cell[38324, 930, 214, 4, 70, "Input",ExpressionUUID->"08dc5c82-2644-422c-824f-b3c93273b195",
+ CellID->872659080],
+Cell[38541, 936, 135, 2, 70, "Output",ExpressionUUID->"774e862d-e82b-457b-8300-f8463e5a3b08",
+ CellID->224976626]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[38737, 945, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+ CellTags->"ExtendedExamples",
+ CellID->533848431],
+Cell[CellGroupData[{
+Cell[39249, 962, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+ CellID->1293636265],
+Cell[CellGroupData[{
+Cell[39516, 971, 118, 1, 70, "ExampleSubsection",ExpressionUUID->"d0ef51f2-f7de-470a-b6b9-cfb4d869d3c3",
+ CellID->236636333],
+Cell[39637, 974, 192, 4, 70, "ExampleText",ExpressionUUID->"da98f046-dbca-45a4-89b4-38bc1333a04f",
+ CellID->316971077],
+Cell[CellGroupData[{
+Cell[39854, 982, 315, 7, 70, "Input",ExpressionUUID->"7117a597-5b54-4bfa-93d0-4df37f467add",
+ CellID->1940059632],
+Cell[40172, 991, 148, 2, 70, "Output",ExpressionUUID->"53aee5a0-02d8-4f7b-b81e-fbf7cc64f7a2",
+ CellID->607069022]
+}, Open  ]]
+}, Open  ]],
+Cell[40347, 997, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"ff7f818b-bb1e-4052-8eba-01671efa12b1",
+ CellID->778033887],
+Cell[CellGroupData[{
+Cell[40614, 1006, 121, 1, 70, "ExampleSubsection",ExpressionUUID->"1fd025ee-ecde-447d-93e4-ae706b62b7b8",
+ CellID->2137773191],
+Cell[40738, 1009, 173, 3, 70, "ExampleText",ExpressionUUID->"9f69eff3-64a3-48c3-9e75-a7dd528625d7",
+ CellID->309654430],
+Cell[CellGroupData[{
+Cell[40936, 1016, 300, 7, 70, "Input",ExpressionUUID->"a5126f09-be5c-4db7-babe-1ecb048dd43b",
+ CellID->705999891],
+Cell[41239, 1025, 150, 2, 70, "Output",ExpressionUUID->"b3584df5-b392-44da-8c64-d65a6f87d69d",
+ CellID->1529790625]
+}, Open  ]]
+}, Open  ]],
+Cell[41416, 1031, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"8b0dd68c-bd45-40f9-a114-e1dc80099262",
+ CellID->2055855393],
+Cell[CellGroupData[{
+Cell[41684, 1040, 122, 1, 70, "ExampleSubsection",ExpressionUUID->"d69f93dc-41a2-4c90-8154-8dceab8f7b37",
+ CellID->2012660369],
+Cell[41809, 1043, 177, 3, 70, "ExampleText",ExpressionUUID->"0fd2d909-d34d-434e-b9ba-6dd8fe5f7211",
+ CellID->741568542],
+Cell[CellGroupData[{
+Cell[42011, 1050, 740, 18, 70, "Input",ExpressionUUID->"c5d7d88f-9a67-4953-918c-ce5c958f58d5",
+ CellID->1378937250],
+Cell[42754, 1070, 150, 2, 70, "Output",ExpressionUUID->"f112747f-f8cd-465d-92a9-720283a1c4d8",
+ CellID->1129456178]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[42943, 1077, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+ CellID->1020263627],
+Cell[43211, 1084, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+ CellID->2061341341],
+Cell[CellGroupData[{
+Cell[43480, 1093, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+ CellID->258228157],
+Cell[CellGroupData[{
+Cell[43753, 1102, 145, 1, 70, "ExampleSubsection",ExpressionUUID->"320f9594-98bb-4dc6-a7c2-6694f4e2870c",
+ CellID->961891743],
+Cell[43901, 1105, 227, 4, 70, "ExampleText",ExpressionUUID->"688ab462-aafb-44a4-9d49-fa374e34fdc3",
+ CellID->89954396],
+Cell[CellGroupData[{
+Cell[44153, 1113, 263, 6, 70, "Input",ExpressionUUID->"efde0ef7-4972-4ca5-91bc-413c62eb4f54",
+ CellID->2146904112],
+Cell[44419, 1121, 7692, 157, 70, "Output",ExpressionUUID->"3022ad8b-4d68-458d-b97b-5329fa68416a",
+ CellID->1734133647]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[52160, 1284, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"3922bd01-f85a-42ca-b2df-480ec8d8969c",
+ CellID->970884424],
+Cell[CellGroupData[{
+Cell[52427, 1293, 217, 4, 70, "Input",ExpressionUUID->"83de08e0-8151-412c-b6c3-4629bf2b69db",
+ CellID->1874553881],
+Cell[52647, 1299, 147, 2, 70, "Output",ExpressionUUID->"bbde5c6b-6bb4-4144-bf33-19f8edf375fe",
+ CellID->134518926]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[52855, 1308, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+ CellID->2123667759],
+Cell[CellGroupData[{
+Cell[53139, 1317, 123, 1, 70, "ExampleSubsection",ExpressionUUID->"d9dbc776-8c40-48e4-8261-94e9906d25c1",
+ CellID->1071486973],
+Cell[53265, 1320, 213, 4, 70, "ExampleText",ExpressionUUID->"dbf0f198-739d-42dd-9195-89e8f1ceb5d5",
+ CellID->1028400922],
+Cell[CellGroupData[{
+Cell[53503, 1328, 248, 5, 70, "Input",ExpressionUUID->"2563d1c7-294f-4f5b-a46d-c75be04094c2",
+ CellID->77195591],
+Cell[53754, 1335, 146, 2, 70, "Output",ExpressionUUID->"eecfdbbb-796b-4aca-9a4e-f933f32efb67",
+ CellID->1307979569]
+}, Open  ]]
+}, Open  ]],
+Cell[53927, 1341, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"7b5853c4-fe6a-46af-aebe-3512234dc895",
+ CellID->1222207036],
+Cell[CellGroupData[{
+Cell[54195, 1350, 129, 1, 70, "ExampleSubsection",ExpressionUUID->"80a7386a-45ab-44c6-9c00-a10c57748438",
+ CellID->8122978],
+Cell[54327, 1353, 265, 5, 70, "ExampleText",ExpressionUUID->"072767f2-185e-45e8-9d15-170653071e0c",
+ CellID->395161749],
+Cell[CellGroupData[{
+Cell[54617, 1362, 196, 4, 70, "Input",ExpressionUUID->"9b1092e5-719f-4917-9b15-cf9a3d90adbe",
+ CellID->748746049],
+Cell[54816, 1368, 150, 2, 70, "Output",ExpressionUUID->"961e61e3-64fe-4f4d-8271-a4af3ce0414f",
+ CellID->1720093408]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[55005, 1375, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+ CellID->1305812373],
+Cell[55260, 1382, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+ CellID->1653164318],
+Cell[55520, 1389, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+ CellID->589267740]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[55806, 1399, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+ CellID->311882160],
+Cell[55919, 1402, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[56420, 1418, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+ CellID->1755438392],
+Cell[56908, 1433, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+ CellID->686433507],
+Cell[57045, 1437, 165, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+ CellID->605800465],
+Cell[57213, 1441, 162, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+ CellID->468444828],
+Cell[57378, 1445, 174, 2, 70, "Categorization",ExpressionUUID->"9944f4f8-0359-4876-8e82-5e00e168f316",
+ CellID->1141877058]
+}, Closed]],
+Cell[57567, 1450, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[CellGroupData[{
+Cell[57702, 1455, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+ CellID->1872225408],
+Cell[57825, 1458, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+ CellID->1562036412],
+Cell[57977, 1462, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+ CellID->158391909],
+Cell[58117, 1466, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+ CellID->1360575930],
+Cell[58256, 1470, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+ CellID->793782254]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,403 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     15197,        394]
+NotebookOptionsPosition[      9381,        274]
+NotebookOutlinePosition[     10435,        303]
+CellTagsIndexPosition[     10392,        300]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Noise & Decoherence", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell[TextData[{
+ "Connect microscopic noise sources to macroscopic decoherence times via \
+Fermi\[CloseCurlyQuote]s golden rule and filter-function theory. Define noise \
+power spectral densities, evaluate dynamical-decoupling filter functions for \
+Ramsey, Hahn, and CPMG protocols, and predict ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "1"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "da0deed1-dca1-4cf0-b05b-ed9e194d2a52"],
+ " and ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["T", "TI"], "\[CurlyPhi]"]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "cb3aa2eb-1f05-48c1-8283-8462d32095cc"],
+ " from noise spectra. Identify flux sweet spots where first-order flux \
+dephasing vanishes."
+}], "GuideAbstract",
+ CellID->38413307,ExpressionUUID->"5baffc1c-c3c4-41c9-b01e-dbf2a56b298c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["Noise Spectra", "GuideFunctionsSubsection",
+ CellID->789354034,ExpressionUUID->"0350d89a-2316-45bd-82d7-91fb7b6a51c4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["NoisePSD"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/NoisePSD", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "b511ce02-70db-49e2-808d-269decb2fa12"],
+ " \[LongDash] ",
+ "power spectral density (1/f, white, Lorentzian, custom)"
+}], "GuideText",
+ CellID->1622978094,ExpressionUUID->"07d7653f-da00-4bfd-b9c3-e37be214a1e7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Filter Functions", "GuideFunctionsSubsection",
+ CellID->1547916916,ExpressionUUID->"48f5694d-1df4-424c-a38a-df9d6c67c35b"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FilterFunction"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/FilterFunction", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2ec2d8c8-210f-4452-a396-e9d5077c1a06"],
+ " \[LongDash] ",
+ "dynamical-decoupling filter for Ramsey, Echo, and CPMG-N protocols"
+}], "GuideText",
+ CellID->2039591092,ExpressionUUID->"bd69d14b-d458-42fd-9528-dd716090c700"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Predicting Decoherence Rates", "GuideFunctionsSubsection",
+ CellID->115596729,ExpressionUUID->"c9c5b8a5-6fb0-43a0-9e50-9c1b77739675"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["T1FromNoise"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/T1FromNoise", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "889a14ed-8a64-4283-9503-5684cd0666c8"],
+ " \[LongDash] ",
+ "Fermi\[CloseCurlyQuote]s-golden-rule relaxation rate from transverse noise"
+}], "GuideText",
+ CellID->739481171,ExpressionUUID->"e0034380-7394-451f-8068-61a564af8a04"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TphiFromNoise"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TphiFromNoise", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2437c492-e799-4da3-a41b-8321d2a1c7a4"],
+ " \[LongDash] ",
+ "pure dephasing rate from longitudinal noise and frequency susceptibility"
+}], "GuideText",
+ CellID->381270345,ExpressionUUID->"34662e62-c046-4274-b05c-bb6eeb163353"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SweetSpotAnalysis"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/SweetSpotAnalysis", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "be49b50c-b7ac-40ca-b042-e979d1ba065d"],
+ " \[LongDash] ",
+ "flux sweet-spot diagnostics for a tunable transmon"
+}], "GuideText",
+ CellID->280865291,ExpressionUUID->"cf2299d6-9eea-4d95-85b9-a05786a2fe7a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[ButtonBox["TransmonLab",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"GuideMoreAbout",
+ CellID->993269025,ExpressionUUID->"5b035fb3-0cc8-4031-adeb-560159a549c9"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[TextData[ButtonBox["Krantz et al., A Quantum Engineer\[CloseCurlyQuote]s \
+Guide (arXiv:1904.06560)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/1904.06560"], None}]], "GuideRelatedLinks",
+ CellID->1304387619,ExpressionUUID->"0d121503-d5c3-4750-a0b9-50de8733e29e"],
+
+Cell[TextData[ButtonBox["Bishop, Circuit Quantum Electrodynamics \
+(arXiv:1007.3520)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/1007.3520"], None}]], "GuideRelatedLinks",
+ CellID->574432246,ExpressionUUID->"161432ba-4d8f-4faa-8c6f-1f7e0d2349ed"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["\<\
+WolframQuantumComputation/TransmonLab/guide/NoiseAndDecoherence\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->1823435243,ExpressionUUID->"6eb96eaf-0a9a-44f0-8cf5-739408c82b44"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["noise", "Keywords",
+ CellID->1904854993,ExpressionUUID->"d3607053-12ee-45b8-8779-e57013073ee1"],
+
+Cell["decoherence", "Keywords",
+ CellID->697096852,ExpressionUUID->"4ea81db1-6f29-4bec-8243-1e7a618f02ee"],
+
+Cell["1/f noise", "Keywords",
+ CellID->2032242291,ExpressionUUID->"9177a67e-199d-4563-b4f2-a76f1c88e0bd"],
+
+Cell["filter function", "Keywords",
+ CellID->481787774,ExpressionUUID->"b7efc72a-2e24-4ce7-a09b-ba891731c8f8"],
+
+Cell["dynamical decoupling", "Keywords",
+ CellID->1131092082,ExpressionUUID->"0d554fdd-2c28-40ac-82d4-cab8aa219810"],
+
+Cell["CPMG", "Keywords",
+ CellID->885868782,ExpressionUUID->"b70fc5f9-30c5-42d3-b170-388b7e200937"],
+
+Cell["Hahn echo", "Keywords",
+ CellID->1314824822,ExpressionUUID->"08dd6491-f73b-4b18-bc03-cb36a8546342"],
+
+Cell["Ramsey", "Keywords",
+ CellID->1011050122,ExpressionUUID->"41dd8701-6e72-4171-913b-2a290a8119fa"],
+
+Cell["T1", "Keywords",
+ CellID->97071714,ExpressionUUID->"7fb64309-ed5e-4a89-9745-f87afb23f37f"],
+
+Cell["Tphi", "Keywords",
+ CellID->627262807,ExpressionUUID->"280eba41-5aaf-4a8c-b63d-197bca6f5678"],
+
+Cell["sweet spot", "Keywords",
+ CellID->1137553282,ExpressionUUID->"4a8c755b-36eb-465f-ba13-9e66024a7d29"],
+
+Cell["flux noise", "Keywords",
+ CellID->184160788,ExpressionUUID->"c6d08af4-2d06-4a62-b39a-85960fa7bdab"],
+
+Cell["Fermi golden rule", "Keywords",
+ CellID->947073393,ExpressionUUID->"f4111433-862d-4536-979e-b003b8608548"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "NoiseAndDecoherence", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "noise", "decoherence", "1/f noise", "filter function", 
+      "dynamical decoupling", "CPMG", "Hahn echo", "Ramsey", "T1", "Tphi", 
+      "sweet spot", "flux noise", "Fermi golden rule"}, "summary" -> "", 
+    "paclet" -> "WolframQuantumComputation/TransmonLab", "uri" -> 
+    "WolframQuantumComputation/TransmonLab/guide/NoiseAndDecoherence", "type" -> 
+    "Guide", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 116, 1, 70, "GuideTitle",ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3",
+ CellID->942062912],
+Cell[695, 25, 838, 19, 70, "GuideAbstract",ExpressionUUID->"5baffc1c-c3c4-41c9-b01e-dbf2a56b298c",
+ CellID->38413307]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1570, 49, 109, 1, 70, "GuideFunctionsSection",ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774",
+ CellID->1866139230],
+Cell[CellGroupData[{
+Cell[1704, 54, 124, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"0350d89a-2316-45bd-82d7-91fb7b6a51c4",
+ CellID->789354034],
+Cell[1831, 57, 559, 14, 70, "GuideText",ExpressionUUID->"07d7653f-da00-4bfd-b9c3-e37be214a1e7",
+ CellID->1622978094]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2427, 76, 128, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"48f5694d-1df4-424c-a38a-df9d6c67c35b",
+ CellID->1547916916],
+Cell[2558, 79, 582, 14, 70, "GuideText",ExpressionUUID->"bd69d14b-d458-42fd-9528-dd716090c700",
+ CellID->2039591092]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3177, 98, 139, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"c9c5b8a5-6fb0-43a0-9e50-9c1b77739675",
+ CellID->115596729],
+Cell[3319, 101, 583, 14, 70, "GuideText",ExpressionUUID->"e0034380-7394-451f-8068-61a564af8a04",
+ CellID->739481171],
+Cell[3905, 117, 585, 14, 70, "GuideText",ExpressionUUID->"34662e62-c046-4274-b05c-bb6eeb163353",
+ CellID->381270345],
+Cell[4493, 133, 571, 14, 70, "GuideText",ExpressionUUID->"cf2299d6-9eea-4d95-85b9-a05786a2fe7a",
+ CellID->280865291]
+}, Open  ]]
+}, Open  ]],
+Cell[5091, 151, 118, 1, 70, "GuideTutorialsSection",ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8",
+ CellID->415694126],
+Cell[CellGroupData[{
+Cell[5234, 156, 189, 2, 70, "GuideMoreAboutSection",ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50",
+ CellID->23220180],
+Cell[5426, 160, 237, 5, 70, "GuideMoreAbout",ExpressionUUID->"5b035fb3-0cc8-4031-adeb-560159a549c9",
+ CellID->993269025]
+}, Open  ]],
+Cell[5678, 168, 124, 1, 70, "GuideRelatedLinksSection",ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049",
+ CellID->415694148],
+Cell[5805, 171, 296, 5, 70, "GuideRelatedLinks",ExpressionUUID->"0d121503-d5c3-4750-a0b9-50de8733e29e",
+ CellID->1304387619],
+Cell[6104, 178, 274, 5, 70, "GuideRelatedLinks",ExpressionUUID->"161432ba-4d8f-4faa-8c6f-1f7e0d2349ed",
+ CellID->574432246],
+Cell[CellGroupData[{
+Cell[6403, 187, 110, 1, 70, "MetadataSection",ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2",
+ CellID->311882160],
+Cell[6516, 190, 476, 12, 70, "History",ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[7017, 206, 123, 1, 70, "CategorizationSection",ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b",
+ CellID->1122911449],
+Cell[7143, 209, 133, 2, 70, "Categorization",ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475",
+ CellID->686433507],
+Cell[7279, 213, 165, 2, 70, "Categorization",ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c",
+ CellID->605800465],
+Cell[7447, 217, 162, 2, 70, "Categorization",ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e",
+ CellID->468444828],
+Cell[7612, 221, 192, 4, 70, "Categorization",ExpressionUUID->"6eb96eaf-0a9a-44f0-8cf5-739408c82b44",
+ CellID->1823435243]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[7841, 230, 111, 1, 70, "KeywordsSection",ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead",
+ CellID->1427428552],
+Cell[7955, 233, 101, 1, 70, "Keywords",ExpressionUUID->"d3607053-12ee-45b8-8779-e57013073ee1",
+ CellID->1904854993],
+Cell[8059, 236, 106, 1, 70, "Keywords",ExpressionUUID->"4ea81db1-6f29-4bec-8243-1e7a618f02ee",
+ CellID->697096852],
+Cell[8168, 239, 105, 1, 70, "Keywords",ExpressionUUID->"9177a67e-199d-4563-b4f2-a76f1c88e0bd",
+ CellID->2032242291],
+Cell[8276, 242, 110, 1, 70, "Keywords",ExpressionUUID->"b7efc72a-2e24-4ce7-a09b-ba891731c8f8",
+ CellID->481787774],
+Cell[8389, 245, 116, 1, 70, "Keywords",ExpressionUUID->"0d554fdd-2c28-40ac-82d4-cab8aa219810",
+ CellID->1131092082],
+Cell[8508, 248, 99, 1, 70, "Keywords",ExpressionUUID->"b70fc5f9-30c5-42d3-b170-388b7e200937",
+ CellID->885868782],
+Cell[8610, 251, 105, 1, 70, "Keywords",ExpressionUUID->"08dd6491-f73b-4b18-bc03-cb36a8546342",
+ CellID->1314824822],
+Cell[8718, 254, 102, 1, 70, "Keywords",ExpressionUUID->"41dd8701-6e72-4171-913b-2a290a8119fa",
+ CellID->1011050122],
+Cell[8823, 257, 96, 1, 70, "Keywords",ExpressionUUID->"7fb64309-ed5e-4a89-9745-f87afb23f37f",
+ CellID->97071714],
+Cell[8922, 260, 99, 1, 70, "Keywords",ExpressionUUID->"280eba41-5aaf-4a8c-b63d-197bca6f5678",
+ CellID->627262807],
+Cell[9024, 263, 106, 1, 70, "Keywords",ExpressionUUID->"4a8c755b-36eb-465f-ba13-9e66024a7d29",
+ CellID->1137553282],
+Cell[9133, 266, 105, 1, 70, "Keywords",ExpressionUUID->"c6d08af4-2d06-4a62-b39a-85960fa7bdab",
+ CellID->184160788],
+Cell[9241, 269, 112, 1, 70, "Keywords",ExpressionUUID->"f4111433-862d-4536-979e-b003b8608548",
+ CellID->947073393]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

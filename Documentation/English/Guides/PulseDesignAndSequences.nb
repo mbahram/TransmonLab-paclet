@@ -1,0 +1,459 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     17071,        450]
+NotebookOptionsPosition[     11212,        328]
+NotebookOutlinePosition[     12233,        357]
+CellTagsIndexPosition[     12190,        354]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Pulse Design & Sequences", "GuideTitle",
+ CellID->942062912,ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3"],
+
+Cell["\<\
+Build microwave control pulses and assemble them into ordered experimental \
+sequences for transmon qubits. Define shaped waveforms (Gaussian, DRAG, \
+FlatTop, custom), schedule them on named hardware elements with explicit \
+timing, and parameter-sweep over any pulse property or system parameter to \
+run calibration campaigns.\
+\>", "GuideAbstract",
+ CellID->38413307,ExpressionUUID->"c6b2f9aa-9ecf-459f-bd00-e8a5d7d5cb69"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["", "GuideFunctionsSection",
+ CellID->1866139230,ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774"],
+
+Cell[CellGroupData[{
+
+Cell["Pulse Construction", "GuideFunctionsSubsection",
+ CellID->789354034,ExpressionUUID->"adaddf75-7580-4e2b-b973-a43a3dd7dfcc"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Pulse"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Pulse", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "aa8147ed-86bc-4230-b349-aba11430893a"],
+ " \[LongDash] ",
+ "shaped microwave pulse (Gaussian, DRAG, FlatTop, Cosine, Square, function, \
+samples, symbolic)"
+}], "GuideText",
+ CellID->1622978094,ExpressionUUID->"e1d640db-919e-499c-851f-119b788137a0"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ScaledPulse"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/ScaledPulse", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "4f5f3e8f-0a16-40bd-959e-d692861a9baf"],
+ " \[LongDash] ",
+ "\[Bullet] ",
+ Cell[BoxData["Amplitude"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "a824716b-f798-4d65-8401-81f4b0a46acf"],
+ " \[LongDash] amplitude-scaled copy of a pulse"
+}], "GuideText",
+ CellID->1447589432,ExpressionUUID->"94759eb0-6353-4482-a0b8-4c5ac352d16e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Sequence Building", "GuideFunctionsSubsection",
+ CellID->1547916916,ExpressionUUID->"f8aff384-a41a-4098-bb85-e1bb5b3e5969"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PulseSequence"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/PulseSequence", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "dd9b2737-4c89-4c43-bd2f-328b55250531"],
+ " \[LongDash] ",
+ "ordered list of operations on named hardware elements"
+}], "GuideText",
+ CellID->2039591092,ExpressionUUID->"ef89e6a8-4757-4c77-a78d-6dae20b74183"],
+
+Cell["\t", "GuideDelimiter",
+ CellID->420331958,ExpressionUUID->"a657ef2d-0af2-4aa6-be7b-f5e464178dfc"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Drive"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Drive", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "20793d46-1a6f-4a8b-93bb-560cf830a4ef"],
+ " \[LongDash] ",
+ "\[Bullet] ",
+ Cell[BoxData["Readout"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "792759b9-4561-4bdb-b815-921cd5361c53"],
+ " \[Bullet] ",
+ Cell[BoxData["Delay"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "e4549aa0-b957-4d1a-b8b6-a0a935fe5dba"],
+ " \[Bullet] ",
+ Cell[BoxData["Sync"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "17e6fd38-f1bd-4d12-ac9d-1897c212dad2"],
+ " \[Bullet] ",
+ Cell[BoxData["FrameRotation"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "8ecc3ec4-33c4-454b-8eae-cc79fd7b3de3"],
+ " \[Bullet] ",
+ Cell[BoxData["SetFrequency"], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "34be3ed3-6dfe-4c59-8631-36377ec61899"]
+}], "GuideText",
+ CellID->1973060541,ExpressionUUID->"08937f41-602f-4b55-acb5-a2256249c77e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Timeline Compilation", "GuideFunctionsSubsection",
+ CellID->115596729,ExpressionUUID->"bd8f9114-ae4f-431d-82ac-d45ee2c674e2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BuildTimeline"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BuildTimeline", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "c2952fdd-58f1-4aff-bd70-a2e3fac374d5"],
+ " \[LongDash] ",
+ "compile a PulseSequence into a sampled Timeline"
+}], "GuideText",
+ CellID->739481171,ExpressionUUID->"e3ff4b6a-e6e4-44b4-8af0-19c4f06921a7"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Timeline"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Timeline", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "8270fcb6-dfca-4fde-8b37-0521decc3c88"],
+ " \[LongDash] ",
+ "compiled timeline data object with envelopes, acquisitions, events"
+}], "GuideText",
+ CellID->381270345,ExpressionUUID->"995cd96a-8a65-4737-86b7-6fdfb697d305"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PulseSequencePlot"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/PulseSequencePlot", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "ff7e3228-b5ff-4b41-8602-a72beca3fe90"],
+ " \[LongDash] ",
+ "multi-lane waveform visualization"
+}], "GuideText",
+ CellID->280865291,ExpressionUUID->"0a76894f-2f17-4522-aab0-50d083c10668"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Parameter Sweeps", "GuideFunctionsSubsection",
+ CellID->1792360869,ExpressionUUID->"c86b26cc-1c37-498f-9d5a-bd038a269d71"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Sweep"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Sweep", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineGuideFunction",
+  TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
+  "2563ed9b-78cc-4040-bbad-eebbb0581ff8"],
+ " \[LongDash] ",
+ "parameter sweep specification over pulse Amplitude, Duration, Wait, \
+Frequency, or custom keys"
+}], "GuideText",
+ CellID->977764389,ExpressionUUID->"80878802-9b12-44da-9c60-157dab563f7f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["Tech Notes", "GuideTutorialsSection",
+ CellID->415694126,ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "GuideMoreAboutSection",
+ CellChangeTimes->{{3.8430423939366693`*^9, 3.843042395176153*^9}},
+ CellID->23220180,ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50"],
+
+Cell[TextData[ButtonBox["TransmonLab",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"GuideMoreAbout",
+ CellID->993269025,ExpressionUUID->"d12a8401-44ed-4cb3-89f9-8d116538775e"]
+}, Open  ]],
+
+Cell["Related Links", "GuideRelatedLinksSection",
+ CellID->415694148,ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049"],
+
+Cell[TextData[ButtonBox["Krantz et al., A Quantum Engineer\[CloseCurlyQuote]s \
+Guide (arXiv:1904.06560)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/1904.06560"], None}]], "GuideRelatedLinks",
+ CellID->1304387619,ExpressionUUID->"65542eac-e488-4ffd-9055-d15c9943d2d1"],
+
+Cell[TextData[ButtonBox["Motzoi et al., DRAG (arXiv:0901.0534)",
+ BaseStyle->"Hyperlink",
+ ButtonData->{
+   URL["https://arxiv.org/abs/0901.0534"], None}]], "GuideRelatedLinks",
+ CellID->574432246,ExpressionUUID->"35613726-6e9a-4d34-ba45-88d938ba7d34"],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"8042be5c-0c76-46b3-86b4-3979f9a7592e"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"33838997-9c86-4f7e-a86c-465a8baa0509"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "f4a6f470-53c8-4e44-a786-272e7e70dce6"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b"],
+
+Cell["Guide", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e"],
+
+Cell["\<\
+WolframQuantumComputation/TransmonLab/guide/PulseDesignAndSequences\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->1823435243,ExpressionUUID->"cd796efb-423a-4738-a731-be93003c1949"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
+
+Cell["pulse design", "Keywords",
+ CellID->1904854993,ExpressionUUID->"31fa3092-3fc0-436b-928f-5c59969d2fc4"],
+
+Cell["pulse sequence", "Keywords",
+ CellID->697096852,ExpressionUUID->"8132a267-df23-44f6-9d9d-5eaf9e003e4e"],
+
+Cell["DRAG", "Keywords",
+ CellID->2032242291,ExpressionUUID->"cc119897-07e6-434a-a25e-e2fd8ac92fb3"],
+
+Cell["Gaussian pulse", "Keywords",
+ CellID->481787774,ExpressionUUID->"54f34dc9-20ee-4df9-9bc5-669d3aa4f29d"],
+
+Cell["FlatTop pulse", "Keywords",
+ CellID->1131092082,ExpressionUUID->"bcd06312-f13f-4453-88f5-919c0b8a232f"],
+
+Cell["amplitude calibration", "Keywords",
+ CellID->885868782,ExpressionUUID->"68bfc23c-43ba-4b1f-84fd-6cd7ec370e71"],
+
+Cell["parameter sweep", "Keywords",
+ CellID->1314824822,ExpressionUUID->"afee33af-85f7-44fc-8a96-2ade4ca85ffc"],
+
+Cell["timeline", "Keywords",
+ CellID->1011050122,ExpressionUUID->"a3148ba2-51fb-4d84-8e7c-8658e0e98719"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "PulseDesignAndSequences", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "pulse design", "pulse sequence", "DRAG", "Gaussian pulse", 
+      "FlatTop pulse", "amplitude calibration", "parameter sweep", 
+      "timeline"}, "summary" -> "", "paclet" -> 
+    "WolframQuantumComputation/TransmonLab", "uri" -> 
+    "WolframQuantumComputation/TransmonLab/guide/PulseDesignAndSequences", 
+    "type" -> "Guide", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "GuidePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"4f3dd705-9635-4464-b348-9b4dec79eac8"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 121, 1, 70, "GuideTitle",ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3",
+ CellID->942062912],
+Cell[700, 25, 436, 7, 70, "GuideAbstract",ExpressionUUID->"c6b2f9aa-9ecf-459f-bd00-e8a5d7d5cb69",
+ CellID->38413307]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1173, 37, 109, 1, 70, "GuideFunctionsSection",ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774",
+ CellID->1866139230],
+Cell[CellGroupData[{
+Cell[1307, 42, 129, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"adaddf75-7580-4e2b-b973-a43a3dd7dfcc",
+ CellID->789354034],
+Cell[1439, 45, 593, 15, 70, "GuideText",ExpressionUUID->"e1d640db-919e-499c-851f-119b788137a0",
+ CellID->1622978094],
+Cell[2035, 62, 701, 18, 70, "GuideText",ExpressionUUID->"94759eb0-6353-4482-a0b8-4c5ac352d16e",
+ CellID->1447589432]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2773, 85, 129, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"f8aff384-a41a-4098-bb85-e1bb5b3e5969",
+ CellID->1547916916],
+Cell[2905, 88, 567, 14, 70, "GuideText",ExpressionUUID->"ef89e6a8-4757-4c77-a78d-6dae20b74183",
+ CellID->2039591092],
+Cell[3475, 104, 103, 1, 70, "GuideDelimiter",ExpressionUUID->"a657ef2d-0af2-4aa6-be7b-f5e464178dfc",
+ CellID->420331958],
+Cell[3581, 107, 1223, 33, 70, "GuideText",ExpressionUUID->"08937f41-602f-4b55-acb5-a2256249c77e",
+ CellID->1973060541]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4841, 145, 131, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"bd8f9114-ae4f-431d-82ac-d45ee2c674e2",
+ CellID->115596729],
+Cell[4975, 148, 560, 14, 70, "GuideText",ExpressionUUID->"e3ff4b6a-e6e4-44b4-8af0-19c4f06921a7",
+ CellID->739481171],
+Cell[5538, 164, 569, 14, 70, "GuideText",ExpressionUUID->"995cd96a-8a65-4737-86b7-6fdfb697d305",
+ CellID->381270345],
+Cell[6110, 180, 554, 14, 70, "GuideText",ExpressionUUID->"0a76894f-2f17-4522-aab0-50d083c10668",
+ CellID->280865291]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6701, 199, 128, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"c86b26cc-1c37-498f-9d5a-bd038a269d71",
+ CellID->1792360869],
+Cell[6832, 202, 592, 15, 70, "GuideText",ExpressionUUID->"80878802-9b12-44da-9c60-157dab563f7f",
+ CellID->977764389]
+}, Open  ]]
+}, Open  ]],
+Cell[7451, 221, 118, 1, 70, "GuideTutorialsSection",ExpressionUUID->"90fbef20-ae74-4ea3-a50b-de22929861f8",
+ CellID->415694126],
+Cell[CellGroupData[{
+Cell[7594, 226, 189, 2, 70, "GuideMoreAboutSection",ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50",
+ CellID->23220180],
+Cell[7786, 230, 237, 5, 70, "GuideMoreAbout",ExpressionUUID->"d12a8401-44ed-4cb3-89f9-8d116538775e",
+ CellID->993269025]
+}, Open  ]],
+Cell[8038, 238, 124, 1, 70, "GuideRelatedLinksSection",ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049",
+ CellID->415694148],
+Cell[8165, 241, 296, 5, 70, "GuideRelatedLinks",ExpressionUUID->"65542eac-e488-4ffd-9055-d15c9943d2d1",
+ CellID->1304387619],
+Cell[8464, 248, 252, 4, 70, "GuideRelatedLinks",ExpressionUUID->"35613726-6e9a-4d34-ba45-88d938ba7d34",
+ CellID->574432246],
+Cell[CellGroupData[{
+Cell[8741, 256, 110, 1, 70, "MetadataSection",ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2",
+ CellID->311882160],
+Cell[8854, 259, 476, 12, 70, "History",ExpressionUUID->"6e43ae3a-1f84-4ca3-8250-559a053a9513",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[9355, 275, 123, 1, 70, "CategorizationSection",ExpressionUUID->"cbe57f1c-788c-4a86-8338-08191b5d7b7b",
+ CellID->1122911449],
+Cell[9481, 278, 133, 2, 70, "Categorization",ExpressionUUID->"4bb65dd8-004f-4758-b626-8984c4a9f475",
+ CellID->686433507],
+Cell[9617, 282, 165, 2, 70, "Categorization",ExpressionUUID->"ea3b4732-cbcc-4f28-9e20-bfabae54c52c",
+ CellID->605800465],
+Cell[9785, 286, 162, 2, 70, "Categorization",ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e",
+ CellID->468444828],
+Cell[9950, 290, 196, 4, 70, "Categorization",ExpressionUUID->"cd796efb-423a-4738-a731-be93003c1949",
+ CellID->1823435243]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[10183, 299, 111, 1, 70, "KeywordsSection",ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead",
+ CellID->1427428552],
+Cell[10297, 302, 108, 1, 70, "Keywords",ExpressionUUID->"31fa3092-3fc0-436b-928f-5c59969d2fc4",
+ CellID->1904854993],
+Cell[10408, 305, 109, 1, 70, "Keywords",ExpressionUUID->"8132a267-df23-44f6-9d9d-5eaf9e003e4e",
+ CellID->697096852],
+Cell[10520, 308, 100, 1, 70, "Keywords",ExpressionUUID->"cc119897-07e6-434a-a25e-e2fd8ac92fb3",
+ CellID->2032242291],
+Cell[10623, 311, 109, 1, 70, "Keywords",ExpressionUUID->"54f34dc9-20ee-4df9-9bc5-669d3aa4f29d",
+ CellID->481787774],
+Cell[10735, 314, 109, 1, 70, "Keywords",ExpressionUUID->"bcd06312-f13f-4453-88f5-919c0b8a232f",
+ CellID->1131092082],
+Cell[10847, 317, 116, 1, 70, "Keywords",ExpressionUUID->"68bfc23c-43ba-4b1f-84fd-6cd7ec370e71",
+ CellID->885868782],
+Cell[10966, 320, 111, 1, 70, "Keywords",ExpressionUUID->"afee33af-85f7-44fc-8a96-2ade4ca85ffc",
+ CellID->1314824822],
+Cell[11080, 323, 104, 1, 70, "Keywords",ExpressionUUID->"a3148ba2-51fb-4d84-8e7c-8658e0e98719",
+ CellID->1011050122]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

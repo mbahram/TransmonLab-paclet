@@ -1,0 +1,3327 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    144279,       3318]
+NotebookOptionsPosition[    131752,       3047]
+NotebookOutlinePosition[    132963,       3082]
+CellTagsIndexPosition[    132882,       3077]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["SetFrequency", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"51b5d8ce-4971-4a2b-98e6-79d9548e0776"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["SetFrequency"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/SetFrequency", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", 
+   RowBox[{
+    StyleBox["element", "TI"], ",", 
+    StyleBox["freq", "TI"]}], "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "4bc1bf67-0ae5-499e-9756-319d0a2ba743"],
+ "\[LineSeparator]",
+ "updates the drive frequency of element to freq (in Hz) inside a \
+PulseSequence; subsequent drives on element use the new IF until another \
+SetFrequency overrides it."
+}], "Usage",
+ CellID->38413307,ExpressionUUID->"c9bf18c3-e57e-4c58-91ee-cba4342282e2"],
+
+Cell["\<\
+SetFrequency is an inert operation head consumed by BuildTimeline. It does \
+not insert any envelope samples; it instead emits a FrequencyUpdate event \
+into the Timeline at the timestamp where it appears.\
+\>", "Notes",
+ CellID->1798147401,ExpressionUUID->"b71387e7-fcab-4f0d-85cd-67522f6423c9"],
+
+Cell["\<\
+The frequency argument is taken in Hz (the same unit used by TransmonSystem's \
+\"QubitFrequency\" and \"ResonatorFrequency\" parameters); the downstream \
+physics solver converts to angular frequency as needed.\
+\>", "Notes",
+ CellID->844681989,ExpressionUUID->"8d69e82f-547b-4ef0-844f-cd84c9045141"],
+
+Cell["\<\
+SetFrequency is a zero-duration operation; the element clock is not advanced \
+and no envelope samples are placed.\
+\>", "Notes",
+ CellID->2073722686,ExpressionUUID->"0ec203b7-cca1-4823-b30c-e52bee9b64af"],
+
+Cell["\<\
+Frequency updates persist on the named element until the next SetFrequency on \
+that element. Different elements track their IFs independently.\
+\>", "Notes",
+ CellID->1370450921,ExpressionUUID->"8171eaf8-ce3d-4f70-b6a3-5e03453074c9"],
+
+Cell["\<\
+The frequency argument may be symbolic; SetFrequency stores it without \
+evaluation.\
+\>", "Notes",
+ CellID->1728409084,ExpressionUUID->"3316098f-fbc1-4f2e-8e3d-c2a5b54aae2d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Drive"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Drive", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "534febe2-cab7-4b97-8931-f57e51041a6b"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Delay"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Delay", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "1bfdc53a-f248-40a9-8287-9f940a750de5"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Sync"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Sync", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "985a7eeb-6abd-4480-8758-b409da1cb904"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Readout"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Readout", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "5abf985b-e750-4211-95c5-1614e4f5de56"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FrameRotation"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/FrameRotation", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "23c730b2-0c64-490b-be79-c8e38b1ba6dd"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PulseSequence"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/PulseSequence", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "d2606327-f762-44e0-be13-080828786f03"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BuildTimeline"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/BuildTimeline", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "8e3612c0-e46d-495a-b968-cf0a87ebbdba"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Timeline"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Timeline", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "c5fb4ba6-874a-4aae-abee-4e616909a3b2"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonSystem"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonSystem", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "6151acf7-f8a5-4afc-9abb-23158a733e5d"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Sweep"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/Sweep", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "2cc44042-a658-41f6-8823-2b8c0436092d"]
+}], "SeeAlso",
+ CellID->639866715,ExpressionUUID->"366609d3-39c8-4b6e-b245-25155c0ae75c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[TextData[ButtonBox["TransmonLab Overview",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/tutorial/TransmonLabOverview"]\
+], "Tutorials",
+ CellID->125422419,ExpressionUUID->"39eb544d-349c-411e-ba23-42fb424d8a4c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["TransmonLab",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"InlineFormula",ExpressionUUID->"4e03bb11-9893-41f0-b98e-8a68a288f1f5"]], \
+"MoreAbout",
+ CellID->993269025,ExpressionUUID->"7b4107f8-06c3-48e5-bd16-43f142e74260"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`TransmonLab`\>\"", 
+  "]"}]], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["Set the qubit drive frequency to 5.1 GHz:", "ExampleText",
+ CellID->1440440268,ExpressionUUID->"c4b9abf3-86ce-4ce3-9622-6d240af36003"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"SetFrequency", "[", 
+  RowBox[{"\"\<Qubit\>\"", ",", " ", "5.1*^9"}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1885745508,ExpressionUUID->"ac0ecf11-ee24-4d9c-bbc5-97a9df40686a"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["SetFrequency",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.10 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.10 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.1*^9],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->906972661,ExpressionUUID->"ddbb67bc-1c58-41da-9131-6b0ad50b2f65"]
+}, Open  ]],
+
+Cell["Set the readout drive frequency on the resonator element:", \
+"ExampleText",
+ CellID->1989669239,ExpressionUUID->"823549a8-2214-43a6-b213-1ca46189a88a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"SetFrequency", "[", 
+  RowBox[{"\"\<Resonator\>\"", ",", " ", "7.0*^9"}], "]"}]], "Input",
+ CellLabel->"In[2]:= ",
+ CellID->1231767977,ExpressionUUID->"6f756b27-71b7-4a07-ae26-53f469e96521"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["SetFrequency",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Resonator\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"7.00 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Resonator\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"7.00 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`SetFrequency["Resonator", 7.*^9],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[2]= ",
+ CellID->1022834448,ExpressionUUID->"338508d1-94d2-44d5-889c-9da2925e2b68"]
+}, Open  ]],
+
+Cell["\<\
+Use SetFrequency inside a PulseSequence to change the qubit IF between two \
+drives:\
+\>", "ExampleText",
+ CellID->1465355656,ExpressionUUID->"9a64b7d1-2c89-4c36-9161-ea59393b79d5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"seq", " ", "=", " ", 
+  RowBox[{"PulseSequence", "[", "\n", "    ", 
+   RowBox[{
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "    ", 
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", "5.2*^9"}], "]"}], ",", "\n", "    ", 
+    
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}]}], "\n", "  ", "]"}]}]], "Input",
+ CellLabel->"In[3]:= ",
+ CellID->1584493268,ExpressionUUID->"5e3a31fd-1286-48e0-8928-f33edb49ee26"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["PulseSequence",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"3\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"3\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Sequence: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"Drive\[Times]2 \[RightArrow] SetFrequency\[Times]1\"", 
+                  "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Est. duration: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"80. ns\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`PulseSequence[<|"Operations" -> {
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.2*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"]}, "Elements" -> {"Qubit"}|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[3]= ",
+ CellID->346861392,ExpressionUUID->"b9660d1f-ca39-4616-9767-5663c7c66d92"]
+}, Open  ]],
+
+Cell["\<\
+Inspect the stored operations to confirm SetFrequency is held inert:\
+\>", "ExampleText",
+ CellID->895933390,ExpressionUUID->"824f2a54-5fe1-41fb-9c0d-6197b9aeca94"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"seq", "[", "\"\<Operations\>\"", "]"}]], "Input",
+ CellLabel->"In[4]:= ",
+ CellID->1993119548,ExpressionUUID->"4a6ccbb7-b8c7-4c78-9b9b-70a693930375"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    RowBox[{
+     TagBox["Drive",
+      "SummaryHead"], "[", 
+     DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = 
+      "Ready"}, 
+      TemplateBox[{
+        PaneSelectorBox[{False -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.14, 0.22, 0.38], 
+                AbsoluteThickness[0.8], 
+                LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.8], 
+                LineBox[CompressedData["
+1:eJxVlFtIVFEUhiehIjO7mRmRoWFp9DYmleQPQWoRylhGlPggXh66aARJmiTY
+SMZ4yUpUwkqNRGUizFJIU0exRE09M4535+6MTlEPCnaRzjlrz4Y2HIbFObP2
++v9vrRWUkpmQ5qVQKFTiI/1WV0mnHWrNkehzSgFhSaU9y6EfsWq/XZUsxu2B
+6iVVWyfe/QqKzRPj+qyT3sa6LjwVEl1vxNitahO/6IaqIQ5e4QKU8tFB+/2G
+slCMc/20MeacXvSYDlZePCpAtxwq3tCHPa8FR3WEADGZmLEfBTlxSs0xAQlS
+OtVnRGS/0ORGCqD6vqDv8I+VSQiw5EgJB2DtqN5xKtpT7yBap9xXCuIF3JTK
+yxrCbH50izbJU/8wNvU/LD6QKUAhnxFcKDo/8OyBR88I3BvDOyObBMSapQtG
+Ub7tT3HppEffKPwLI55U+OtR1iMJGMNqSEnshzQ90yug2eEO0A7oIcsxCtjs
+++nb9TMGpl+PtNpb3T/tBuyXygk0ICfAPLpWN878MEC9di1votCIjHTpjKPU
+mt3lLJtg/hjROB11KUU3CSmbn9aIjt0t5dZ908yvCZxd3X43uGYGK1K65QmE
+JZ7Y24w55t8k+nQJuV2/5xElJ5zC+qL8nY02E/NzCiG1JW9rhs2Qy1NPo/Jy
+09+YVgvzdwZjitM+jx9ZMTQoHTGuty0cSrIxv2cxvOHV8a9b7NglFziHreve
+p849tzP/5zB4tSH5pY8DcrqkeWhq7oW2xzsYDxNk2ekOpsfE3xMfE/8/6TPB
+l+UnXmYMsftJrxkjrD7iJ8asftJvQQXTRzwtCGb6KZ2F+0N8rdw/8sfK/SU8
+Vu4/+WXjfIi/jfMj/2woZnypH+y4z/iTn3bc+a8/7Ehl/UP+OuDN+iuD+dbE
++k+2r83B+5P6Z4H3L/m/wPub+mmB9z/xcPL5IB5OPj/Ew8nni3g4+fwRDxef
+T+LhQi+bX+Lh4vNNPBb5/BOPRb4fiMci3x/EY4nvF+KxxPcP8Vji+4l4uPn+
+Ih5uvt+Ih5vvv3/RnJU8
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[{{0.5, 0.9}, {0.5, 0.75}}], 
+                PolygonBox[{{0.5, 0.72}, {0.44, 0.78}, {0.56, 0.78}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Pulse: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Gaussian\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}], True -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.14, 0.22, 0.38], 
+                AbsoluteThickness[0.8], 
+                LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.8], 
+                LineBox[CompressedData["
+1:eJxVlFtIVFEUhiehIjO7mRmRoWFp9DYmleQPQWoRylhGlPggXh66aARJmiTY
+SMZ4yUpUwkqNRGUizFJIU0exRE09M4535+6MTlEPCnaRzjlrz4Y2HIbFObP2
++v9vrRWUkpmQ5qVQKFTiI/1WV0mnHWrNkehzSgFhSaU9y6EfsWq/XZUsxu2B
+6iVVWyfe/QqKzRPj+qyT3sa6LjwVEl1vxNitahO/6IaqIQ5e4QKU8tFB+/2G
+slCMc/20MeacXvSYDlZePCpAtxwq3tCHPa8FR3WEADGZmLEfBTlxSs0xAQlS
+OtVnRGS/0ORGCqD6vqDv8I+VSQiw5EgJB2DtqN5xKtpT7yBap9xXCuIF3JTK
+yxrCbH50izbJU/8wNvU/LD6QKUAhnxFcKDo/8OyBR88I3BvDOyObBMSapQtG
+Ub7tT3HppEffKPwLI55U+OtR1iMJGMNqSEnshzQ90yug2eEO0A7oIcsxCtjs
+++nb9TMGpl+PtNpb3T/tBuyXygk0ICfAPLpWN878MEC9di1votCIjHTpjKPU
+mt3lLJtg/hjROB11KUU3CSmbn9aIjt0t5dZ908yvCZxd3X43uGYGK1K65QmE
+JZ7Y24w55t8k+nQJuV2/5xElJ5zC+qL8nY02E/NzCiG1JW9rhs2Qy1NPo/Jy
+09+YVgvzdwZjitM+jx9ZMTQoHTGuty0cSrIxv2cxvOHV8a9b7NglFziHreve
+p849tzP/5zB4tSH5pY8DcrqkeWhq7oW2xzsYDxNk2ekOpsfE3xMfE/8/6TPB
+l+UnXmYMsftJrxkjrD7iJ8asftJvQQXTRzwtCGb6KZ2F+0N8rdw/8sfK/SU8
+Vu4/+WXjfIi/jfMj/2woZnypH+y4z/iTn3bc+a8/7Ehl/UP+OuDN+iuD+dbE
++k+2r83B+5P6Z4H3L/m/wPub+mmB9z/xcPL5IB5OPj/Ew8nni3g4+fwRDxef
+T+LhQi+bX+Lh4vNNPBb5/BOPRb4fiMci3x/EY4nvF+KxxPcP8Vji+4l4uPn+
+Ih5uvt+Ih5vvv3/RnJU8
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[{{0.5, 0.9}, {0.5, 0.75}}], 
+                PolygonBox[{{0.5, 0.72}, {0.44, 0.78}, {0.56, 0.78}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Pulse: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Gaussian\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}]}, 
+         Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+       "SummaryPanel"],
+      DynamicModuleValues:>{}], "]"}],
+    WolframQuantumComputation`TransmonLab`Drive[
+     WolframQuantumComputation`TransmonLab`Pulse[<|
+      "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+       "Options" -> <||>|>], "Qubit"],
+    Editable->False,
+    SelectWithContents->True,
+    Selectable->False], ",", 
+   InterpretationBox[
+    RowBox[{
+     TagBox["SetFrequency",
+      "SummaryHead"], "[", 
+     DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = 
+      "Ready"}, 
+      TemplateBox[{
+        PaneSelectorBox[{False -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+                 "]], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.5], 
+                Dashing[{0.03, 0.02}], 
+                LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+                Dashing[{}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"5.20 GHz\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}], True -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+                 "]], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.5], 
+                Dashing[{0.03, 0.02}], 
+                LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+                Dashing[{}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"5.20 GHz\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}]}, 
+         Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+       "SummaryPanel"],
+      DynamicModuleValues:>{}], "]"}],
+    WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.2*^9],
+    Editable->False,
+    SelectWithContents->True,
+    Selectable->False], ",", 
+   InterpretationBox[
+    RowBox[{
+     TagBox["Drive",
+      "SummaryHead"], "[", 
+     DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = 
+      "Ready"}, 
+      TemplateBox[{
+        PaneSelectorBox[{False -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.14, 0.22, 0.38], 
+                AbsoluteThickness[0.8], 
+                LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.8], 
+                LineBox[CompressedData["
+1:eJxVlFtIVFEUhiehIjO7mRmRoWFp9DYmleQPQWoRylhGlPggXh66aARJmiTY
+SMZ4yUpUwkqNRGUizFJIU0exRE09M4535+6MTlEPCnaRzjlrz4Y2HIbFObP2
++v9vrRWUkpmQ5qVQKFTiI/1WV0mnHWrNkehzSgFhSaU9y6EfsWq/XZUsxu2B
+6iVVWyfe/QqKzRPj+qyT3sa6LjwVEl1vxNitahO/6IaqIQ5e4QKU8tFB+/2G
+slCMc/20MeacXvSYDlZePCpAtxwq3tCHPa8FR3WEADGZmLEfBTlxSs0xAQlS
+OtVnRGS/0ORGCqD6vqDv8I+VSQiw5EgJB2DtqN5xKtpT7yBap9xXCuIF3JTK
+yxrCbH50izbJU/8wNvU/LD6QKUAhnxFcKDo/8OyBR88I3BvDOyObBMSapQtG
+Ub7tT3HppEffKPwLI55U+OtR1iMJGMNqSEnshzQ90yug2eEO0A7oIcsxCtjs
+++nb9TMGpl+PtNpb3T/tBuyXygk0ICfAPLpWN878MEC9di1votCIjHTpjKPU
+mt3lLJtg/hjROB11KUU3CSmbn9aIjt0t5dZ908yvCZxd3X43uGYGK1K65QmE
+JZ7Y24w55t8k+nQJuV2/5xElJ5zC+qL8nY02E/NzCiG1JW9rhs2Qy1NPo/Jy
+09+YVgvzdwZjitM+jx9ZMTQoHTGuty0cSrIxv2cxvOHV8a9b7NglFziHreve
+p849tzP/5zB4tSH5pY8DcrqkeWhq7oW2xzsYDxNk2ekOpsfE3xMfE/8/6TPB
+l+UnXmYMsftJrxkjrD7iJ8asftJvQQXTRzwtCGb6KZ2F+0N8rdw/8sfK/SU8
+Vu4/+WXjfIi/jfMj/2woZnypH+y4z/iTn3bc+a8/7Ehl/UP+OuDN+iuD+dbE
++k+2r83B+5P6Z4H3L/m/wPub+mmB9z/xcPL5IB5OPj/Ew8nni3g4+fwRDxef
+T+LhQi+bX+Lh4vNNPBb5/BOPRb4fiMci3x/EY4nvF+KxxPcP8Vji+4l4uPn+
+Ih5uvt+Ih5vvv3/RnJU8
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[{{0.5, 0.9}, {0.5, 0.75}}], 
+                PolygonBox[{{0.5, 0.72}, {0.44, 0.78}, {0.56, 0.78}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Pulse: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Gaussian\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}], True -> GridBox[{{
+              GraphicsBox[{
+                FaceForm[
+                 RGBColor[0.88, 0.93, 0.98]], 
+                EdgeForm[None], 
+                
+                RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+                 0.1], 
+                RGBColor[0.14, 0.22, 0.38], 
+                AbsoluteThickness[0.8], 
+                LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+                RGBColor[0.95, 0.65, 0.12], 
+                AbsoluteThickness[1.8], 
+                LineBox[CompressedData["
+1:eJxVlFtIVFEUhiehIjO7mRmRoWFp9DYmleQPQWoRylhGlPggXh66aARJmiTY
+SMZ4yUpUwkqNRGUizFJIU0exRE09M4535+6MTlEPCnaRzjlrz4Y2HIbFObP2
++v9vrRWUkpmQ5qVQKFTiI/1WV0mnHWrNkehzSgFhSaU9y6EfsWq/XZUsxu2B
+6iVVWyfe/QqKzRPj+qyT3sa6LjwVEl1vxNitahO/6IaqIQ5e4QKU8tFB+/2G
+slCMc/20MeacXvSYDlZePCpAtxwq3tCHPa8FR3WEADGZmLEfBTlxSs0xAQlS
+OtVnRGS/0ORGCqD6vqDv8I+VSQiw5EgJB2DtqN5xKtpT7yBap9xXCuIF3JTK
+yxrCbH50izbJU/8wNvU/LD6QKUAhnxFcKDo/8OyBR88I3BvDOyObBMSapQtG
+Ub7tT3HppEffKPwLI55U+OtR1iMJGMNqSEnshzQ90yug2eEO0A7oIcsxCtjs
+++nb9TMGpl+PtNpb3T/tBuyXygk0ICfAPLpWN878MEC9di1votCIjHTpjKPU
+mt3lLJtg/hjROB11KUU3CSmbn9aIjt0t5dZ908yvCZxd3X43uGYGK1K65QmE
+JZ7Y24w55t8k+nQJuV2/5xElJ5zC+qL8nY02E/NzCiG1JW9rhs2Qy1NPo/Jy
+09+YVgvzdwZjitM+jx9ZMTQoHTGuty0cSrIxv2cxvOHV8a9b7NglFziHreve
+p849tzP/5zB4tSH5pY8DcrqkeWhq7oW2xzsYDxNk2ekOpsfE3xMfE/8/6TPB
+l+UnXmYMsftJrxkjrD7iJ8asftJvQQXTRzwtCGb6KZ2F+0N8rdw/8sfK/SU8
+Vu4/+WXjfIi/jfMj/2woZnypH+y4z/iTn3bc+a8/7Ehl/UP+OuDN+iuD+dbE
++k+2r83B+5P6Z4H3L/m/wPub+mmB9z/xcPL5IB5OPj/Ew8nni3g4+fwRDxef
+T+LhQi+bX+Lh4vNNPBb5/BOPRb4fiMci3x/EY4nvF+KxxPcP8Vji+4l4uPn+
+Ih5uvt+Ih5vvv3/RnJU8
+                 "]], 
+                RGBColor[0.3, 0.55, 0.9], 
+                AbsoluteThickness[1.5], 
+                LineBox[{{0.5, 0.9}, {0.5, 0.75}}], 
+                PolygonBox[{{0.5, 0.72}, {0.44, 0.78}, {0.56, 0.78}}]}, 
+               ImageSize -> {35, 35}, 
+               PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> 
+               None], 
+              GridBox[{{
+                 RowBox[{
+                   TagBox["\"Pulse: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Gaussian\"", "SummaryItem"]}], 
+                 RowBox[{
+                   TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                   "\[InvisibleSpace]", 
+                   TagBox["\"Qubit\"", "SummaryItem"]}]}}, 
+               GridBoxAlignment -> {
+                "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+               False, GridBoxItemSize -> {
+                "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+               GridBoxSpacings -> {
+                "Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+               BaseStyle -> {
+                ShowStringCharacters -> False, NumberMarks -> False, 
+                 PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+            GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+            AutoDelete -> False, 
+            GridBoxItemSize -> {
+             "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+            BaselinePosition -> {1, 1}]}, 
+         Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+       "SummaryPanel"],
+      DynamicModuleValues:>{}], "]"}],
+    WolframQuantumComputation`TransmonLab`Drive[
+     WolframQuantumComputation`TransmonLab`Pulse[<|
+      "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+       "Options" -> <||>|>], "Qubit"],
+    Editable->False,
+    SelectWithContents->True,
+    Selectable->False]}], "}"}]], "Output",
+ CellLabel->"Out[4]= ",
+ CellID->1703823733,ExpressionUUID->"1aebdf79-9d1e-46ea-b8ad-c9e38f346236"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell["\<\
+The frequency argument may be symbolic; SetFrequency stores it without \
+evaluation:\
+\>", "ExampleText",
+ CellID->1019135521,ExpressionUUID->"52ad6339-ff7c-4a7c-ac52-19488cc8bc41"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"SetFrequency", "[", 
+  RowBox[{"\"\<Qubit\>\"", ",", " ", 
+   RowBox[{"Symbol", "[", "\"\<\[Omega]\>\"", "]"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->778033887,ExpressionUUID->"03bf4c75-cac3-4a92-a0a5-32ce39563b39"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["SetFrequency",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"\[Omega]\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"\[Omega]\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`SetFrequency[
+  "Qubit", MTNB$3k5h393ersp7`\[Omega]],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->584888712,ExpressionUUID->"1cd22ec2-51d8-4fe7-8b55-22b44fa0e4fa"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "be165a79-df6d-4785-a73f-f82a0ded97f8"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->2137773191,ExpressionUUID->"ce7e4cf9-9ee0-4d9e-93db-346d5a8821a5"],
+
+Cell["\<\
+A small detuning relative to the system's base qubit frequency is expressed \
+as an offset:\
+\>", "ExampleText",
+ CellID->309654430,ExpressionUUID->"5b82dbfd-c400-43bd-84db-a99a269b4edf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"sys", " ", "=", " ", 
+   RowBox[{"TransmonSystem", "[", 
+    RowBox[{"\"\<QubitFrequency\>\"", " ", "->", " ", "5.0*^9"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"SetFrequency", "[", 
+  RowBox[{"\"\<Qubit\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"sys", "[", "\"\<QubitFrequency\>\"", "]"}], " ", "+", " ", 
+    "2.0*^6"}]}], "]"}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->705999891,ExpressionUUID->"5f3c127b-a823-4600-88ea-b60ae9686e34"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["SetFrequency",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.00 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJw9UksoRFEYnpTUiBUpbwsxlAUWLPgsFGUhs7CiUF4Lr6I0YizMWmHhsZBY
+KBrKu8QwJpdmNA/jjsdgPGYUG2mUhZhzzt/56nYX5/zf6z9ZLT361iiNRqOL
+fOw/lGCuChg2UZHoGrPOhaBVF3vLtDtI+onNPguGMDvDsAcNxxt0DePH4dx9
+eb6bbnqv2z2Q80uRaXXRgpSa2hglM4SPOnbjCHm/r0H/YBBFHFZ8XczP5Cy/
+QuifYLo+7UjZeIE1nBtRsOFwrsNmW3gmP6fI5/NP0HNBBSUmw3ZTRYD8nZG/
+RwQMjPAcE2HtZLnRT37tWIkuLqyMv0Ufs9frwIhSMNC/7yP/F3DrbcPd01fE
+40Ryi8W+vnZJeZxY5fMeVHMBF847mz97DlyUz4VRb+P3oOIEU2sYd8Md97bV
+VeikvB7Jy+OoHnku8l/K+QxmJ90r+UUfXphJv72N4Qqp5E/0o8JB/hlbglmF
+kfKJvnwy/zejC/swRf2I/q7xx/GAck54g1LqV/R5Ax31z+2ZbmGh/Yh+7+T+
+HHaGO7lf0bef9hdEIjd4L9+H6P9evp9/W+lKGg==
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxVkU0oBGEcxicfQ6vksK6EsHtxcRSPE652XdSeFG4sbtSWQj4SBw4cl/NG
+JB+5rHJCJPag2PnYnZmd2RJ2c1ix7/z/bXlqmt56e97neX5NI5OB0TJJkvzF
+T/z3w92exF4SvtW7ieuaNPK+0EY8l0ThqSPSFdQxoMx6Y/0KDh9iv4VeFbs7
+Qgo+f4Xe4AyeNizaChZCUUmOvKCn6BbuVvEejJavDCewGc8VHVXs2SPNM+Yj
+yE7Fh7V82jr9gE5XGpZftZ8D/z0WbWGoYZXPws2T0JDn+34Rz6fjmP3mhN2s
+DnmI3ru9EdKxzXkaXcMUZEkoiSlRN5zCOfe5EvHiKVQ/U996YedNw897jI8J
+pVG1dtGS7TNw1iAM07isq51vtw24dT0GLvjsxgsZqOT7rl3MQBv7uTEkExX8
+XkDMN2jihPMQDxNfvC/xMLHOfYiHhQ/el3hYiPEexMMq7Us8MljiPYlHprSv
+6vLIoPCPh40j9iMeNr75PeJhY4vzEA8HBc5LPByccR/i4aCW+xKPbGlf4pGF
+zHv9AV1DWzA=
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              Dashing[{0.03, 0.02}], 
+              LineBox[{{0.5, 0.15}, {0.5, 0.85}}], 
+              Dashing[{}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              PolygonBox[{{0.5, 0.88}, {0.45, 0.82}, {0.55, 0.82}}]}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Element: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Frequency: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5.00 GHz\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.002*^9],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1529790625,ExpressionUUID->"d7415ede-28cf-440d-9424-bf71e586a935"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell["\<\
+Multiple SetFrequency steps interleaved with drives produce a \
+piecewise-constant frequency chirp:\
+\>", "ExampleText",
+ CellID->1835215168,ExpressionUUID->"45858927-70bd-4972-9d3f-574193284ebb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"chirp", " ", "=", " ", 
+  RowBox[{"PulseSequence", "[", "\n", "    ", 
+   RowBox[{
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", "5.00*^9"}], "]"}], ",", "\n", "    ", 
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "    ", 
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", "5.05*^9"}], "]"}], ",", "\n", "    ", 
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "    ", 
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", "5.10*^9"}], "]"}], ",", "\n", "    ", 
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}]}], "\n", "  ", "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->672101769,ExpressionUUID->"b9b12f23-0e46-4819-a247-0d32e414796d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["PulseSequence",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"6\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"6\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Sequence: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"SetFrequency\[Times]3 \[RightArrow] Drive\[Times]3\"", 
+                  "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Est. duration: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"120. ns\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`PulseSequence[<|"Operations" -> {
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.05*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.1*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"]}, "Elements" -> {"Qubit"}|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1448509852,ExpressionUUID->"3f79642b-a878-40f2-8567-7f475806022d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "dcf7a278-54e0-4f6e-8650-20b2ed10a23b"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1432646784,ExpressionUUID->"9d825145-4684-4c77-b62b-fcbf0639b58b"],
+
+Cell["\<\
+BuildTimeline records each step as its own FrequencyUpdate event:\
+\>", "ExampleText",
+ CellID->42487208,ExpressionUUID->"ef373c3f-0fa7-46dd-b0ab-aa2c55657a55"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tlChirp", " ", "=", " ", 
+   RowBox[{"BuildTimeline", "[", 
+    RowBox[{
+     RowBox[{"TransmonSystem", "[", "]"}], ",", " ", "chirp"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"Cases", "[", 
+  RowBox[{
+   RowBox[{"tlChirp", "[", "\"\<Events\>\"", "]"}], ",", " ", 
+   RowBox[{"assoc_", " ", "/;", " ", 
+    RowBox[{
+     RowBox[{"assoc", "[", "\"\<Type\>\"", "]"}], " ", "===", 
+     " ", "\"\<FrequencyUpdate\>\""}]}]}], "]"}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1541953499,ExpressionUUID->"88d26534-8f57-46f5-b722-dacc09cfc933"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"\[LeftAssociation]", 
+    RowBox[{
+     RowBox[{"\<\"Type\"\>", "\[Rule]", "\<\"FrequencyUpdate\"\>"}], ",", 
+     RowBox[{"\<\"Element\"\>", "\[Rule]", "\<\"Qubit\"\>"}], ",", 
+     RowBox[{"\<\"Frequency\"\>", "\[Rule]", "5.`*^9"}], ",", 
+     RowBox[{"\<\"Timestamp\"\>", "\[Rule]", "0"}]}], "\[RightAssociation]"}],
+    ",", 
+   RowBox[{"\[LeftAssociation]", 
+    RowBox[{
+     RowBox[{"\<\"Type\"\>", "\[Rule]", "\<\"FrequencyUpdate\"\>"}], ",", 
+     RowBox[{"\<\"Element\"\>", "\[Rule]", "\<\"Qubit\"\>"}], ",", 
+     RowBox[{"\<\"Frequency\"\>", "\[Rule]", "5.05`*^9"}], ",", 
+     RowBox[{"\<\"Timestamp\"\>", "\[Rule]", "40"}]}], 
+    "\[RightAssociation]"}], ",", 
+   RowBox[{"\[LeftAssociation]", 
+    RowBox[{
+     RowBox[{"\<\"Type\"\>", "\[Rule]", "\<\"FrequencyUpdate\"\>"}], ",", 
+     RowBox[{"\<\"Element\"\>", "\[Rule]", "\<\"Qubit\"\>"}], ",", 
+     RowBox[{"\<\"Frequency\"\>", "\[Rule]", "5.1`*^9"}], ",", 
+     RowBox[{"\<\"Timestamp\"\>", "\[Rule]", "80"}]}], 
+    "\[RightAssociation]"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1339139436,ExpressionUUID->"6cc7ccf0-c004-4762-aaee-7d68a6b50e8b"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell["\<\
+Off-resonant drives are expressed as SetFrequency followed by a long flat-top \
+pulse; here a 50 MHz Stark detuning:\
+\>", "ExampleText",
+ CellID->1266982074,ExpressionUUID->"34b814d8-3e43-495c-9fad-59cb17972a92"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"starkSeq", " ", "=", " ", 
+  RowBox[{"PulseSequence", "[", "\n", "    ", 
+   RowBox[{
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", 
+      RowBox[{"5.0*^9", " ", "+", " ", "50.0*^6"}]}], "]"}], ",", "\n", 
+    "    ", 
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Square\>\"", ",", " ", "500"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "    ", 
+    RowBox[{"Sync", "[", 
+     RowBox[{"\"\<Qubit\>\"", ",", " ", "\"\<Resonator\>\""}], "]"}], ",", 
+    "\n", "    ", 
+    RowBox[{"Readout", "[", 
+     RowBox[{"\"\<Resonator\>\"", ",", " ", "200"}], "]"}]}], "\n", "  ", 
+   "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->970884424,ExpressionUUID->"a8c2e36a-6230-4bed-9d8b-a8157688a5c6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["PulseSequence",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit, Resonator\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"4\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit, Resonator\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"4\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Sequence: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"SetFrequency\[Times]1 \[RightArrow] Drive\[Times]1 \
+\[RightArrow] Sync\[Times]1 \[RightArrow] Readout\[Times]1\"", 
+                  "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Est. duration: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"700. ns\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`PulseSequence[<|"Operations" -> {
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.05*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Square", "Shape" -> "Square", "Duration" -> 500., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`Sync["Qubit", "Resonator"], 
+      WolframQuantumComputation`TransmonLab`Readout["Resonator", 200]}, 
+    "Elements" -> {"Qubit", "Resonator"}|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->916113430,ExpressionUUID->"78ef0db4-a9ce-43bc-82c3-7878393bcecd"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "bf4f7254-fe1c-4d72-8768-a3d807994513"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->362502813,ExpressionUUID->"c3372c75-bd72-49d9-ac67-b321e454c322"],
+
+Cell["\<\
+Pair SetFrequency with a Sweep to scan the drive frequency around the qubit \
+resonance (spectroscopy-style):\
+\>", "ExampleText",
+ CellID->134641590,ExpressionUUID->"035aed5f-4c99-481e-9d5a-d18015754c28"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"scanSeq", " ", "=", " ", 
+   RowBox[{"PulseSequence", "[", "\n", "     ", 
+    RowBox[{
+     RowBox[{"SetFrequency", "[", 
+      RowBox[{"\"\<Qubit\>\"", ",", " ", "5.0*^9"}], "]"}], ",", "\n", 
+     "     ", 
+     RowBox[{"Drive", "[", 
+      RowBox[{
+       RowBox[{"Pulse", "[", 
+        RowBox[{"\"\<Gaussian\>\"", ",", " ", "100"}], "]"}], ",", 
+       " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "     ", 
+     RowBox[{"Sync", "[", 
+      RowBox[{"\"\<Qubit\>\"", ",", " ", "\"\<Resonator\>\""}], "]"}], ",", 
+     "\n", "     ", 
+     RowBox[{"Readout", "[", 
+      RowBox[{"\"\<Resonator\>\"", ",", " ", "200"}], "]"}]}], "\n", "   ", 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{"freqSweep", " ", "=", " ", 
+  RowBox[{"Sweep", "[", 
+   RowBox[{"\"\<Frequency\>\"", ",", " ", 
+    RowBox[{"Range", "[", 
+     RowBox[{"4.95*^9", ",", " ", "5.05*^9", ",", " ", "25.0*^6"}], "]"}]}], 
+   "]"}]}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1061662403,ExpressionUUID->"b87a488f-e445-4697-a0ee-a7ece01513fa"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["Sweep",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.75, 0.82, 0.9], 
+              AbsoluteThickness[1.8], 
+              CircleBox[{0.5, 0.38}, 0.38, 
+               NCache[{Pi, 2 Pi}, {3.141592653589793, 6.283185307179586}]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[2.], 
+              CircleBox[{0.5, 0.38}, 0.38, 
+               
+               NCache[{Pi, 5.183627878423159}, {3.141592653589793, 
+                5.183627878423159}]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.7], {
+               
+               LineBox[{{0.15999999999999998`, 0.38}, {0.08000000000000002, 
+                0.38}}], 
+               
+               LineBox[{{0.20555136271329083`, 0.21}, {0.1362693304105358, 
+                0.17}}], 
+               
+               LineBox[{{0.32999999999999996`, 0.08555136271329083}, {
+                0.29000000000000004`, 0.0162693304105358}}], 
+               
+               LineBox[{{0.5, 0.03999999999999998}, {
+                0.5, -0.03999999999999998}}], 
+               
+               LineBox[{{0.67, 0.08555136271329083}, {0.71, 
+                0.0162693304105358}}], 
+               
+               LineBox[{{0.7944486372867092, 0.21}, {0.8637306695894642, 
+                0.17}}], 
+               
+               LineBox[{{0.8400000000000001, 0.38}, {0.9199999999999999, 
+                0.38}}]}, 
+              RGBColor[0.3, 0.55, 0.9], 
+              DiskBox[{0.5, 0.38}, 0.04], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.8], 
+              
+              LineBox[{{0.5, 0.38}, {0.6361971499218639, 
+               0.11269804274348966`}}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              DiskBox[{0.6361971499218639, 0.11269804274348966`}, 0.025], 
+              RGBColor[0.3, 0.55, 0.9], {
+               DiskBox[{0.21999999999999997`, 0.38000000000000006`}, 0.02], 
+               DiskBox[{0.2557011180196168, 0.24318605238085259`}, 0.02], 
+               DiskBox[{0.3537004018795344, 0.1412607539808541}, 0.02], 
+               DiskBox[{0.48900725158746067`, 0.10021586985259756`}, 0.02]}}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Key: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Frequency\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Points: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Range: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    TagBox[
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"4.95\"", "\[Times]", 
+                    SuperscriptBox["10", "\"9\""]}], ShowStringCharacters -> 
+                    False], 4.95*^9, AutoDelete -> True], 
+                    ScientificForm[#, 3]& ], "\" \[RightArrow] \"", 
+                    TagBox[
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"5.05\"", "\[Times]", 
+                    SuperscriptBox["10", "\"9\""]}], ShowStringCharacters -> 
+                    False], 5.05*^9, AutoDelete -> True], 
+                    ScientificForm[#, 3]& ]}, "RowDefault"], "SummaryItem"]}],
+                ""}}, GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.75, 0.82, 0.9], 
+              AbsoluteThickness[1.8], 
+              CircleBox[{0.5, 0.38}, 0.38, 
+               NCache[{Pi, 2 Pi}, {3.141592653589793, 6.283185307179586}]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[2.], 
+              CircleBox[{0.5, 0.38}, 0.38, 
+               
+               NCache[{Pi, 5.183627878423159}, {3.141592653589793, 
+                5.183627878423159}]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.7], {
+               
+               LineBox[{{0.15999999999999998`, 0.38}, {0.08000000000000002, 
+                0.38}}], 
+               
+               LineBox[{{0.20555136271329083`, 0.21}, {0.1362693304105358, 
+                0.17}}], 
+               
+               LineBox[{{0.32999999999999996`, 0.08555136271329083}, {
+                0.29000000000000004`, 0.0162693304105358}}], 
+               
+               LineBox[{{0.5, 0.03999999999999998}, {
+                0.5, -0.03999999999999998}}], 
+               
+               LineBox[{{0.67, 0.08555136271329083}, {0.71, 
+                0.0162693304105358}}], 
+               
+               LineBox[{{0.7944486372867092, 0.21}, {0.8637306695894642, 
+                0.17}}], 
+               
+               LineBox[{{0.8400000000000001, 0.38}, {0.9199999999999999, 
+                0.38}}]}, 
+              RGBColor[0.3, 0.55, 0.9], 
+              DiskBox[{0.5, 0.38}, 0.04], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.8], 
+              
+              LineBox[{{0.5, 0.38}, {0.6361971499218639, 
+               0.11269804274348966`}}], 
+              RGBColor[0.95, 0.65, 0.12], 
+              DiskBox[{0.6361971499218639, 0.11269804274348966`}, 0.025], 
+              RGBColor[0.3, 0.55, 0.9], {
+               DiskBox[{0.21999999999999997`, 0.38000000000000006`}, 0.02], 
+               DiskBox[{0.2557011180196168, 0.24318605238085259`}, 0.02], 
+               DiskBox[{0.3537004018795344, 0.1412607539808541}, 0.02], 
+               DiskBox[{0.48900725158746067`, 0.10021586985259756`}, 0.02]}}, 
+             ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Key: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Frequency\"", "SummaryItem"]}], 
+               RowBox[{
+                 TagBox["\"Points: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"5\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Range: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TemplateBox[{
+                    TagBox[
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"4.95\"", "\[Times]", 
+                    SuperscriptBox["10", "\"9\""]}], ShowStringCharacters -> 
+                    False], 4.95*^9, AutoDelete -> True], 
+                    ScientificForm[#, 3]& ], "\" \[RightArrow] \"", 
+                    TagBox[
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"\"5.05\"", "\[Times]", 
+                    SuperscriptBox["10", "\"9\""]}], ShowStringCharacters -> 
+                    False], 5.05*^9, AutoDelete -> True], 
+                    ScientificForm[#, 3]& ]}, "RowDefault"], "SummaryItem"]}],
+                ""}}, GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`Sweep[<|
+   "Key" -> "Frequency", 
+    "Values" -> {4.95*^9, 4.975*^9, 5.*^9, 5.025*^9, 5.05*^9}, "Points" -> 5, 
+    "Options" -> <||>|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->353515415,ExpressionUUID->"819ff33f-0ecb-4c35-bad3-2e565702f4f7"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell["\<\
+BuildTimeline emits one FrequencyUpdate event per SetFrequency operation, \
+stamped with the element's clock at the time of the update:\
+\>", "ExampleText",
+ CellID->438421512,ExpressionUUID->"fa3a1da9-9a8e-4942-98e9-ae79462e9c85"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tlSimple", " ", "=", " ", 
+   RowBox[{"BuildTimeline", "[", 
+    RowBox[{
+     RowBox[{"TransmonSystem", "[", "]"}], ",", "\n", "     ", 
+     RowBox[{"PulseSequence", "[", "\n", "        ", 
+      RowBox[{
+       RowBox[{"Drive", "[", 
+        RowBox[{
+         RowBox[{"Pulse", "[", 
+          RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+         " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "        ", 
+       RowBox[{"SetFrequency", "[", 
+        RowBox[{"\"\<Qubit\>\"", ",", " ", "5.2*^9"}], "]"}]}], "\n", 
+      "      ", "]"}]}], "\n", "   ", "]"}]}], ";"}], "\n", 
+ RowBox[{"Cases", "[", 
+  RowBox[{
+   RowBox[{"tlSimple", "[", "\"\<Events\>\"", "]"}], ",", " ", "\n", " ", 
+   RowBox[{"assoc_", " ", "/;", " ", 
+    RowBox[{
+     RowBox[{"assoc", "[", "\"\<Type\>\"", "]"}], " ", "===", 
+     " ", "\"\<FrequencyUpdate\>\""}]}]}], "]"}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1222207036,ExpressionUUID->"d948e0f9-a1cd-42a1-8e6c-1835c1dc637a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\[LeftAssociation]", 
+   RowBox[{
+    RowBox[{"\<\"Type\"\>", "\[Rule]", "\<\"FrequencyUpdate\"\>"}], ",", 
+    RowBox[{"\<\"Element\"\>", "\[Rule]", "\<\"Qubit\"\>"}], ",", 
+    RowBox[{"\<\"Frequency\"\>", "\[Rule]", "5.2`*^9"}], ",", 
+    RowBox[{"\<\"Timestamp\"\>", "\[Rule]", "40"}]}], "\[RightAssociation]"}],
+   "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1502557250,ExpressionUUID->"17677374-7768-4352-abcd-0a2b594bc304"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "cc85d25e-4f75-4ad2-a85f-49b9979f3e29"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->8122978,ExpressionUUID->"2814fdf0-5cf6-4ccf-871c-1c6bf1ed487c"],
+
+Cell["\<\
+SetFrequency is zero-duration: adding one to a sequence does not change the \
+EstimatedDuration property of the PulseSequence:\
+\>", "ExampleText",
+ CellID->395161749,ExpressionUUID->"c3a68088-b8da-4c36-b9f1-9be36b3d10eb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"with", " ", "=", " ", 
+   RowBox[{"PulseSequence", "[", 
+    RowBox[{
+     RowBox[{"Drive", "[", 
+      RowBox[{
+       RowBox[{"Pulse", "[", 
+        RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+       " ", "\"\<Qubit\>\""}], "]"}], ",", " ", "\n", "   ", 
+     RowBox[{"SetFrequency", "[", 
+      RowBox[{"\"\<Qubit\>\"", ",", " ", "5.2*^9"}], "]"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"without", " ", "=", " ", 
+   RowBox[{"PulseSequence", "[", 
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"with", "[", "\"\<EstimatedDuration\>\"", "]"}], ",", " ", 
+   RowBox[{"without", "[", "\"\<EstimatedDuration\>\"", "]"}]}], 
+  "}"}]}], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->748746049,ExpressionUUID->"e8468cc2-f6bf-4923-a6b3-7e73f1bc24b8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"40.`", ",", "40.`"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1720093408,ExpressionUUID->"09c26010-d0e7-42c3-bb1c-6111c6da4076"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell["\<\
+Element auto-detection picks up every name appearing in an operation, \
+including SetFrequency arguments, so referencing a fresh element introduces \
+it as a tracked element with default clock 0:\
+\>", "ExampleText",
+ CellID->1872846089,ExpressionUUID->"f714a76a-2f75-4fda-ac64-b1ef64f81919"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"PulseSequence", "[", "\n", "    ", 
+   RowBox[{
+    RowBox[{"Drive", "[", 
+     RowBox[{
+      RowBox[{"Pulse", "[", 
+       RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+      " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "    ", 
+    RowBox[{"SetFrequency", "[", 
+     RowBox[{"\"\<AuxLine\>\"", ",", " ", "6.0*^9"}], "]"}]}], "\n", "  ", 
+   "]"}], "[", "\"\<Elements\>\"", "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1215203386,ExpressionUUID->"1b1cf316-8a7d-4e6a-8d0a-bbc365385405"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"Qubit\"\>", ",", "\<\"AuxLine\"\>"}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->682158918,ExpressionUUID->"b491aad4-51fc-45a6-8e9d-2e04fbef2ecd"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"],
+
+Cell["\<\
+A two-tone composite gate that combines an IF change, a frame rotation, and a \
+DRAG follow-up, all within a single readout-terminated sequence:\
+\>", "ExampleText",
+ CellID->2143360989,ExpressionUUID->"8bdc10e7-062f-4b52-9c36-fc7cff5d0c71"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"PulseSequence", "[", "\n", "   ", 
+  RowBox[{
+   RowBox[{"SetFrequency", "[", 
+    RowBox[{"\"\<Qubit\>\"", ",", " ", "5.0*^9"}], "]"}], ",", "\n", "   ", 
+   RowBox[{"Drive", "[", 
+    RowBox[{
+     RowBox[{"Pulse", "[", 
+      RowBox[{"\"\<Gaussian\>\"", ",", " ", "40"}], "]"}], ",", 
+     " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "   ", 
+   RowBox[{"FrameRotation", "[", 
+    RowBox[{"\"\<Qubit\>\"", ",", " ", 
+     RowBox[{"Pi", "/", "2"}]}], "]"}], ",", "\n", "   ", 
+   RowBox[{"SetFrequency", "[", 
+    RowBox[{"\"\<Qubit\>\"", ",", " ", "5.2*^9"}], "]"}], ",", "\n", "   ", 
+   RowBox[{"Drive", "[", 
+    RowBox[{
+     RowBox[{"Pulse", "[", 
+      RowBox[{"\"\<DRAG\>\"", ",", " ", "24"}], "]"}], ",", 
+     " ", "\"\<Qubit\>\""}], "]"}], ",", "\n", "   ", 
+   RowBox[{"Sync", "[", 
+    RowBox[{"\"\<Qubit\>\"", ",", " ", "\"\<Resonator\>\""}], "]"}], ",", 
+   "\n", "   ", 
+   RowBox[{"Readout", "[", 
+    RowBox[{"\"\<Resonator\>\"", ",", " ", "200"}], "]"}]}], "\n", " ", 
+  "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1990839125,ExpressionUUID->"335a54b3-62bc-456f-b587-e309c7ff66f5"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["PulseSequence",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit, Resonator\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"7\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            GraphicsBox[{
+              FaceForm[
+               RGBColor[0.88, 0.93, 0.98]], 
+              EdgeForm[None], 
+              
+              RectangleBox[{-0.08, 0.02}, {1.08, 0.98}, RoundingRadius -> 
+               0.1], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[1], 
+              LineBox[{{0.1, 0.3}, {0.9, 0.3}}], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQPWsmCOy0v9RdIedqd9leM6b/0FeNPfZHl14N++l9
+2X6nXOvrwB377Puv2DctTb9sv6TAluv64gP2oW8vr7Gac9n+TeAOoIqD9jul
+xTS0fl22NwaDw/a2G0z37Jt+xb5aZJ37w6oj9vVTVr+f2X/V/vBXDaANR+2l
+j6peSf5zzR5oGNDE4/az0+YWx3y8YR8EMi7whH2bwrdJRwpu20Pcd9J+00W/
+S+uS7tk/qgIZeMpehHEC37/jD6DuPWP/avL7u5ODHtkXgpxXcNZefebiVo/5
+j6HuP2ffNpEtzaHuiT0DGFywPwMGT6D+uWDfCpX3eAiy4KK9GlQ/xH8X7V9C
+zZ9wCOSBS/aCUPsh/r0Mdx/YO9cvw90P8f8VuP/kQc6Ru2ovBfU/JDyu2tdB
+wyc9DQSu2dtAww8SPtfh4QsyTWTddXj4Q8LrBjx+voGM+3oDHn+Q8LsJj18A
+P9UAyw==
+               "]], 
+              RGBColor[0.95, 0.65, 0.12], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQnQYG1+y3n0w/n+d42Z7r+uICW67r9kv5WRJ5gy/b
+r3N/WCWy7rp9y86rMxaWXbYP2iHX+jrwhn2z0pTzNrsu23/ViOk/9PWGfeGH
+MAZm4yv2M8Hgpr2U7JLSuX+v2NuCDbxl77XBerKnzTV7kGnuD2/ZvzPfouYr
+eMMeaBjQxNv2OwMe2GRMvWWvCTJO4449zyXd1IbTd+3PgMEd+5dR2kKZpx7Y
+F4ANvGtv4twbYn/1kb0I2IH37LfnzrKadOGJPdh5O+7ZF5csexta88webFzM
+fXshN69wptnP7RnA4AGUfgH1zwO4/BKwBQ/g+r+B/fcAbr4HxANw+yH+fWj/
+Huo+sHdeP7QXgrof4v9H9vuh/gM7p/+R/Ueo/yHGPbL3hYaPMRg8tpeBhh8k
+fB7bF0HDFxI9j+HhDwmvJ/D4qQYHyBN4/J0Fh98TePwCAPnn84Q=
+               "]], 
+              RGBColor[0.3, 0.55, 0.9], 
+              AbsoluteThickness[1.5], 
+              LineBox[CompressedData["
+1:eJxTTMoPSmViYGCQB2IQbQwGj+0fvGFw22Bz2b71deAOudbH9lcL9gXme1y2
+v764wJbr+mN7kUdfytQTLttrxvQf+qrxxH7fpeLZlr2X7atF1rk/rHpiH7vx
+6+69dy/bnz0DAk/sz1XWxZ9PuWIvDzbwqf2stseyTpZX7UGmLS54ar+2+57W
++8Jr9kDDgCY+te/6+LsvTP6GPdg4kWf2B9xvrUxzvmWfBgbP7Ofc99Kce/KO
+PdBxQAOf2TMcULq+q+m+PRfYgc/tmdRnrZ8i/NAe7LyY5/YN2osuHjR4ZA82
+bt1ze/vtKbn33z+yZwCDF/YwfweBDXwBl18CduALuP5vIOd9fQE33wNknPtL
+uP0zweCl/VKo+8DB9/ql/XGo+8HetX1lPwHqP7Dz+l/Zb4L6H2zcw1fw8IG4
+6zU8/CDx8RoevpD4eA0Pf0h8vIHHDyQ+3sDjDxIfb+DxCwAskgJI
+               "]], 
+              RGBColor[0.14, 0.22, 0.38], 
+              AbsoluteThickness[0.8], 
+              LineBox[{{0.25, 0.26}, {0.25, 0.3}}], 
+              LineBox[{{0.5, 0.26}, {0.5, 0.3}}], 
+              LineBox[{{0.75, 0.26}, {0.75, 0.3}}]}, ImageSize -> {35, 35}, 
+             PlotRange -> {{-0.15, 1.15}, {-0.05, 1.05}}, Background -> None], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Elements: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Qubit, Resonator\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Operations: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"7\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Sequence: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"SetFrequency\[Times]2 \[RightArrow] Drive\[Times]2 \
+\[RightArrow] FrameRotation\[Times]1 \[RightArrow] Sync\[Times]1 \
+\[RightArrow] Readout\[Times]1\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Est. duration: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"264. ns\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  WolframQuantumComputation`TransmonLab`PulseSequence[<|"Operations" -> {
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "Gaussian", "Shape" -> "Gaussian", "Duration" -> 40., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`FrameRotation[
+      "Qubit", Rational[1, 2] Pi], 
+      WolframQuantumComputation`TransmonLab`SetFrequency["Qubit", 5.2*^9], 
+      WolframQuantumComputation`TransmonLab`Drive[
+       WolframQuantumComputation`TransmonLab`Pulse[<|
+        "Name" -> "DRAG", "Shape" -> "DRAG", "Duration" -> 24., 
+         "Options" -> <||>|>], "Qubit"], 
+      WolframQuantumComputation`TransmonLab`Sync["Qubit", "Resonator"], 
+      WolframQuantumComputation`TransmonLab`Readout["Resonator", 200]}, 
+    "Elements" -> {"Qubit", "Resonator"}|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->595475550,ExpressionUUID->"98d8e07b-2cd2-436c-9221-961179a7fddd"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["WolframQuantumComputation/TransmonLab/ref/SetFrequency", \
+"Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"ae2ec34f-ba7b-4e9a-9603-bc1f3e2a5f00"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "SetFrequency", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "frequency", "IF", "set frequency", "detuning", "chirp", "off-resonant", 
+      "drive", "pulse sequence", "spectroscopy"}, "summary" -> "", "paclet" -> 
+    "WolframQuantumComputation/TransmonLab", "uri" -> 
+    "WolframQuantumComputation/TransmonLab/ref/SetFrequency", "type" -> 
+    "Symbol", "index" -> True, "language" -> "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ExtendedExamples"->{
+  Cell[57528, 1319, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+   CellTags->"ExtendedExamples",
+   CellID->533848431]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ExtendedExamples", 132687, 3070}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 110, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
+ CellID->1224892054],
+Cell[689, 25, 843, 21, 70, "Usage",ExpressionUUID->"c9bf18c3-e57e-4c58-91ee-cba4342282e2",
+ CellID->38413307],
+Cell[1535, 48, 306, 5, 70, "Notes",ExpressionUUID->"b71387e7-fcab-4f0d-85cd-67522f6423c9",
+ CellID->1798147401],
+Cell[1844, 55, 311, 5, 70, "Notes",ExpressionUUID->"8d69e82f-547b-4ef0-844f-cd84c9045141",
+ CellID->844681989],
+Cell[2158, 62, 215, 4, 70, "Notes",ExpressionUUID->"0ec203b7-cca1-4823-b30c-e52bee9b64af",
+ CellID->2073722686],
+Cell[2376, 68, 244, 4, 70, "Notes",ExpressionUUID->"8171eaf8-ce3d-4f70-b6a3-5e03453074c9",
+ CellID->1370450921],
+Cell[2623, 74, 185, 4, 70, "Notes",ExpressionUUID->"3316098f-fbc1-4f2e-8e3d-c2a5b54aae2d",
+ CellID->1728409084]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2845, 83, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+ CellID->1559318232],
+Cell[3307, 98, 3637, 101, 70, "SeeAlso",ExpressionUUID->"366609d3-39c8-4b6e-b245-25155c0ae75c",
+ CellID->639866715]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6981, 204, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+ CellID->792424486],
+Cell[7419, 218, 252, 5, 70, "Tutorials",ExpressionUUID->"39eb544d-349c-411e-ba23-42fb424d8a4c",
+ CellID->125422419]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7708, 228, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+ CellID->38303248],
+Cell[7827, 231, 326, 7, 70, "MoreAbout",ExpressionUUID->"7b4107f8-06c3-48e5-bd16-43f142e74260",
+ CellID->993269025]
+}, Open  ]],
+Cell[8168, 241, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+ CellID->47113304],
+Cell[CellGroupData[{
+Cell[8664, 258, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+ CellID->1718580883],
+Cell[9198, 274, 198, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+ CellID->1969679695]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9433, 282, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+ CellID->880084151],
+Cell[9878, 296, 140, 1, 70, "ExampleText",ExpressionUUID->"c4b9abf3-86ce-4ce3-9622-6d240af36003",
+ CellID->1440440268],
+Cell[CellGroupData[{
+Cell[10043, 301, 210, 4, 70, "Input",ExpressionUUID->"ac0ecf11-ee24-4d9c-bbc5-97a9df40686a",
+ CellID->1885745508],
+Cell[10256, 307, 7067, 149, 70, "Output",ExpressionUUID->"ddbb67bc-1c58-41da-9131-6b0ad50b2f65",
+ CellID->906972661]
+}, Open  ]],
+Cell[17338, 459, 158, 2, 70, "ExampleText",ExpressionUUID->"823549a8-2214-43a6-b213-1ca46189a88a",
+ CellID->1989669239],
+Cell[CellGroupData[{
+Cell[17521, 465, 214, 4, 70, "Input",ExpressionUUID->"6f756b27-71b7-4a07-ae26-53f469e96521",
+ CellID->1231767977],
+Cell[17738, 471, 7079, 149, 70, "Output",ExpressionUUID->"338508d1-94d2-44d5-889c-9da2925e2b68",
+ CellID->1022834448]
+}, Open  ]],
+Cell[24832, 623, 191, 4, 70, "ExampleText",ExpressionUUID->"9a64b7d1-2c89-4c36-9161-ea59393b79d5",
+ CellID->1465355656],
+Cell[CellGroupData[{
+Cell[25048, 631, 721, 18, 70, "Input",ExpressionUUID->"5e3a31fd-1286-48e0-8928-f33edb49ee26",
+ CellID->1584493268],
+Cell[25772, 651, 10116, 208, 70, "Output",ExpressionUUID->"b9660d1f-ca39-4616-9767-5663c7c66d92",
+ CellID->346861392]
+}, Open  ]],
+Cell[35903, 862, 174, 3, 70, "ExampleText",ExpressionUUID->"824f2a54-5fe1-41fb-9c0d-6197b9aeca94",
+ CellID->895933390],
+Cell[CellGroupData[{
+Cell[36102, 869, 173, 3, 70, "Input",ExpressionUUID->"4a6ccbb7-b8c7-4c78-9b9b-70a693930375",
+ CellID->1993119548],
+Cell[36278, 874, 21201, 439, 70, "Output",ExpressionUUID->"1aebdf79-9d1e-46ea-b8ad-c9e38f346236",
+ CellID->1703823733]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[57528, 1319, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+ CellTags->"ExtendedExamples",
+ CellID->533848431],
+Cell[CellGroupData[{
+Cell[58040, 1336, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+ CellID->1293636265],
+Cell[58285, 1343, 191, 4, 70, "ExampleText",ExpressionUUID->"52ad6339-ff7c-4a7c-ac52-19488cc8bc41",
+ CellID->1019135521],
+Cell[CellGroupData[{
+Cell[58501, 1351, 253, 5, 70, "Input",ExpressionUUID->"03bf4c75-cac3-4a92-a0a5-32ce39563b39",
+ CellID->778033887],
+Cell[58757, 1358, 7090, 150, 70, "Output",ExpressionUUID->"1cd22ec2-51d8-4fe7-8b55-22b44fa0e4fa",
+ CellID->584888712]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[65884, 1513, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"ce7e4cf9-9ee0-4d9e-93db-346d5a8821a5",
+ CellID->2137773191],
+Cell[66130, 1520, 197, 4, 70, "ExampleText",ExpressionUUID->"5b82dbfd-c400-43bd-84db-a99a269b4edf",
+ CellID->309654430],
+Cell[CellGroupData[{
+Cell[66352, 1528, 473, 12, 70, "Input",ExpressionUUID->"5f3c127b-a823-4600-88ea-b60ae9686e34",
+ CellID->705999891],
+Cell[66828, 1542, 7070, 149, 70, "Output",ExpressionUUID->"d7415ede-28cf-440d-9424-bf71e586a935",
+ CellID->1529790625]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[73959, 1698, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+ CellID->1020263627],
+Cell[74227, 1705, 206, 4, 70, "ExampleText",ExpressionUUID->"45858927-70bd-4972-9d3f-574193284ebb",
+ CellID->1835215168],
+Cell[CellGroupData[{
+Cell[74458, 1713, 1139, 26, 70, "Input",ExpressionUUID->"b9b12f23-0e46-4819-a247-0d32e414796d",
+ CellID->672101769],
+Cell[75600, 1741, 10490, 214, 70, "Output",ExpressionUUID->"3f79642b-a878-40f2-8567-7f475806022d",
+ CellID->1448509852]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[86127, 1960, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"9d825145-4684-4c77-b62b-fcbf0639b58b",
+ CellID->1432646784],
+Cell[86373, 1967, 170, 3, 70, "ExampleText",ExpressionUUID->"ef373c3f-0fa7-46dd-b0ab-aa2c55657a55",
+ CellID->42487208],
+Cell[CellGroupData[{
+Cell[86568, 1974, 571, 15, 70, "Input",ExpressionUUID->"88d26534-8f57-46f5-b722-dacc09cfc933",
+ CellID->1541953499],
+Cell[87142, 1991, 1186, 25, 70, "Output",ExpressionUUID->"6cc7ccf0-c004-4762-aaee-7d68a6b50e8b",
+ CellID->1339139436]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[88367, 2021, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+ CellID->2061341341],
+Cell[CellGroupData[{
+Cell[88636, 2030, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+ CellID->258228157],
+Cell[88887, 2037, 223, 4, 70, "ExampleText",ExpressionUUID->"34b814d8-3e43-495c-9fad-59cb17972a92",
+ CellID->1266982074],
+Cell[CellGroupData[{
+Cell[89135, 2045, 808, 20, 70, "Input",ExpressionUUID->"a8c2e36a-6230-4bed-9d8b-a8157688a5c6",
+ CellID->970884424],
+Cell[89946, 2067, 10141, 208, 70, "Output",ExpressionUUID->"78ef0db4-a9ce-43bc-82c3-7878393bcecd",
+ CellID->916113430]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[100124, 2280, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"c3372c75-bd72-49d9-ac67-b321e454c322",
+ CellID->362502813],
+Cell[100369, 2287, 215, 4, 70, "ExampleText",ExpressionUUID->"035aed5f-4c99-481e-9d5a-d18015754c28",
+ CellID->134641590],
+Cell[CellGroupData[{
+Cell[100609, 2295, 1038, 26, 70, "Input",ExpressionUUID->"b87a488f-e445-4697-a0ee-a7ece01513fa",
+ CellID->1061662403],
+Cell[101650, 2323, 9743, 214, 70, "Output",ExpressionUUID->"819ff33f-0ecb-4c35-bad3-2e565702f4f7",
+ CellID->353515415]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[111454, 2544, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+ CellID->2123667759],
+Cell[111716, 2551, 241, 4, 70, "ExampleText",ExpressionUUID->"fa3a1da9-9a8e-4942-98e9-ae79462e9c85",
+ CellID->438421512],
+Cell[CellGroupData[{
+Cell[111982, 2559, 1008, 24, 70, "Input",ExpressionUUID->"d948e0f9-a1cd-42a1-8e6c-1835c1dc637a",
+ CellID->1222207036],
+Cell[112993, 2585, 477, 10, 70, "Output",ExpressionUUID->"17677374-7768-4352-abcd-0a2b594bc304",
+ CellID->1502557250]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[113507, 2600, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"2814fdf0-5cf6-4ccf-871c-1c6bf1ed487c",
+ CellID->8122978],
+Cell[113750, 2607, 232, 4, 70, "ExampleText",ExpressionUUID->"c3a68088-b8da-4c36-b9f1-9be36b3d10eb",
+ CellID->395161749],
+Cell[CellGroupData[{
+Cell[114007, 2615, 989, 27, 70, "Input",ExpressionUUID->"e8468cc2-f6bf-4923-a6b3-7e73f1bc24b8",
+ CellID->748746049],
+Cell[114999, 2644, 179, 4, 70, "Output",ExpressionUUID->"09c26010-d0e7-42c3-bb1c-6111c6da4076",
+ CellID->1720093408]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[115239, 2655, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+ CellID->1305812373],
+Cell[115494, 2662, 302, 5, 70, "ExampleText",ExpressionUUID->"f714a76a-2f75-4fda-ac64-b1ef64f81919",
+ CellID->1872846089],
+Cell[CellGroupData[{
+Cell[115821, 2671, 537, 13, 70, "Input",ExpressionUUID->"1b1cf316-8a7d-4e6a-8d0a-bbc365385405",
+ CellID->1215203386],
+Cell[116361, 2686, 198, 4, 70, "Output",ExpressionUUID->"b491aad4-51fc-45a6-8e9d-2e04fbef2ecd",
+ CellID->682158918]
+}, Open  ]]
+}, Open  ]],
+Cell[116586, 2694, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+ CellID->1653164318],
+Cell[CellGroupData[{
+Cell[116868, 2703, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+ CellID->589267740],
+Cell[117120, 2710, 251, 4, 70, "ExampleText",ExpressionUUID->"8bdc10e7-062f-4b52-9c36-fc7cff5d0c71",
+ CellID->2143360989],
+Cell[CellGroupData[{
+Cell[117396, 2718, 1129, 27, 70, "Input",ExpressionUUID->"335a54b3-62bc-456f-b587-e309c7ff66f5",
+ CellID->1990839125],
+Cell[118528, 2747, 10545, 215, 70, "Output",ExpressionUUID->"98d8e07b-2cd2-436c-9221-961179a7fddd",
+ CellID->595475550]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[129134, 2969, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+ CellID->311882160],
+Cell[129247, 2972, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[129748, 2988, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+ CellID->1755438392],
+Cell[130236, 3003, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+ CellID->686433507],
+Cell[130373, 3007, 165, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+ CellID->605800465],
+Cell[130541, 3011, 162, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+ CellID->468444828],
+Cell[130706, 3015, 177, 3, 70, "Categorization",ExpressionUUID->"ae2ec34f-ba7b-4e9a-9603-bc1f3e2a5f00",
+ CellID->1141877058]
+}, Closed]],
+Cell[130898, 3021, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[CellGroupData[{
+Cell[131033, 3026, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+ CellID->1872225408],
+Cell[131156, 3029, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+ CellID->1562036412],
+Cell[131308, 3033, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+ CellID->158391909],
+Cell[131448, 3037, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+ CellID->1360575930],
+Cell[131587, 3041, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+ CellID->793782254]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

@@ -1,0 +1,983 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     34539,        974]
+NotebookOptionsPosition[     23837,        739]
+NotebookOutlinePosition[     25152,        776]
+CellTagsIndexPosition[     25073,        771]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["TransmonAnharmonicityApprox", "ObjectName",
+ CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
+
+Cell[TextData[{
+ Cell["   ", "ModInfo",ExpressionUUID->"11511b94-115e-47eb-ba41-f533a9d437a3"],
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     Cell[
+      TextData["TransmonAnharmonicityApprox"]], 
+     "paclet:WolframQuantumComputation/TransmonLab/ref/\
+TransmonAnharmonicityApprox", 
+     "WolframQuantumComputation/TransmonLab Package Symbol"},
+    "PackageLink",
+    BaseStyle->"InlineFormula"], "[", "]"}]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "d61c5715-399d-4550-b0ca-13796550185c"],
+ "\[LineSeparator]",
+ "returns the perturbative transmon anharmonicity -1 (in units of E_C).."
+}], "Usage",
+ CellID->38413307,ExpressionUUID->"a8b6d032-cd4b-44aa-949c-6be6800775e4"],
+
+Cell["\<\
+TransmonAnharmonicityApprox[] returns the constant -1, the leading-order \
+transmon anharmonicity \[Alpha]/E_C \[TildeTilde] -1, or equivalently \
+\[Alpha] \[TildeTilde] -E_C. This is the universal result of expanding the \
+Josephson cosine to fourth order; the quartic term shifts the levels of the \
+harmonic oscillator by -E_C per quantum of excitation.\
+\>", "Notes",
+ CellID->1798147401,ExpressionUUID->"e3401cbc-9f35-45b2-a968-fbd9f91f78c0"],
+
+Cell["\<\
+The function takes no arguments, the leading-order anharmonicity is universal \
+in E_C units. To obtain the physical anharmonicity in Hz, multiply by E_C: \
+\[Alpha] \[TildeTilde] -E_C.\
+\>", "Notes",
+ CellID->844681989,ExpressionUUID->"8bc46008-e13f-4104-9fcd-f81720017a7e"],
+
+Cell["\<\
+For a typical transmon with E_C = 250-300 MHz the anharmonicity is \
+\[TildeTilde] -250 to -300 MHz. This sets the minimum drive pulse duration to \
+suppress 12 leakage.\
+\>", "Notes",
+ CellID->2073722686,ExpressionUUID->"c3b2ea73-98d3-41c9-b37c-7f5b59c41e18"],
+
+Cell["\<\
+Higher-order corrections scale as (E_C/E_J)^(1/2). At E_J/E_C = 50 the exact \
+anharmonicity (TransmonAnharmonicity) is -1.149 E_C, about 15% larger in \
+magnitude than this leading-order estimate; at E_J/E_C = 500 the difference \
+is below 4%.\
+\>", "Notes",
+ CellID->1370450921,ExpressionUUID->"b20fcd29-6474-40fa-9f35-90d12ebe6843"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "See Also",
+ Cell[BoxData[
+  TemplateBox[{"SeeAlso", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related reference (function) pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "b7caa910-e086-4d39-871e-e78bfb02a4b9"]
+}], "SeeAlsoSection",
+ CellID->1559318232,ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonAnharmonicity"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonAnharmonicity", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "cec3eeaa-9bbd-4544-aada-807574cee734"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonFrequency"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonFrequency", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "6f42ee5e-f473-4c43-a3f4-3e4b25d0bf2e"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonFrequencyApprox"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/\
+TransmonFrequencyApprox", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7bdaeb45-97b1-4f8e-8899-e2dc48faebc4"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonCoupling"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonCoupling", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "f17dc05f-7a95-443f-ae03-13f3fe6cd819"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonSpectrum"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonSpectrum", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "f0bbc7a4-c093-411b-8854-17e78ecc0992"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["TransmonSystem"]], 
+    "paclet:WolframQuantumComputation/TransmonLab/ref/TransmonSystem", 
+    "WolframQuantumComputation/TransmonLab Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "f2f925b2-7b30-408c-96c5-128a01936732"]
+}], "SeeAlso",
+ CellID->639866715,ExpressionUUID->"2bc27ffb-956e-4363-885f-77fcd55bc7af"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Tech Notes",
+ Cell[BoxData[
+  TemplateBox[{"TechNotes", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Insert links to related tech notes.", "MoreInfoText"], BaseStyle -> 
+       "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "a0027a76-2f69-4270-bf06-cff364aa09d7"]
+}], "TechNotesSection",
+ CellID->792424486,ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74"],
+
+Cell[TextData[ButtonBox["TransmonLab Overview",
+ BaseStyle->"Link",
+ ButtonData->
+  "paclet:WolframQuantumComputation/TransmonLab/tutorial/TransmonLabOverview"]\
+], "Tutorials",
+ CellID->125422419,ExpressionUUID->"292028ba-a817-44a3-b9b1-dc5b989c7da0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "MoreAboutSection",
+ CellID->38303248,ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5"],
+
+Cell[TextData[Cell[BoxData[
+ ButtonBox["TransmonLab",
+  BaseStyle->"Link",
+  ButtonData->
+   "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
+"InlineFormula",ExpressionUUID->"2c0ff547-c694-49f9-babe-4b0c70bd08e7"]], \
+"MoreAbout",
+ CellID->993269025,ExpressionUUID->"dfb0ce50-7146-4077-bf21-9ea586e5a657"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Related Links",
+ Cell[BoxData[
+  TemplateBox[{"RelatedLinks", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Insert links to any related page, including web pages.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "88f916ad-99d1-4784-a15f-dfa2faf44f02"]
+}], "RelatedLinksSection",
+ CellID->47113304,ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Examples Initialization",
+ Cell[BoxData[
+  TemplateBox[{"ExamplesInitialization", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Input that is to be evaluated before any examples are run, e.g. \
+Needs[\[Ellipsis]].", "MoreInfoText"], BaseStyle -> "IFrameBox"]], 
+     "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "1ca4d14a-308f-4a68-bbf6-e6901ce2ab4c"]
+}], "ExamplesInitializationSection",
+ CellID->1718580883,ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<WolframQuantumComputation`TransmonLab`\>\"", 
+  "]"}]], "ExampleInitialization",
+ CellID->1969679695,ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",
+ CellID->880084151,ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42"],
+
+Cell["\<\
+Leading-order transmon anharmonicity is the dimensionless constant -1:\
+\>", "ExampleText",
+ CellID->1440440268,ExpressionUUID->"ed884de9-f6f2-49b5-8b6a-d112a1a83c6d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TransmonAnharmonicityApprox", "[", "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1885745508,ExpressionUUID->"f28628c3-9213-48d1-a4a1-c3ffa2c73f55"],
+
+Cell[BoxData[
+ RowBox[{"-", "1.`"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->906972661,ExpressionUUID->"88db314e-dd96-427e-9f21-a04b9cb740a6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "8c784342-a84c-42a2-8bdd-12db0e8cbe0f"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->1014704891,ExpressionUUID->"8fbfdf71-0af8-4807-bb70-e7b603d539c7"],
+
+Cell[TextData[{
+ "Multiply by ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["E", "TI"], 
+   StyleBox["C", "TI"]]], "InlineFormula",
+  FontSize->0.9 Inherited,ExpressionUUID->
+  "22e3d42e-2da2-4146-be90-1510285dc60c"],
+ " in Hz to obtain the physical anharmonicity (here -250 MHz):"
+}], "ExampleText",
+ CellID->1643162295,ExpressionUUID->"d45c9565-7347-4b2c-883a-16eda2604bda"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"TransmonAnharmonicityApprox", "[", "]"}], "*", "250*^6"}]], "Input",\
+
+ CellLabel->"In[1]:= ",
+ CellID->466287952,ExpressionUUID->"efa82531-79cb-4743-91da-7004007ae3ff"],
+
+Cell[BoxData[
+ RowBox[{"-", "2.5`*^8"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1219130955,ExpressionUUID->"a0cf4c84-9097-41b1-99ce-1580c8951fed"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "More Examples",
+ Cell[BoxData[
+  TemplateBox[{"MoreExamples", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell["Extended examples in standardized sections.", "MoreInfoText"], 
+       BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "352b6acf-a93b-4224-8779-658881cdabd0"]
+}], "ExtendedExamplesSection",
+ CellTags->"ExtendedExamples",
+ CellID->533848431,ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Scope", "ExampleSection",ExpressionUUID->
+   "32e79d70-f7af-47ff-bb41-513374ef55db"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1293636265,ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75"],
+
+Cell[CellGroupData[{
+
+Cell["Large-E_J/E_C regime", "ExampleSubsection",
+ CellID->236636333,ExpressionUUID->"f2ddc9f1-fb71-4e25-94e4-33cc8071a257"],
+
+Cell["\<\
+TransmonAnharmonicityApprox takes no arguments, the result is universal in \
+units of E_C:\
+\>", "ExampleText",
+ CellID->316971077,ExpressionUUID->"41ba9104-51ed-4f18-8a5f-a852d1b3ff3f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TransmonAnharmonicityApprox", "[", "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1940059632,ExpressionUUID->"b119bec4-110f-4b0c-9cb6-a93183dd483f"],
+
+Cell[BoxData[
+ RowBox[{"-", "1.`"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->607069022,ExpressionUUID->"d85eb513-bd3c-4640-b40e-b0abd5c23d83"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Gate offset invariance", "ExampleSubsection",
+ CellID->778033887,ExpressionUUID->"af604f57-4b1a-491c-a7f6-97eec67e2218"],
+
+Cell["\<\
+The estimate is independent of n_g, this matches the transmon's defining \
+feature of insensitivity to charge noise in the leading order:\
+\>", "ExampleText",
+ CellID->584888712,ExpressionUUID->"e23bbe29-6fa5-4db4-86ed-20e63d9bc90c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TransmonAnharmonicityApprox", "[", "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->122181400,ExpressionUUID->"d4dd438a-29a3-4713-918f-31bd9a1f8976"],
+
+Cell[BoxData[
+ RowBox[{"-", "1.`"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->697178203,ExpressionUUID->"5dce28c7-33fd-496f-9676-11e12a068c45"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Generalizations & Extensions", "ExampleSection",ExpressionUUID->
+   "a148ce84-caec-4483-aa99-5b7bd6d55bf1"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1020263627,ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7"],
+
+Cell["\<\
+Compare with TransmonAnharmonicity, the exact value computed from \
+diagonalization. The leading -E_C result improves as E_J/E_C grows:\
+\>", "ExampleText",
+ CellID->1835215168,ExpressionUUID->"ab00252a-0fc4-45a4-ac8b-117d9d88cb60"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", 
+     RowBox[{"TransmonAnharmonicityApprox", "[", "]"}], ",", " ", "\n", "  ", 
+     
+     RowBox[{"TransmonAnharmonicity", "[", 
+      RowBox[{"TransmonSpectrum", "[", 
+       RowBox[{"ej", ",", " ", "3"}], "]"}], "]"}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+      "20.0", ",", " ", "50.0", ",", " ", "\n", "   ", "100.0", ",", " ", 
+       "500.0"}], "}"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->672101769,ExpressionUUID->"015cfb8a-f100-479a-a939-d538716aa233"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"20.`", ",", 
+     RowBox[{"-", "1.`"}], ",", 
+     RowBox[{"-", "1.4552936349654075`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"50.`", ",", 
+     RowBox[{"-", "1.`"}], ",", 
+     RowBox[{"-", "1.1492230292253964`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"100.`", ",", 
+     RowBox[{"-", "1.`"}], ",", 
+     RowBox[{"-", "1.0954942545241266`"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"500.`", ",", 
+     RowBox[{"-", "1.`"}], ",", 
+     RowBox[{"-", "1.0383578222865708`"}]}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1448509852,ExpressionUUID->"b87c4f7b-6e09-4f11-8840-b654ee6c2d9b"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Options", "ExampleSection",ExpressionUUID->
+   "b26b6366-7922-4236-a426-38c0f5de13f0"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2061341341,ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Applications", "ExampleSection",ExpressionUUID->
+   "d5715ee2-1cae-4f33-89b2-0e99ea9caa6e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->258228157,ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95"],
+
+Cell["\<\
+Hand-calc a target anharmonicity from E_C (in ordinary Hz, the TransmonLab \
+convention for the EC option): a desired |\[Alpha]| = 200 MHz requires E_C \
+\[TildeTilde] 200 MHz:\
+\>", "ExampleText",
+ CellID->1266982074,ExpressionUUID->"6a654d3c-f9c4-4385-99a8-d0b753ecec47"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"TransmonAnharmonicityApprox", "[", "]"}], " ", "*", " ", 
+  "200*^6"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->970884424,ExpressionUUID->"f893d023-3ab0-4177-aa78-2e697af83640"],
+
+Cell[BoxData[
+ RowBox[{"-", "2.`*^8"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->916113430,ExpressionUUID->"d255a2eb-901c-422c-8308-ec3acd08e6b2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "cfbad69d-57ae-4dc9-bd4f-cb38077fe933"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->362502813,ExpressionUUID->"96d9e198-f4f0-4b5d-b2eb-446d1085a3ac"],
+
+Cell["\<\
+Estimate the minimum gate duration. To suppress 12 leakage the gate must be \
+longer than the period of the 12 oscillation, 2\[Pi]/|\[Alpha]_rad| = 1/|\
+\[Alpha]_Hz|. For E_C = 300 MHz (ordinary Hz, so |\[Alpha]| \[TildeTilde] 300 \
+MHz):\
+\>", "ExampleText",
+ CellID->134641590,ExpressionUUID->"7dd73e84-17e2-47ad-a68d-ff498bfe5697"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"1", " ", "/", " ", 
+  RowBox[{"Abs", "[", 
+   RowBox[{
+    RowBox[{"TransmonAnharmonicityApprox", "[", "]"}], " ", "*", " ", 
+    "300*^6"}], "]"}]}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1061662403,ExpressionUUID->"26db22d9-c59c-4440-8b5e-3ec6c90f9015"],
+
+Cell[BoxData["3.3333333333333334`*^-9"], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->353515415,ExpressionUUID->"48d6b78e-b280-4a19-9432-5bc632331972"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Properties & Relations", "ExampleSection",ExpressionUUID->
+   "d18b1e1f-4c4c-49a5-bb54-1e5e145ddf4e"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->2123667759,ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438"],
+
+Cell["\<\
+The ratio of the approximation to the exact anharmonicity approaches 1 as the \
+transmon limit is reached:\
+\>", "ExampleText",
+ CellID->438421512,ExpressionUUID->"a3499c79-35c5-488a-8251-3d5a914e8ec6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", "\n", "  ", 
+     RowBox[{
+      RowBox[{"TransmonAnharmonicityApprox", "[", "]"}], "/", "\n", "   ", 
+      RowBox[{"TransmonAnharmonicity", "[", 
+       RowBox[{"TransmonSpectrum", "[", 
+        RowBox[{"ej", ",", " ", "3"}], "]"}], "]"}]}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+      "20.0", ",", " ", "50.0", ",", " ", "\n", "   ", "100.0", ",", " ", 
+       "500.0"}], "}"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->1222207036,ExpressionUUID->"1e96ef6b-c8a8-4f74-9e8a-00e09f41708a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"20.`", ",", "0.6871465496540635`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"50.`", ",", "0.8701531161223106`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"100.`", ",", "0.9128299814172841`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"500.`", ",", "0.9630591483366466`"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[1]= ",
+ CellID->1502557250,ExpressionUUID->"59cfcc0f-9dfd-4ded-b463-6f80141c7d1e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "bfd2cd96-da18-4761-92f1-ea01d569de55"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ CellID->8122978,ExpressionUUID->"f2896518-77f9-4926-a66c-d293e04430ea"],
+
+Cell["\<\
+The leading correction to the perturbative -1 scales as (E_C/E_J)^(1/2). At \
+E_J/E_C = 50 the relative residual is ~15%, consistent with Koch et al. \
+(2007):\
+\>", "ExampleText",
+ CellID->395161749,ExpressionUUID->"0a3aaa01-4cdc-4ad2-a604-9163896d2f1c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", "\n", "  ", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"TransmonAnharmonicity", "[", "\n", "     ", 
+        RowBox[{"TransmonSpectrum", "[", 
+         RowBox[{"ej", ",", " ", "\n", "      ", "3"}], "]"}], "]"}], "  ", "-",
+        "  ", 
+       RowBox[{"TransmonAnharmonicityApprox", "[", "]"}]}], "]"}]}], "}"}], ",",
+    " ", 
+   RowBox[{"{", 
+    RowBox[{"ej", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+      "20.0", ",", " ", "50.0", ",", " ", "\n", "   ", "100.0", ",", " ", 
+       "500.0"}], "}"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[1]:= ",
+ CellID->748746049,ExpressionUUID->"bfb493e1-e2a9-40b5-bb75-1030997cacfb"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"20.`", ",", "0.45529363496540753`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"50.`", ",", "0.14922302922539643`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"100.`", ",", "0.09549425452412663`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"500.`", ",", "0.03835782228657081`"}], "}"}]}], "}"}]], "Output",\
+
+ CellLabel->"Out[1]= ",
+ CellID->1720093408,ExpressionUUID->"3d92549b-9c89-4817-8290-2056872266e7"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Possible Issues", "ExampleSection",ExpressionUUID->
+   "dda06a82-eb41-4b48-8510-6cb821647761"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1305812373,ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f"],
+
+Cell["\<\
+This symbol does not define any error messages; see the \"Details\" section \
+for usage caveats.\
+\>", "ExampleText",
+ CellID->1872846089,ExpressionUUID->"608478eb-e41a-4878-9aee-82d3bb0a6e6b"]
+}, Open  ]],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Interactive Examples", "ExampleSection",ExpressionUUID->
+   "e1fe5ce4-66df-44f8-b96d-14ea9265eaf2"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->1653164318,ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7"],
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "Neat Examples", "ExampleSection",ExpressionUUID->
+   "898193c6-0d9f-4097-90dd-7bc455972e43"],
+  $Line = 0; Null]], "ExampleSection",
+ CellID->589267740,ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"c83e5b59-d200-4539-afdc-500ed06d3c87"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"d4e38c0c-d937-44f2-85a5-7c0e8fc755ab"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "4c68d818-8923-4121-80f8-cf0eabb4c0de"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Categorization",
+ Cell[BoxData[
+  TemplateBox[{"Metadata", 
+    Cell[
+     BoxData[
+      FrameBox[
+       Cell[
+       "Metadata such as page URI, context, and type of documentation page.", 
+        "MoreInfoText"], BaseStyle -> "IFrameBox"]], "MoreInfoTextOuter"]},
+   "MoreInfoOpenerButtonTemplate"]],ExpressionUUID->
+  "4b3d4122-3cd4-481f-a8ff-5aefbb03e00d"]
+}], "CategorizationSection",
+ CellID->1755438392,ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a"],
+
+Cell["WolframQuantumComputation/TransmonLab", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec"],
+
+Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191"],
+
+Cell["\<\
+WolframQuantumComputation/TransmonLab/ref/TransmonAnharmonicityApprox\
+\>", "Categorization",
+ CellLabel->"URI",
+ CellID->1141877058,ExpressionUUID->"5e2d1b3e-060b-4e63-b746-355dd2f811c9"]
+}, Closed]],
+
+Cell["Keywords", "KeywordsSection",
+ CellID->477174294,ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6"],
+
+Cell[CellGroupData[{
+
+Cell["Syntax Templates", "TemplatesSection",
+ CellID->1872225408,ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Additional Function Template",
+ CellID->1562036412,ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Arguments Pattern",
+ CellID->158391909,ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Local Variables",
+ CellID->1360575930,ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9"],
+
+Cell[BoxData[""], "Template",
+ CellLabel->"Color Equal Signs",
+ CellID->793782254,ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 770},
+WindowMargins->{{5, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "TransmonAnharmonicityApprox", "context" -> 
+    "WolframQuantumComputation`TransmonLab`", 
+    "keywords" -> {
+     "transmon", "anharmonicity", "alpha", "perturbation theory", 
+      "Cooper-pair box", "Koch", "leakage", "charging energy", 
+      "Duffing oscillator", "circuit QED", "harmonic oscillator limit"}, 
+    "summary" -> "", "paclet" -> "WolframQuantumComputation/TransmonLab", 
+    "uri" -> "WolframQuantumComputation/TransmonLab/ref/\
+TransmonAnharmonicityApprox", "type" -> "Symbol", "index" -> True, "language" -> 
+    "en"}},
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"c207366e-060a-406b-a297-9e30e1628f43"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "ExtendedExamples"->{
+  Cell[10156, 310, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+   CellTags->"ExtendedExamples",
+   CellID->533848431]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"ExtendedExamples", 24879, 764}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 125, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
+ CellID->1224892054],
+Cell[704, 25, 698, 17, 70, "Usage",ExpressionUUID->"a8b6d032-cd4b-44aa-949c-6be6800775e4",
+ CellID->38413307],
+Cell[1405, 44, 457, 7, 70, "Notes",ExpressionUUID->"e3401cbc-9f35-45b2-a968-fbd9f91f78c0",
+ CellID->1798147401],
+Cell[1865, 53, 285, 5, 70, "Notes",ExpressionUUID->"8bc46008-e13f-4104-9fcd-f81720017a7e",
+ CellID->844681989],
+Cell[2153, 60, 270, 5, 70, "Notes",ExpressionUUID->"c3b2ea73-98d3-41c9-b37c-7f5b59c41e18",
+ CellID->2073722686],
+Cell[2426, 67, 345, 6, 70, "Notes",ExpressionUUID->"b20fcd29-6474-40fa-9f35-90d12ebe6843",
+ CellID->1370450921]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2808, 78, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
+ CellID->1559318232],
+Cell[3270, 93, 2323, 62, 70, "SeeAlso",ExpressionUUID->"2bc27ffb-956e-4363-885f-77fcd55bc7af",
+ CellID->639866715]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5630, 160, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
+ CellID->792424486],
+Cell[6068, 174, 252, 5, 70, "Tutorials",ExpressionUUID->"292028ba-a817-44a3-b9b1-dc5b989c7da0",
+ CellID->125422419]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6357, 184, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
+ CellID->38303248],
+Cell[6476, 187, 326, 7, 70, "MoreAbout",ExpressionUUID->"dfb0ce50-7146-4077-bf21-9ea586e5a657",
+ CellID->993269025]
+}, Open  ]],
+Cell[6817, 197, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
+ CellID->47113304],
+Cell[CellGroupData[{
+Cell[7313, 214, 531, 14, 70, "ExamplesInitializationSection",ExpressionUUID->"6961daab-c21b-4e4b-b6ac-a9a47f06ffa5",
+ CellID->1718580883],
+Cell[7847, 230, 198, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-574f-4ea8-8531-ff0dec195502",
+ CellID->1969679695]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8082, 238, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
+ CellID->880084151],
+Cell[8527, 252, 177, 3, 70, "ExampleText",ExpressionUUID->"ed884de9-f6f2-49b5-8b6a-d112a1a83c6d",
+ CellID->1440440268],
+Cell[CellGroupData[{
+Cell[8729, 259, 175, 3, 70, "Input",ExpressionUUID->"f28628c3-9213-48d1-a4a1-c3ffa2c73f55",
+ CellID->1885745508],
+Cell[8907, 264, 146, 3, 70, "Output",ExpressionUUID->"88db314e-dd96-427e-9f21-a04b9cb740a6",
+ CellID->906972661]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9090, 272, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"8fbfdf71-0af8-4807-bb70-e7b603d539c7",
+ CellID->1014704891],
+Cell[9336, 279, 376, 10, 70, "ExampleText",ExpressionUUID->"d45c9565-7347-4b2c-883a-16eda2604bda",
+ CellID->1643162295],
+Cell[CellGroupData[{
+Cell[9737, 293, 204, 5, 70, "Input",ExpressionUUID->"efa82531-79cb-4743-91da-7004007ae3ff",
+ CellID->466287952],
+Cell[9944, 300, 151, 3, 70, "Output",ExpressionUUID->"a0cf4c84-9097-41b1-99ce-1580c8951fed",
+ CellID->1219130955]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10156, 310, 487, 13, 70, "ExtendedExamplesSection",ExpressionUUID->"a6228140-1981-46f0-88fc-4d129033136d",
+ CellTags->"ExtendedExamples",
+ CellID->533848431],
+Cell[CellGroupData[{
+Cell[10668, 327, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
+ CellID->1293636265],
+Cell[CellGroupData[{
+Cell[10935, 336, 124, 1, 70, "ExampleSubsection",ExpressionUUID->"f2ddc9f1-fb71-4e25-94e4-33cc8071a257",
+ CellID->236636333],
+Cell[11062, 339, 196, 4, 70, "ExampleText",ExpressionUUID->"41ba9104-51ed-4f18-8a5f-a852d1b3ff3f",
+ CellID->316971077],
+Cell[CellGroupData[{
+Cell[11283, 347, 175, 3, 70, "Input",ExpressionUUID->"b119bec4-110f-4b0c-9cb6-a93183dd483f",
+ CellID->1940059632],
+Cell[11461, 352, 146, 3, 70, "Output",ExpressionUUID->"d85eb513-bd3c-4640-b40e-b0abd5c23d83",
+ CellID->607069022]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11656, 361, 126, 1, 70, "ExampleSubsection",ExpressionUUID->"af604f57-4b1a-491c-a7f6-97eec67e2218",
+ CellID->778033887],
+Cell[11785, 364, 243, 4, 70, "ExampleText",ExpressionUUID->"e23bbe29-6fa5-4db4-86ed-20e63d9bc90c",
+ CellID->584888712],
+Cell[CellGroupData[{
+Cell[12053, 372, 174, 3, 70, "Input",ExpressionUUID->"d4dd438a-29a3-4713-918f-31bd9a1f8976",
+ CellID->122181400],
+Cell[12230, 377, 146, 3, 70, "Output",ExpressionUUID->"5dce28c7-33fd-496f-9676-11e12a068c45",
+ CellID->697178203]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12437, 387, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
+ CellID->1020263627],
+Cell[12705, 394, 242, 4, 70, "ExampleText",ExpressionUUID->"ab00252a-0fc4-45a4-ac8b-117d9d88cb60",
+ CellID->1835215168],
+Cell[CellGroupData[{
+Cell[12972, 402, 642, 17, 70, "Input",ExpressionUUID->"015cfb8a-f100-479a-a939-d538716aa233",
+ CellID->672101769],
+Cell[13617, 421, 691, 20, 70, "Output",ExpressionUUID->"b87c4f7b-6e09-4f11-8840-b654ee6c2d9b",
+ CellID->1448509852]
+}, Open  ]]
+}, Open  ]],
+Cell[14335, 445, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3b-970a-56b0e7c469f0",
+ CellID->2061341341],
+Cell[CellGroupData[{
+Cell[14604, 454, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
+ CellID->258228157],
+Cell[14855, 461, 283, 5, 70, "ExampleText",ExpressionUUID->"6a654d3c-f9c4-4385-99a8-d0b753ecec47",
+ CellID->1266982074],
+Cell[CellGroupData[{
+Cell[15163, 470, 215, 5, 70, "Input",ExpressionUUID->"f893d023-3ab0-4177-aa78-2e697af83640",
+ CellID->970884424],
+Cell[15381, 477, 149, 3, 70, "Output",ExpressionUUID->"d255a2eb-901c-422c-8308-ec3acd08e6b2",
+ CellID->916113430]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15567, 485, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"96d9e198-f4f0-4b5d-b2eb-446d1085a3ac",
+ CellID->362502813],
+Cell[15812, 492, 344, 6, 70, "ExampleText",ExpressionUUID->"7dd73e84-17e2-47ad-a68d-ff498bfe5697",
+ CellID->134641590],
+Cell[CellGroupData[{
+Cell[16181, 502, 284, 7, 70, "Input",ExpressionUUID->"26db22d9-c59c-4440-8b5e-3ec6c90f9015",
+ CellID->1061662403],
+Cell[16468, 511, 149, 2, 70, "Output",ExpressionUUID->"48d6b78e-b280-4a19-9432-5bc632331972",
+ CellID->353515415]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16678, 520, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
+ CellID->2123667759],
+Cell[16940, 527, 212, 4, 70, "ExampleText",ExpressionUUID->"a3499c79-35c5-488a-8251-3d5a914e8ec6",
+ CellID->438421512],
+Cell[CellGroupData[{
+Cell[17177, 535, 665, 17, 70, "Input",ExpressionUUID->"1e96ef6b-c8a8-4f74-9e8a-00e09f41708a",
+ CellID->1222207036],
+Cell[17845, 554, 475, 12, 70, "Output",ExpressionUUID->"59cfcc0f-9dfd-4ded-b463-6f80141c7d1e",
+ CellID->1502557250]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18357, 571, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"f2896518-77f9-4926-a66c-d293e04430ea",
+ CellID->8122978],
+Cell[18600, 578, 265, 5, 70, "ExampleText",ExpressionUUID->"0a3aaa01-4cdc-4ad2-a604-9163896d2f1c",
+ CellID->395161749],
+Cell[CellGroupData[{
+Cell[18890, 587, 744, 20, 70, "Input",ExpressionUUID->"bfb493e1-e2a9-40b5-bb75-1030997cacfb",
+ CellID->748746049],
+Cell[19637, 609, 481, 13, 70, "Output",ExpressionUUID->"3d92549b-9c89-4817-8290-2056872266e7",
+ CellID->1720093408]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20179, 629, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
+ CellID->1305812373],
+Cell[20434, 636, 203, 4, 70, "ExampleText",ExpressionUUID->"608478eb-e41a-4878-9aee-82d3bb0a6e6b",
+ CellID->1872846089]
+}, Open  ]],
+Cell[20652, 643, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
+ CellID->1653164318],
+Cell[20912, 650, 249, 5, 70, "ExampleSection",ExpressionUUID->"ce9d5678-57c6-4712-bdd3-87904919f71e",
+ CellID->589267740]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[21198, 660, 110, 1, 70, "MetadataSection",ExpressionUUID->"2b9a20c0-4684-4af0-ae90-008bcb3cd5bd",
+ CellID->311882160],
+Cell[21311, 663, 476, 12, 70, "History",ExpressionUUID->"0647d953-178d-43da-935e-923bdb2c5046",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[21812, 679, 485, 13, 70, "CategorizationSection",ExpressionUUID->"a29a9a03-1747-4a1c-b242-c8059c9e5329",
+ CellID->1755438392],
+Cell[22300, 694, 134, 2, 70, "Categorization",ExpressionUUID->"d3672960-eef7-49f2-a47e-fce423fec36a",
+ CellID->686433507],
+Cell[22437, 698, 165, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-4427-9444-53c8416845ec",
+ CellID->605800465],
+Cell[22605, 702, 162, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
+ CellID->468444828],
+Cell[22770, 706, 198, 4, 70, "Categorization",ExpressionUUID->"5e2d1b3e-060b-4e63-b746-355dd2f811c9",
+ CellID->1141877058]
+}, Closed]],
+Cell[22983, 713, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
+ CellID->477174294],
+Cell[CellGroupData[{
+Cell[23118, 718, 120, 1, 70, "TemplatesSection",ExpressionUUID->"119176c2-887f-409f-a0c9-b72561b7624c",
+ CellID->1872225408],
+Cell[23241, 721, 149, 2, 70, "Template",ExpressionUUID->"1b15e1f4-90c6-45fb-bbe0-ea52939f5d72",
+ CellID->1562036412],
+Cell[23393, 725, 137, 2, 70, "Template",ExpressionUUID->"9e18a772-50d9-48d2-8436-649cdc9f97ec",
+ CellID->158391909],
+Cell[23533, 729, 136, 2, 70, "Template",ExpressionUUID->"1e946dbb-3373-40d7-b302-c6d742eac1b9",
+ CellID->1360575930],
+Cell[23672, 733, 137, 2, 70, "Template",ExpressionUUID->"aee0c783-3703-4eff-afcc-bcf11e35c648",
+ CellID->793782254]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
