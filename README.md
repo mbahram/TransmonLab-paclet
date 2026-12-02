@@ -1,6 +1,6 @@
 # TransmonLab
 
-![The circuit TransmonLab simulates](images/hero.png)
+![TransmonLab](images/hero.png)
 
 The circuit TransmonLab simulates: a transmon (capacitance $`C_\Sigma`$ in parallel with a Josephson junction $`E_J`$) driven through $`C_d`$, coupled through $`C_g`$ to a readout resonator that is probed and digitized.
 
@@ -81,7 +81,7 @@ Table[ChargeDispersion[ratio, 0], {ratio, {5, 20, 50, 80}}]
 {0.0767468, 4.275*10^-4, 5.619*10^-7, 4.038*10^-9}
 ```
 
-### More
+### More examples
 
 #### Cooper-pair-box to transmon crossover
 
