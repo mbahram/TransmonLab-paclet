@@ -427,9 +427,7 @@ $spectrumPropertyFunctions = <|
     data["Eigenvalues"][[2]]],
 
   "Anharmonicity" -> Function[data,
-    If[data["NLevels"] < 3, $Failed,
-      (data["Eigenvalues"][[3]] - data["Eigenvalues"][[2]]) -
-        data["Eigenvalues"][[2]]]],
+    TransmonAnharmonicity[TransmonSpectrum[data]]],
 
   "ChargeDispersion" -> Function[data,
     ChargeDispersion[TransmonSpectrum[data], 0]],

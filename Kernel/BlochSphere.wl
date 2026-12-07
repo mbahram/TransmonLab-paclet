@@ -106,8 +106,11 @@ BlochSpherePlot[pnts___:{}, opts : OptionsPattern[]] :=
   If[MatchQ[points, {_?NumericQ, _?NumericQ, _?NumericQ}],
     points = {points}];
 
-  (* Validate physicality *)
-  With[{bad = SelectFirst[points, Chop[Total[Abs[#]^2]] > 1 &, None]},
+  (* Validate physicality: a point lies outside the ball when its squared
+     length exceeds 1 by more than Chop's tolerance. The excess is taken
+     numerically, since an exact length such as Cos[x]^2 + Sin[x]^2 that
+     equals 1 cannot be ordered against 1 at any finite precision. *)
+  With[{bad = SelectFirst[points, Chop[N[Total[Abs[#]^2] - 1]] > 0 &, None]},
     If[bad =!= None, Message[BlochSpherePlot::possemidef, bad]]
   ];
 

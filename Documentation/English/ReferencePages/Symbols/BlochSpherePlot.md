@@ -268,11 +268,9 @@ With[{\[Gamma] = 0.4, e0 = {{1, 0}, {0, Sqrt[0.6]}},
   e1 = {{0, Sqrt[0.4]}, {0, 0}}}, 
  BlochSpherePlot[
   BlochVector /@ 
-   Table[e0 . Outer[Times, \[Psi], Conjugate[\[Psi]]] . 
-       ConjugateTranspose[e0] + 
-      e1 . Outer[Times, \[Psi], Conjugate[\[Psi]]] . 
-       ConjugateTranspose[e1] /. \[Psi] -> {Cos[t/2], Sin[t/2]}, {t, 
-     0, Pi, Pi/4}]]
+   Table[With[{\[Rho] = Outer[Times, #, Conjugate[#]] &[{Cos[t/2], Sin[t/2]}]},
+     e0 . \[Rho] . ConjugateTranspose[e0] + e1 . \[Rho] . ConjugateTranspose[e1]],
+    {t, 0, Pi, Pi/4}]]
  ]
 ```
 

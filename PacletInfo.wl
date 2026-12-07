@@ -7,7 +7,7 @@ PacletObject[
     "Creator" -> "Mohammad Bahrami",
     "License" -> "MIT",
     "PublisherID" -> "WolframQuantumComputation",
-    "Version" -> "1.0.0",
+    "Version" -> "1.0.1",
     "WolframVersion" -> "13.0+",
     "PrimaryContext" -> "WolframQuantumComputation`TransmonLab`",
     "Extensions" -> {

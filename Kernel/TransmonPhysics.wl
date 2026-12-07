@@ -586,9 +586,14 @@ TransmonPhysics::dispratio =
   "Dispersive approximation may be inaccurate: g/|\[CapitalDelta]| = `1` (should be \[LessLess] 1). \
 For g/|\[CapitalDelta]| > 0.1, consider using Model \[Rule] \"JaynesCummings\" for full qubit\[CircleTimes]cavity coupling.";
 
+(* a photon-number estimate as the warning shows it: whole photons from 10 up,
+   two decimals below, and a whole number without a trailing point *)
+iApproxCount[x_] := With[{v = If[Abs[N[x]] >= 10, Round[N[x]], Round[N[x], 0.01]]},
+  If[v == Round[v], Round[v], v]];
+
 TransmonPhysics::dispphoton =
-  "Estimated steady-state photon number n\[TildeTilde] \[TildeTilde] `1` may approach critical photon number \
-n_crit \[TildeTilde] `2`. Dispersive approximation breaks down when n\[TildeTilde] \[Rule] n_crit.";
+  "Estimated steady-state photon number n \[TildeTilde] `1` may approach the critical photon number \
+n_crit \[TildeTilde] `2`; the dispersive approximation breaks down as n approaches n_crit.";
 
 TransmonPhysics::dispinfo =
   "Dispersive model: g/2\[Pi] = `1` MHz is nonzero but NOT used in the Hamiltonian \[LongDash] \
@@ -651,8 +656,7 @@ iValidateDispersiveParams[params_Association] := Module[
     If[kappa > 0 && epsilonMax > 0,
       nEstimate = (epsilonMax / kappa)^2;
       If[nEstimate > 0.5 * ncrit,
-        Message[TransmonPhysics::dispphoton,
-          NumberForm[nEstimate, 3], NumberForm[ncrit, 3]];
+        Message[TransmonPhysics::dispphoton, iApproxCount[nEstimate], iApproxCount[ncrit]];
       ];
     ];
   ];

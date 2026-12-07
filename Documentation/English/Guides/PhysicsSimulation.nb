@@ -31,7 +31,7 @@ with chi-coupling), JaynesCummings (full g-coupling), and Duffing \
 (multi-level transmon with anharmonicity). For calibration, \
 TransmonPhysicsFit fits the simulator to experimental data.\
 \>", "GuideAbstract",
- CellID->38413307,ExpressionUUID->"be7620b8-a5ac-475d-a253-c8b4c9eb63e0"]
+ CellID->38413307,ExpressionUUID->"0bf73814-dbb9-40f6-8370-7a84e8411036"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -42,7 +42,7 @@ Cell["", "GuideFunctionsSection",
 Cell[CellGroupData[{
 
 Cell["Master-Equation Solvers", "GuideFunctionsSubsection",
- CellID->789354034,ExpressionUUID->"559fcd43-8efb-4c3b-997d-09d80fac1045"],
+ CellID->789354034,ExpressionUUID->"b00ca469-37bc-45da-a5cd-3d554a21c668"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -54,17 +54,17 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineGuideFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "ac2dfbc5-a5fb-4f8c-8525-d45158d5bff6"],
+  "7c971b4f-bddf-4b34-b30e-1e61e56ea022"],
  " \[LongDash] ",
  "quantum dynamics solver (Lindblad / Bloch / Duffing / Jaynes-Cummings)"
 }], "GuideText",
- CellID->1622978094,ExpressionUUID->"e873603c-630e-412d-9368-14810837b2dc"]
+ CellID->1622978094,ExpressionUUID->"839262fc-dae9-4519-80b4-289b5672fa5d"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Fitting & Calibration", "GuideFunctionsSubsection",
- CellID->1547916916,ExpressionUUID->"8c498e86-6adc-4691-ad18-f47386268485"],
+ CellID->1547916916,ExpressionUUID->"d7d4d09a-c50b-4c60-bc16-e42fd5e84448"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -76,17 +76,17 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineGuideFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "4d3adf88-572b-4701-8441-f68181252a87"],
+  "81ec7a2b-1f04-46b1-b8ee-bd41f9e2f46b"],
  " \[LongDash] ",
  "calibration / fitting engine for experimental data"
 }], "GuideText",
- CellID->2039591092,ExpressionUUID->"95c6f533-d71f-4fcc-99fa-72f452fa3bb2"]
+ CellID->2039591092,ExpressionUUID->"c78a8189-e75e-4c2f-b0b2-cf974201b247"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Related", "GuideFunctionsSubsection",
- CellID->115596729,ExpressionUUID->"2d38c7d9-d6d2-4032-bc7b-f5ae54de11c3"],
+ CellID->115596729,ExpressionUUID->"f3a26153-28b6-4d80-8688-912d80abe24f"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -98,11 +98,11 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineGuideFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "711ef4ae-f9d1-42c8-bb63-d4c432b029b4"],
+  "f9f1d7b7-13d5-49ac-aa0c-80b0916b57cc"],
  " \[LongDash] ",
  "stochastic Lindblad (continuous measurement & trajectories)"
 }], "GuideText",
- CellID->739481171,ExpressionUUID->"e564e941-897f-49c2-8993-6c9323ea9966"],
+ CellID->739481171,ExpressionUUID->"9c7a6022-6d8a-4ca1-803a-a4231dad0f74"],
 
 Cell[TextData[{
  Cell[BoxData[
@@ -114,11 +114,11 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineGuideFunction",
   TaggingRules->{"PageType" -> "Function"},ExpressionUUID->
-  "e365009d-9bc4-4beb-9b13-59d406d23885"],
+  "767a80f5-86d6-41b9-a888-a598337e85f3"],
  " \[LongDash] ",
  "semiclassical dispersive readout (measurement back-action)"
 }], "GuideText",
- CellID->381270345,ExpressionUUID->"a38733f2-ba99-4927-bd6b-f67a89a1952b"]
+ CellID->381270345,ExpressionUUID->"e3dbcfb8-2ea5-4233-ad88-4913dc8490f3"]
 }, Open  ]]
 }, Open  ]],
 
@@ -136,7 +136,7 @@ Cell[TextData[ButtonBox["TransmonLab",
  ButtonData->
   "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
 "GuideMoreAbout",
- CellID->993269025,ExpressionUUID->"eb01ff91-8236-4457-af44-5bac477b0f75"]
+ CellID->993269025,ExpressionUUID->"6ede8283-2fc3-4292-9d88-fcfdf9ba1e8f"]
 }, Open  ]],
 
 Cell["Related Links", "GuideRelatedLinksSection",
@@ -147,21 +147,21 @@ Guide (arXiv:1904.06560)",
  BaseStyle->"Hyperlink",
  ButtonData->{
    URL["https://arxiv.org/abs/1904.06560"], None}]], "GuideRelatedLinks",
- CellID->1304387619,ExpressionUUID->"da88be45-0f07-42ef-9e81-24ccba131255"],
+ CellID->1304387619,ExpressionUUID->"e4230ac8-6cf2-417e-b2ef-6e8be73bfa0e"],
 
 Cell[TextData[ButtonBox["Boissonneault et al., Dispersive regime of circuit \
 QED (arXiv:0810.1336)",
  BaseStyle->"Hyperlink",
  ButtonData->{
    URL["https://arxiv.org/abs/0810.1336"], None}]], "GuideRelatedLinks",
- CellID->574432246,ExpressionUUID->"f439d897-eb1f-4a80-ab71-0a0b38a43c51"],
+ CellID->574432246,ExpressionUUID->"3855e207-ac7c-46d5-a2fd-1e93bdb52348"],
 
 Cell[TextData[ButtonBox["Gambetta et al., Quantum trajectory approach to \
 dispersive readout (arXiv:0709.4264)",
  BaseStyle->"Hyperlink",
  ButtonData->{
    URL["https://arxiv.org/abs/0709.4264"], None}]], "GuideRelatedLinks",
- CellID->633444251,ExpressionUUID->"5b1ffc79-ae23-46af-9f75-dd7b8d658d5a"],
+ CellID->633444251,ExpressionUUID->"7c434aa6-5310-4626-addd-410c42dc6205"],
 
 Cell[CellGroupData[{
 
@@ -203,7 +203,7 @@ Cell["\<\
 WolframQuantumComputation/TransmonLab/guide/PhysicsSimulation\
 \>", "Categorization",
  CellLabel->"URI",
- CellID->1141877058,ExpressionUUID->"7d63b1c3-1358-4f98-8412-44121beb364b"]
+ CellID->1141877058,ExpressionUUID->"9809b88b-55f8-4f41-813a-07a67bca5784"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -212,31 +212,31 @@ Cell["Keywords", "KeywordsSection",
  CellID->1427428552,ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead"],
 
 Cell["transmon", "Keywords",
- CellID->270011406,ExpressionUUID->"fa1dbc8a-a694-41a8-802d-337f79892e71"],
+ CellID->270011406,ExpressionUUID->"5d3e3979-2833-47c3-be05-998cc2c49c9e"],
 
 Cell["Lindblad", "Keywords",
- CellID->1195878507,ExpressionUUID->"a9258857-990b-4480-867c-70401b65225b"],
+ CellID->1195878507,ExpressionUUID->"feef7de3-acdc-42be-9eed-5fd68e0ba89f"],
 
 Cell["master equation", "Keywords",
- CellID->126088457,ExpressionUUID->"10d68c1f-217b-4377-9547-4d3e5e894954"],
+ CellID->126088457,ExpressionUUID->"49501a34-2007-4a7b-95d8-9e3b865942c0"],
 
 Cell["dispersive regime", "Keywords",
- CellID->293963970,ExpressionUUID->"41a06b56-ac8c-4e62-b6f1-5e0cc72f52be"],
+ CellID->293963970,ExpressionUUID->"ec993a6a-76eb-4be6-b1c4-cce9f3bb8294"],
 
 Cell["Jaynes-Cummings", "Keywords",
- CellID->1401974738,ExpressionUUID->"8ab5c29b-61a4-4d0a-9ae0-088763d6709e"],
+ CellID->1401974738,ExpressionUUID->"ca3334b3-c305-4103-add9-da457b820e12"],
 
 Cell["Bloch equations", "Keywords",
- CellID->401496314,ExpressionUUID->"3affbced-a06e-41cb-9a57-32ac5535c0e1"],
+ CellID->401496314,ExpressionUUID->"51403751-04ed-4b5e-90d4-c111d95fbccf"],
 
 Cell["Duffing oscillator", "Keywords",
- CellID->1119550536,ExpressionUUID->"df5e053b-0339-48da-a81e-c34bfff5ffc6"],
+ CellID->1119550536,ExpressionUUID->"d6d612b0-b438-4d0e-894a-3d7f7b595e29"],
 
 Cell["calibration", "Keywords",
- CellID->293961442,ExpressionUUID->"e576e763-cf13-4acb-95e6-2123ccc9844a"],
+ CellID->293961442,ExpressionUUID->"2b730373-0471-4853-a8de-e30cff5af3a4"],
 
 Cell["fitting", "Keywords",
- CellID->835326177,ExpressionUUID->"25410c03-8acd-4527-ab3d-0be8f19a151b"]
+ CellID->835326177,ExpressionUUID->"906cb4db-83cf-4d67-bf19-f3474bf79002"]
 }, Closed]]
 }, Open  ]]
 },
@@ -273,30 +273,30 @@ Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 135, 1, 70, "GuideTitle",ExpressionUUID->"a3a3c038-ca24-47b7-9945-83f1c1312fe3",
  CellID->942062912],
-Cell[714, 25, 525, 8, 70, "GuideAbstract",ExpressionUUID->"be7620b8-a5ac-475d-a253-c8b4c9eb63e0",
+Cell[714, 25, 525, 8, 70, "GuideAbstract",ExpressionUUID->"0bf73814-dbb9-40f6-8370-7a84e8411036",
  CellID->38413307]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[1276, 38, 109, 1, 70, "GuideFunctionsSection",ExpressionUUID->"a0ea3657-4c83-4862-93c8-ecf80cebc774",
  CellID->1866139230],
 Cell[CellGroupData[{
-Cell[1410, 43, 134, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"559fcd43-8efb-4c3b-997d-09d80fac1045",
+Cell[1410, 43, 134, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"b00ca469-37bc-45da-a5cd-3d554a21c668",
  CellID->789354034],
-Cell[1547, 46, 588, 14, 70, "GuideText",ExpressionUUID->"e873603c-630e-412d-9368-14810837b2dc",
+Cell[1547, 46, 588, 14, 70, "GuideText",ExpressionUUID->"839262fc-dae9-4519-80b4-289b5672fa5d",
  CellID->1622978094]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[2172, 65, 133, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"8c498e86-6adc-4691-ad18-f47386268485",
+Cell[2172, 65, 133, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"d7d4d09a-c50b-4c60-bc16-e42fd5e84448",
  CellID->1547916916],
-Cell[2308, 68, 574, 14, 70, "GuideText",ExpressionUUID->"95c6f533-d71f-4fcc-99fa-72f452fa3bb2",
+Cell[2308, 68, 574, 14, 70, "GuideText",ExpressionUUID->"c78a8189-e75e-4c2f-b0b2-cf974201b247",
  CellID->2039591092]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[2919, 87, 118, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"2d38c7d9-d6d2-4032-bc7b-f5ae54de11c3",
+Cell[2919, 87, 118, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"f3a26153-28b6-4d80-8688-912d80abe24f",
  CellID->115596729],
-Cell[3040, 90, 588, 14, 70, "GuideText",ExpressionUUID->"e564e941-897f-49c2-8993-6c9323ea9966",
+Cell[3040, 90, 588, 14, 70, "GuideText",ExpressionUUID->"9c7a6022-6d8a-4ca1-803a-a4231dad0f74",
  CellID->739481171],
-Cell[3631, 106, 579, 14, 70, "GuideText",ExpressionUUID->"a38733f2-ba99-4927-bd6b-f67a89a1952b",
+Cell[3631, 106, 579, 14, 70, "GuideText",ExpressionUUID->"e3dbcfb8-2ea5-4233-ad88-4913dc8490f3",
  CellID->381270345]
 }, Open  ]]
 }, Open  ]],
@@ -305,16 +305,16 @@ Cell[4237, 124, 118, 1, 70, "GuideTutorialsSection",ExpressionUUID->"90fbef20-ae
 Cell[CellGroupData[{
 Cell[4380, 129, 189, 2, 70, "GuideMoreAboutSection",ExpressionUUID->"0c9c7cc7-143a-48e7-bf27-45dd9029bd50",
  CellID->23220180],
-Cell[4572, 133, 237, 5, 70, "GuideMoreAbout",ExpressionUUID->"eb01ff91-8236-4457-af44-5bac477b0f75",
+Cell[4572, 133, 237, 5, 70, "GuideMoreAbout",ExpressionUUID->"6ede8283-2fc3-4292-9d88-fcfdf9ba1e8f",
  CellID->993269025]
 }, Open  ]],
 Cell[4824, 141, 124, 1, 70, "GuideRelatedLinksSection",ExpressionUUID->"f8d14542-737b-4330-8523-975dc2960049",
  CellID->415694148],
-Cell[4951, 144, 296, 5, 70, "GuideRelatedLinks",ExpressionUUID->"da88be45-0f07-42ef-9e81-24ccba131255",
+Cell[4951, 144, 296, 5, 70, "GuideRelatedLinks",ExpressionUUID->"e4230ac8-6cf2-417e-b2ef-6e8be73bfa0e",
  CellID->1304387619],
-Cell[5250, 151, 289, 5, 70, "GuideRelatedLinks",ExpressionUUID->"f439d897-eb1f-4a80-ab71-0a0b38a43c51",
+Cell[5250, 151, 289, 5, 70, "GuideRelatedLinks",ExpressionUUID->"3855e207-ac7c-46d5-a2fd-1e93bdb52348",
  CellID->574432246],
-Cell[5542, 158, 301, 5, 70, "GuideRelatedLinks",ExpressionUUID->"5b1ffc79-ae23-46af-9f75-dd7b8d658d5a",
+Cell[5542, 158, 301, 5, 70, "GuideRelatedLinks",ExpressionUUID->"7c434aa6-5310-4626-addd-410c42dc6205",
  CellID->633444251],
 Cell[CellGroupData[{
 Cell[5868, 167, 110, 1, 70, "MetadataSection",ExpressionUUID->"1e562958-8f54-4854-b782-f4766015b2b2",
@@ -330,29 +330,29 @@ Cell[6744, 193, 165, 2, 70, "Categorization",ExpressionUUID->"ea3b4732-cbcc-4f28
  CellID->605800465],
 Cell[6912, 197, 162, 2, 70, "Categorization",ExpressionUUID->"52afa833-5422-4969-8c91-b9af19a42a2e",
  CellID->468444828],
-Cell[7077, 201, 190, 4, 70, "Categorization",ExpressionUUID->"7d63b1c3-1358-4f98-8412-44121beb364b",
+Cell[7077, 201, 190, 4, 70, "Categorization",ExpressionUUID->"9809b88b-55f8-4f41-813a-07a67bca5784",
  CellID->1141877058]
 }, Closed]],
 Cell[CellGroupData[{
 Cell[7304, 210, 111, 1, 70, "KeywordsSection",ExpressionUUID->"99169e92-9e69-4982-8b71-ac9518fe5ead",
  CellID->1427428552],
-Cell[7418, 213, 103, 1, 70, "Keywords",ExpressionUUID->"fa1dbc8a-a694-41a8-802d-337f79892e71",
+Cell[7418, 213, 103, 1, 70, "Keywords",ExpressionUUID->"5d3e3979-2833-47c3-be05-998cc2c49c9e",
  CellID->270011406],
-Cell[7524, 216, 104, 1, 70, "Keywords",ExpressionUUID->"a9258857-990b-4480-867c-70401b65225b",
+Cell[7524, 216, 104, 1, 70, "Keywords",ExpressionUUID->"feef7de3-acdc-42be-9eed-5fd68e0ba89f",
  CellID->1195878507],
-Cell[7631, 219, 110, 1, 70, "Keywords",ExpressionUUID->"10d68c1f-217b-4377-9547-4d3e5e894954",
+Cell[7631, 219, 110, 1, 70, "Keywords",ExpressionUUID->"49501a34-2007-4a7b-95d8-9e3b865942c0",
  CellID->126088457],
-Cell[7744, 222, 112, 1, 70, "Keywords",ExpressionUUID->"41a06b56-ac8c-4e62-b6f1-5e0cc72f52be",
+Cell[7744, 222, 112, 1, 70, "Keywords",ExpressionUUID->"ec993a6a-76eb-4be6-b1c4-cce9f3bb8294",
  CellID->293963970],
-Cell[7859, 225, 111, 1, 70, "Keywords",ExpressionUUID->"8ab5c29b-61a4-4d0a-9ae0-088763d6709e",
+Cell[7859, 225, 111, 1, 70, "Keywords",ExpressionUUID->"ca3334b3-c305-4103-add9-da457b820e12",
  CellID->1401974738],
-Cell[7973, 228, 110, 1, 70, "Keywords",ExpressionUUID->"3affbced-a06e-41cb-9a57-32ac5535c0e1",
+Cell[7973, 228, 110, 1, 70, "Keywords",ExpressionUUID->"51403751-04ed-4b5e-90d4-c111d95fbccf",
  CellID->401496314],
-Cell[8086, 231, 114, 1, 70, "Keywords",ExpressionUUID->"df5e053b-0339-48da-a81e-c34bfff5ffc6",
+Cell[8086, 231, 114, 1, 70, "Keywords",ExpressionUUID->"d6d612b0-b438-4d0e-894a-3d7f7b595e29",
  CellID->1119550536],
-Cell[8203, 234, 106, 1, 70, "Keywords",ExpressionUUID->"e576e763-cf13-4acb-95e6-2123ccc9844a",
+Cell[8203, 234, 106, 1, 70, "Keywords",ExpressionUUID->"2b730373-0471-4853-a8de-e30cff5af3a4",
  CellID->293961442],
-Cell[8312, 237, 102, 1, 70, "Keywords",ExpressionUUID->"25410c03-8acd-4527-ab3d-0be8f19a151b",
+Cell[8312, 237, 102, 1, 70, "Keywords",ExpressionUUID->"906cb4db-83cf-4d67-bf19-f3474bf79002",
  CellID->835326177]
 }, Closed]]
 }, Open  ]]

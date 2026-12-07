@@ -114,7 +114,7 @@ iApplyPlotOptions[x_, opts___] := x;
    placeholder, hiding real results behind cosmetic warnings.  Real failures
    are signalled by the handler returning $Failed explicitly. *)
 iDispatchProperty[head_Symbol, propFunctions_Association, data_Association, key_String, opts_List] :=
-  Module[{fn, raw, result},
+  Module[{fn, raw, result, nMsg = Length[$MessageList]},
     fn = Lookup[propFunctions, key, None];
     If[fn === None,
       If[KeyExistsQ[data, key],
@@ -129,8 +129,12 @@ iDispatchProperty[head_Symbol, propFunctions_Association, data_Association, key_
         fn[data],
         raw
       ];
+      (* failprop names as the reason the first message the handler added to
+         $MessageList; a message turned off with Off or cut off by General::stop is
+         not recorded there, and the reason then says no message was given *)
       If[result === $Failed,
-        Message[head::failprop, key];
+        Message[head::failprop, key,
+          First[Drop[$MessageList, UpTo[nMsg]], "an error it gave no message for"]];
         Missing["PropertyError", key],
         result
       ]

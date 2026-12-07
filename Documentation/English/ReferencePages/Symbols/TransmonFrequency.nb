@@ -24,7 +24,7 @@ Cell["TransmonFrequency", "ObjectName",
  CellID->1224892054,ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec"],
 
 Cell[TextData[{
- Cell["   ", "ModInfo",ExpressionUUID->"cd7f12bc-766e-4e7a-ac19-0a8a37133420"],
+ Cell["   ", "ModInfo",ExpressionUUID->"c6d7d657-3d5e-4ad9-a049-38c316016b42"],
  Cell[BoxData[
   RowBox[{
    TemplateBox[{
@@ -36,12 +36,12 @@ Cell[TextData[{
     BaseStyle->"InlineFormula"], "[", 
    StyleBox["spec", "TI"], "]"}]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "112a4b85-830c-4d6f-bd59-434ce76a80b4"],
+  "11f3bd95-8765-469d-98a6-600a1f2d0d52"],
  "\[LineSeparator]",
  "returns the qubit transition frequency \[Omega]_01 of a transmon spectrum \
 object (in units of E_C).."
 }], "Usage",
- CellID->38413307,ExpressionUUID->"6d9f85a2-a74c-4ac8-bc29-4c7025c96bf9"],
+ CellID->38413307,ExpressionUUID->"725797b5-1ace-4f8f-9e19-d52a728e6945"],
 
 Cell["\<\
 TransmonFrequency[spec] returns the dimensionless first transition energy \
@@ -49,7 +49,7 @@ E_1/E_C - E_0/E_C, computed by exact charge-basis diagonalization of the \
 Cooper-pair box Hamiltonian H = 4 E_C (n - n_g)^2 - E_J cos(\[Phi]). Multiply \
 by E_C (in Hz) to obtain the physical frequency \[Omega]_01.\
 \>", "Notes",
- CellID->1798147401,ExpressionUUID->"882c1e53-08ac-499e-8c3c-eee66699e36f"],
+ CellID->1798147401,ExpressionUUID->"e875711a-00df-496c-9153-d9592922fe58"],
 
 Cell["\<\
 The transmon spectrum object spec carries E_J/E_C, the charge-basis \
@@ -57,26 +57,26 @@ truncation n_max, the gate offset charge n_g, the eigenvalues (shifted so E_0 \
 = 0), the eigenvectors, and the charge matrix elements. Build it with \
 TransmonSpectrum[ejec, nLevels].\
 \>", "Notes",
- CellID->844681989,ExpressionUUID->"25f37a57-d1c9-486f-a3c2-64f3360da2b3"],
+ CellID->844681989,ExpressionUUID->"586baf73-d501-45e6-b59a-57ba667a5bba"],
 
 Cell["\<\
 TransmonFrequency requires at least two levels (the ground state plus the \
 first excited state) in the spectrum object.\
 \>", "Notes",
- CellID->2073722686,ExpressionUUID->"f168258a-1100-40cd-8615-2eb741503d61"],
+ CellID->2073722686,ExpressionUUID->"6d59bccc-8dbf-441e-85d3-f754ecb64105"],
 
 Cell["\<\
 For the large-E_J/E_C asymptotic estimate \[Omega]_01/E_C \[Tilde] \[Sqrt](8 \
 E_J/E_C) - 1, see TransmonFrequencyApprox.\
 \>", "Notes",
- CellID->1370450921,ExpressionUUID->"a7fde3ef-a0b0-4a99-b6a4-09bee1a097c9"],
+ CellID->1370450921,ExpressionUUID->"5901a57b-e9a2-4abc-8776-56ac6b9192b1"],
 
 Cell["\<\
 The exact and approximate frequencies agree to within ~1% at E_J/E_C = 50 and \
 to within ~0.1% at E_J/E_C = 500. Below E_J/E_C \[Tilde] 20 the perturbative \
 formula breaks down.\
 \>", "Notes",
- CellID->1728409084,ExpressionUUID->"3d988ccf-53ee-4642-820e-ad8684cb4f2d"]
+ CellID->1728409084,ExpressionUUID->"542c6d7e-a4b3-4a14-abb9-315425eaa7a8"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -106,7 +106,7 @@ TransmonFrequencyApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "7352a5d8-81a7-4587-b619-dd62a217ed3b"],
+  "ca11fc76-4257-42a9-98eb-c0e956d029a4"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -116,7 +116,7 @@ TransmonFrequencyApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c33a2bd0-7870-48a7-a342-eda60ac71a44"],
+  "cc92c070-784f-47f6-ad43-e37ffa23c748"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -127,7 +127,7 @@ TransmonAnharmonicityApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "16e95f28-9a2c-4401-8ec6-a990b77d4d60"],
+  "43fb8ad3-e0f7-4a17-a828-783e86cece0b"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -137,7 +137,7 @@ TransmonAnharmonicityApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "14a25ebe-5be7-461f-8850-816ef6a09675"],
+  "a1cffc9e-d2f6-4606-8bf6-b97593fcd059"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -147,7 +147,7 @@ TransmonAnharmonicityApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "9c93b6fc-dd38-453d-b127-9597efdad179"],
+  "e8377a25-d94c-443e-a167-aea6a12aa927"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -157,7 +157,7 @@ TransmonAnharmonicityApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "50871ec2-bba7-431b-91e1-42922e35146a"],
+  "b4fe66a9-8bd0-46ff-b426-b8cd591a03b2"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -167,7 +167,7 @@ TransmonAnharmonicityApprox",
     "WolframQuantumComputation/TransmonLab Package Symbol"},
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c0c87c46-af17-4fd8-9ead-6a6c41049f7e"],
+  "912e6b03-67bf-4c33-9b84-e9608673ad44"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -175,7 +175,7 @@ TransmonAnharmonicityApprox",
      TextData["Eigenvalues"]], "paclet:ref/Eigenvalues"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "c2525765-7b90-4add-845c-728307b8899d"],
+  "37030e71-5e47-489d-ae73-0759be1f189d"],
  " \[FilledVerySmallSquare] ",
  Cell[BoxData[
   TemplateBox[{
@@ -183,9 +183,9 @@ TransmonAnharmonicityApprox",
      TextData["Eigensystem"]], "paclet:ref/Eigensystem"},
    "RefLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
-  "98bf3293-4c6e-4170-b818-7ee9363db3a4"]
+  "435e9208-7ee7-47c1-a2ff-afb466e95485"]
 }], "SeeAlso",
- CellID->639866715,ExpressionUUID->"6236f50d-95ef-47a8-b6e6-f62981af7381"]
+ CellID->639866715,ExpressionUUID->"a11d0fb7-2b89-4b0b-b7e7-b3881432c996"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -209,7 +209,7 @@ Cell[TextData[ButtonBox["TransmonLab Overview",
  ButtonData->
   "paclet:WolframQuantumComputation/TransmonLab/tutorial/TransmonLabOverview"]\
 ], "Tutorials",
- CellID->125422419,ExpressionUUID->"861dbead-c56b-4c23-a73e-b0ce5b910380"]
+ CellID->125422419,ExpressionUUID->"a639b0b6-fd9c-46d5-9d91-53a8d115882f"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -222,9 +222,9 @@ Cell[TextData[Cell[BoxData[
   BaseStyle->"Link",
   ButtonData->
    "paclet:WolframQuantumComputation/TransmonLab/guide/TransmonLab"]], \
-"InlineFormula",ExpressionUUID->"14bd7ce0-6a45-44a1-a197-236584abcd14"]], \
+"InlineFormula",ExpressionUUID->"715de068-24cf-44a4-91a0-30d9a30b6914"]], \
 "MoreAbout",
- CellID->993269025,ExpressionUUID->"1314c2af-7978-49a0-89f4-1fcccbef25b1"]
+ CellID->993269025,ExpressionUUID->"ae930599-99e0-455d-b0aa-d6e8bbb277f9"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -285,7 +285,7 @@ Cell[BoxData[
 Cell["\<\
 Build a transmon spectrum object at E_J/E_C = 50 with four levels:\
 \>", "ExampleText",
- CellID->1440440268,ExpressionUUID->"0b264a2e-b0cf-486a-9a5a-47f596cc4238"],
+ CellID->1440440268,ExpressionUUID->"e5dfaa2e-aacf-41dd-a167-a0bb74e9304e"],
 
 Cell[CellGroupData[{
 
@@ -294,7 +294,7 @@ Cell[BoxData[
   RowBox[{"TransmonSpectrum", "[", 
    RowBox[{"50.0", ",", " ", "4"}], "]"}]}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1885745508,ExpressionUUID->"d7dadcf3-698a-495b-9f5a-07df2e2aaf37"],
+ CellID->1885745508,ExpressionUUID->"ca787ad4-e062-47f1-872c-58b874e00db3"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -514,7 +514,7 @@ P0wr+GPiWiN+mbkZEf9MN/DQLuCj9wMvrQV+Kh/ymPV//A8erFcz
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[1]= ",
- CellID->906972661,ExpressionUUID->"7bf33aa9-a174-4747-9bad-9dc8339fab7a"]
+ CellID->906972661,ExpressionUUID->"09b53cf0-339d-4d81-bc8e-0666438960ea"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -522,25 +522,25 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "9357505b-a802-443d-ba51-f2c200d92a6d"],
+   "2368b10a-fd06-4e7b-9161-bf7013168a28"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->1014704891,ExpressionUUID->"5072caea-1aed-4a28-abfd-10693f2a7ccd"],
+ CellID->1014704891,ExpressionUUID->"7295d17f-3470-408e-98ca-b203f3cb46e4"],
 
 Cell["\<\
 Compute the dimensionless qubit transition frequency \[Omega]_01/E_C:\
 \>", "ExampleText",
- CellID->1643162295,ExpressionUUID->"4e3c2b3e-8b9c-4ed2-8772-a107745c2d2c"],
+ CellID->1643162295,ExpressionUUID->"b0e75cde-e7d4-4f29-9b74-fac7dc9bfa03"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"TransmonFrequency", "[", "spec", "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->466287952,ExpressionUUID->"0c0ece81-ed1d-48a7-98bf-f5298df9ee49"],
+ CellID->466287952,ExpressionUUID->"7ab60fff-dbeb-4956-bc55-48a13873af07"],
 
 Cell[BoxData["18.941918924316973`"], "Output",
  CellLabel->"Out[1]= ",
- CellID->1219130955,ExpressionUUID->"7042768d-6f5f-43fc-bdc4-740251497f38"]
+ CellID->1219130955,ExpressionUUID->"b29a5842-1bc3-467c-8e64-2b2790570d38"]
 }, Open  ]]
 }, Open  ]],
 
@@ -549,9 +549,9 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "5b394ccd-0a3f-4339-8679-5516b650be70"],
+   "b80d89c6-dfb3-4706-a89a-c71dd7d234e6"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->1231767977,ExpressionUUID->"692b1ab9-facf-4872-877e-ba204654a8fa"],
+ CellID->1231767977,ExpressionUUID->"50c9758a-0dca-47d8-be67-d26240fd16e6"],
 
 Cell[TextData[{
  "Multiply by ",
@@ -560,10 +560,10 @@ Cell[TextData[{
    StyleBox["E", "TI"], 
    StyleBox["C", "TI"]]], "InlineFormula",
   FontSize->0.9 Inherited,ExpressionUUID->
-  "e4529631-1190-48f8-8aab-6588a5afd350"],
+  "76fb1bac-84a5-41bd-8968-fb940f55f265"],
  " (in Hz) to obtain the physical qubit frequency:"
 }], "ExampleText",
- CellID->1022834448,ExpressionUUID->"9d55f7b6-f498-4ea5-99c2-f512d551cadf"],
+ CellID->1022834448,ExpressionUUID->"510399ea-4517-47a2-8cd8-3f774dd99359"],
 
 Cell[CellGroupData[{
 
@@ -571,11 +571,11 @@ Cell[BoxData[
  RowBox[{
   RowBox[{"TransmonFrequency", "[", "spec", "]"}], "*", "300*^6"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->2079083723,ExpressionUUID->"9ce695c3-1330-4f17-bcbd-47e8a04c9dcf"],
+ CellID->2079083723,ExpressionUUID->"007930df-3f1e-46cf-854d-23906b867e67"],
 
 Cell[BoxData["5.682575677295092`*^9"], "Output",
  CellLabel->"Out[1]= ",
- CellID->1647647956,ExpressionUUID->"e6e204d4-8002-4481-9497-eb1749a5346b"]
+ CellID->1647647956,ExpressionUUID->"a21b726c-414a-401d-b48a-5b224cfe8b7b"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -609,13 +609,13 @@ Cell[BoxData[
 Cell[CellGroupData[{
 
 Cell["Explicit E_J/E_C", "ExampleSubsection",
- CellID->236636333,ExpressionUUID->"4cd88b2a-2b1a-40c1-9daf-b6ed68dfbdb4"],
+ CellID->236636333,ExpressionUUID->"95df8b8c-b6d4-40e5-92b9-2ac4344a38e6"],
 
 Cell["\<\
 With E_J/E_C = 100 the qubit transition frequency increases as \
 \[Tilde]\[Sqrt](8 E_J/E_C):\
 \>", "ExampleText",
- CellID->316971077,ExpressionUUID->"9a8cbd41-2ab3-4de6-858b-02e1a730bce0"],
+ CellID->316971077,ExpressionUUID->"9feef2af-02f6-4f31-be68-859812bf3bc4"],
 
 Cell[CellGroupData[{
 
@@ -624,24 +624,24 @@ Cell[BoxData[
   RowBox[{"TransmonSpectrum", "[", 
    RowBox[{"100.0", ",", " ", "4"}], "]"}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1940059632,ExpressionUUID->"5cfa7006-4a9d-46f9-98bd-039f28483d6b"],
+ CellID->1940059632,ExpressionUUID->"194e0976-f928-4cc8-8a91-31928bb118e1"],
 
 Cell[BoxData["27.245135537145146`"], "Output",
  CellLabel->"Out[1]= ",
- CellID->607069022,ExpressionUUID->"b50c1b3e-d61c-4d4b-a388-1813bf943f36"]
+ CellID->607069022,ExpressionUUID->"09481fe6-a98f-4708-8f48-3bf27192f2fc"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Gate offset charge", "ExampleSubsection",
- CellID->778033887,ExpressionUUID->"f44e2e60-890c-49c8-b164-bf79cddc4619"],
+ CellID->778033887,ExpressionUUID->"b21769c8-1212-4259-8503-44694f573494"],
 
 Cell["\<\
 A non-zero gate offset charge n_g slightly shifts the transition. At E_J/E_C \
 = 50 the charge dispersion is exponentially suppressed:\
 \>", "ExampleText",
- CellID->584888712,ExpressionUUID->"1d331235-980f-482e-bb33-bfe231261e0d"],
+ CellID->584888712,ExpressionUUID->"2a543c3f-713b-4b86-b3c4-c017a5a91a27"],
 
 Cell[CellGroupData[{
 
@@ -652,24 +652,24 @@ Cell[BoxData[
     RowBox[{"\"\<ChargeOffset\>\"", " ", "->", " ", "0.25"}]}], "]"}], 
   "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->122181400,ExpressionUUID->"22df9fdb-b5c6-41c6-8c05-64493ec9f263"],
+ CellID->122181400,ExpressionUUID->"734fef29-7230-4f9d-a1d7-3a650917e387"],
 
 Cell[BoxData["18.941899109088855`"], "Output",
  CellLabel->"Out[1]= ",
- CellID->697178203,ExpressionUUID->"df33010a-edb8-4c47-a31d-2750579ffe8b"]
+ CellID->697178203,ExpressionUUID->"6bfc0822-675d-4a6b-98ff-4e5c06fe3c3f"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Charge-basis truncation", "ExampleSubsection",
- CellID->2137773191,ExpressionUUID->"8e03c879-9aa5-4b7b-99e1-f9543499d9eb"],
+ CellID->2137773191,ExpressionUUID->"8bf6cffa-f96a-439e-b8b0-ee4a5a030812"],
 
 Cell["\<\
 Increase the charge-basis truncation to verify convergence. At E_J/E_C = 50 \
 the default n_max = 20 already saturates machine precision:\
 \>", "ExampleText",
- CellID->309654430,ExpressionUUID->"ccff95ac-083f-4f59-af46-45fb419aac73"],
+ CellID->309654430,ExpressionUUID->"6eaa9fba-e69d-4967-af24-613e5a988523"],
 
 Cell[CellGroupData[{
 
@@ -688,7 +688,7 @@ Cell[BoxData[
       "5", ",", " ", "10", ",", " ", "20", ",", " ", "\n", "   ", "30"}], 
       "}"}]}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->705999891,ExpressionUUID->"17473529-7f97-4ce4-9e25-f7f7eb8c3724"],
+ CellID->705999891,ExpressionUUID->"f68dcff5-2387-4183-83cf-036071ac7746"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -696,7 +696,7 @@ Cell[BoxData[
   "18.943657984972088`", ",", "18.941918924316973`", ",", 
    "18.941918924316973`", ",", "18.941918924316955`"}], "}"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1529790625,ExpressionUUID->"cf64b837-15b3-46fd-ad1d-11a4bc153414"]
+ CellID->1529790625,ExpressionUUID->"80520428-88a8-4228-8647-cefa1434b6ad"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -714,7 +714,7 @@ Cell["\<\
 Compare the exact transition frequency with the large-E_J/E_C asymptotic \
 approximation \[Omega]_01/E_C \[Tilde] \[Sqrt](8 E_J/E_C) - 1:\
 \>", "ExampleText",
- CellID->1835215168,ExpressionUUID->"aae5a85a-d89f-4172-b115-aff57d9e1b18"],
+ CellID->1835215168,ExpressionUUID->"a4a0f542-93e9-4e8d-94a6-ff5f9d6b1a71"],
 
 Cell[CellGroupData[{
 
@@ -734,7 +734,7 @@ Cell[BoxData[
       "5.0", ",", " ", "10.0", ",", " ", "20.0", ",", " ", "50.0", ",", " ", 
        "100.0"}], "}"}]}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->672101769,ExpressionUUID->"af5ac407-310a-48ce-97b1-1a5481886575"],
+ CellID->672101769,ExpressionUUID->"6b4174dc-aaf5-4465-bb51-057e7d2fff79"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -754,7 +754,7 @@ Cell[BoxData[
     RowBox[{"100.`", ",", "27.245135537145146`", ",", "27.284271247461902`"}],
      "}"}]}], "}"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1448509852,ExpressionUUID->"6a7658f1-50ee-4769-81c2-e9a59c48f17b"]
+ CellID->1448509852,ExpressionUUID->"73fbd9b0-753a-4664-ba77-f8a413d53c88"]
 }, Open  ]]
 }, Open  ]],
 
@@ -778,7 +778,7 @@ Cell["\<\
 Predict the qubit frequency from chip design parameters E_J and E_C (both in \
 Hz). With E_J = 15 GHz and E_C = 300 MHz the qubit lands near 5.7 GHz:\
 \>", "ExampleText",
- CellID->1266982074,ExpressionUUID->"1a39ebcc-96cd-4d4d-99d9-00db54a5d49e"],
+ CellID->1266982074,ExpressionUUID->"37a7ecd6-e4f6-43d9-9a56-ef4f8491a2e7"],
 
 Cell[CellGroupData[{
 
@@ -796,11 +796,11 @@ Cell[BoxData[
        RowBox[{"ej", "/", "ec"}], ",", " ", "3"}], "]"}], "]"}], "*", 
     "ec"}]}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->970884424,ExpressionUUID->"05abf9fd-6418-4af4-add9-5b00c90cb114"],
+ CellID->970884424,ExpressionUUID->"45ddbde9-c3c4-4452-b30b-96b15d75a60b"],
 
 Cell[BoxData["5.682575677295092`*^9"], "Output",
  CellLabel->"Out[1]= ",
- CellID->916113430,ExpressionUUID->"dc46b3f1-f2b2-432f-9c9b-60e0e49421cc"]
+ CellID->916113430,ExpressionUUID->"f79f2855-ecf3-41ca-b53b-fd3b1b9fb7ed"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -808,15 +808,15 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "a0f31fcf-6d30-44f1-9a8d-48d3384e97f3"],
+   "db418dca-0a7a-4891-97a2-78281245f973"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->362502813,ExpressionUUID->"ed121d3f-5868-465b-b9b1-8965d7d07539"],
+ CellID->362502813,ExpressionUUID->"d6c8841a-327b-4c6b-b720-61691adb23a3"],
 
 Cell["\<\
 Plot the qubit frequency versus E_J/E_C from the charge-qubit regime into the \
 transmon regime:\
 \>", "ExampleText",
- CellID->134641590,ExpressionUUID->"8b3ff62f-7484-43e9-b8fe-b69bb83009d9"],
+ CellID->134641590,ExpressionUUID->"1025e735-93b3-4f5f-831d-3ff65e2a7281"],
 
 Cell[CellGroupData[{
 
@@ -839,7 +839,7 @@ Cell[BoxData[
      RowBox[{"\"\<EJ/EC\>\"", ",", " ", "\"\<\[Omega]\\_01/EC\>\""}], 
      "}"}]}]}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1061662403,ExpressionUUID->"24cd7da2-9484-4f62-b22e-cb8a6caae0df"],
+ CellID->1061662403,ExpressionUUID->"54ac53f0-c687-454d-91df-31580e69deac"],
 
 Cell[BoxData[
  GraphicsBox[{{}, 
@@ -1087,7 +1087,7 @@ o3jbOtTUbejOOt5/qYvMKYdodGNQO896OZanHwW/SjXUK+DzRnMHW8iuCiw2
      Scaled[0.05]}},
   Ticks->{Automatic, Automatic}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->353515415,ExpressionUUID->"dc2165af-933c-4a90-b991-99f65b5cf567"]
+ CellID->353515415,ExpressionUUID->"32af8437-f418-4ff7-bfda-72dbd3936f55"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1105,7 +1105,7 @@ Cell["\<\
 TransmonFrequency reads the second eigenvalue of the spectrum (the first \
 eigenvalue is shifted to zero by construction):\
 \>", "ExampleText",
- CellID->438421512,ExpressionUUID->"9cef4ac8-22cb-4bd9-be41-907261c73112"],
+ CellID->438421512,ExpressionUUID->"bcf6dc13-1b5e-408f-a856-79454f48cca3"],
 
 Cell[CellGroupData[{
 
@@ -1114,7 +1114,7 @@ Cell[BoxData[
   RowBox[{"TransmonSpectrum", "[", 
    RowBox[{"50.0", ",", " ", "3"}], "]"}]}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->1222207036,ExpressionUUID->"29dc3280-1f01-4fd8-bae7-ea5dc4c35ac4"],
+ CellID->1222207036,ExpressionUUID->"3b92082b-c08d-415c-a0b9-6cd64660dbf3"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1325,7 +1325,7 @@ E2QPcV821L2zoe4PbIT4h3U/xH+GTyH+PQ71P489JDxwhRcA/TnJJw==
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1502557250,ExpressionUUID->"1852b828-a23c-4ad5-8d89-add2b1f6cec4"]
+ CellID->1502557250,ExpressionUUID->"53b8a6db-40df-4e96-87eb-0e38c9b9d869"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1333,15 +1333,15 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "3a4baf73-ec43-4a82-a4bf-b555e65fa29b"],
+   "95df6043-8dfe-4e58-8aea-5ecb126febc0"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->8122978,ExpressionUUID->"7f04070b-9b08-4af3-a1f1-8b50db9b08cd"],
+ CellID->8122978,ExpressionUUID->"5c79f829-ae29-4945-a091-5936c5db142f"],
 
 Cell["\<\
 The same value appears as the second entry of the eigenvalue list and via the \
 spec[\"Frequency\"] property:\
 \>", "ExampleText",
- CellID->395161749,ExpressionUUID->"e29df09e-afa8-4bf0-8fcd-5c723b403b7b"],
+ CellID->395161749,ExpressionUUID->"2b56e792-6f9c-4ba4-9ff3-06c55b9836c5"],
 
 Cell[CellGroupData[{
 
@@ -1354,7 +1354,7 @@ Cell[BoxData[
     RowBox[{"spec", "[", "\"\<Eigenvalues\>\"", "]"}], " ", "[", 
     RowBox[{"[", " ", "2", " ", "]"}], "]"}]}], "}"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->748746049,ExpressionUUID->"9764cf30-6659-413a-ada3-a8b6dbbccf12"],
+ CellID->748746049,ExpressionUUID->"8f7b3607-de92-48b6-a794-abee64f0a8f3"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -1362,7 +1362,7 @@ Cell[BoxData[
   "18.941918924316973`", ",", "18.941918924316973`", ",", 
    "18.941918924316973`"}], "}"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->1720093408,ExpressionUUID->"94842a43-fcae-4527-9c68-070b24154e50"]
+ CellID->1720093408,ExpressionUUID->"ce6fee84-c535-4b05-90a2-e01eb750bdc5"]
 }, Open  ]]
 }, Open  ]],
 
@@ -1371,15 +1371,15 @@ Cell[CellGroupData[{
 Cell[BoxData[
  InterpretationBox[Cell[
   "\t", "ExampleDelimiter",ExpressionUUID->
-   "41a57c48-1a49-4415-a1c3-cf4eab29f73f"],
+   "bba44a34-bab4-48b0-9bfa-bd1ae9adbf6d"],
   $Line = 0; Null]], "ExampleDelimiter",
- CellID->205194464,ExpressionUUID->"6dab656b-3c24-4745-9554-75ab1ac930a5"],
+ CellID->205194464,ExpressionUUID->"b5ebfdf4-1c35-4af9-9443-383564c767b4"],
 
 Cell["\<\
 The relative error of TransmonFrequencyApprox versus TransmonFrequency \
 shrinks as the transmon limit is approached:\
 \>", "ExampleText",
- CellID->663949297,ExpressionUUID->"d826d534-7612-4bfb-a5c4-1e21b297c55c"],
+ CellID->663949297,ExpressionUUID->"2d568921-cd9f-43bd-b08a-ced5c3ce674e"],
 
 Cell[CellGroupData[{
 
@@ -1409,7 +1409,7 @@ Cell[BoxData[
       "10.0", ",", " ", "50.0", ",", " ", "100.0", ",", " ", "500.0"}], 
       "}"}]}], "}"}]}], "]"}]], "Input",
  CellLabel->"In[1]:= ",
- CellID->2048690527,ExpressionUUID->"069f1552-ae94-4634-9a46-e1715d706587"],
+ CellID->2048690527,ExpressionUUID->"96173837-20e4-436c-813d-34e1e03473f6"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -1424,7 +1424,7 @@ Cell[BoxData[
     RowBox[{"500.`", ",", "0.00026527825927435777`"}], "}"}]}], 
   "}"}]], "Output",
  CellLabel->"Out[1]= ",
- CellID->857532458,ExpressionUUID->"c9764a13-2f00-4c5c-8700-574c8b1d1824"]
+ CellID->857532458,ExpressionUUID->"bbcb8fc2-232e-4335-b10e-5f7009bba298"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -1442,7 +1442,7 @@ Cell["\<\
 This symbol does not define any error messages; see the \"Details\" section \
 for usage caveats.\
 \>", "ExampleText",
- CellID->1872846089,ExpressionUUID->"f76d0f2e-f0ff-4258-b277-0454bad8e6f1"]
+ CellID->1872846089,ExpressionUUID->"f95d5281-52c6-4482-b26c-08bc5ec91988"]
 }, Open  ]],
 
 Cell[BoxData[
@@ -1511,7 +1511,7 @@ Cell["WolframQuantumComputation`TransmonLab`", "Categorization",
 Cell["WolframQuantumComputation/TransmonLab/ref/TransmonFrequency", \
 "Categorization",
  CellLabel->"URI",
- CellID->1141877058,ExpressionUUID->"c915f99c-1596-4c7a-a020-31b1fa5a9f1c"]
+ CellID->1141877058,ExpressionUUID->"5dbc82d3-4154-4f5a-a2de-9c82c24caff1"]
 }, Closed]],
 
 Cell["Keywords", "KeywordsSection",
@@ -1581,35 +1581,35 @@ Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 115, 1, 70, "ObjectName",ExpressionUUID->"8393d601-4014-44ba-afc9-60862df940ec",
  CellID->1224892054],
-Cell[694, 25, 736, 18, 70, "Usage",ExpressionUUID->"6d9f85a2-a74c-4ac8-bc29-4c7025c96bf9",
+Cell[694, 25, 736, 18, 70, "Usage",ExpressionUUID->"725797b5-1ace-4f8f-9e19-d52a728e6945",
  CellID->38413307],
-Cell[1433, 45, 392, 6, 70, "Notes",ExpressionUUID->"882c1e53-08ac-499e-8c3c-eee66699e36f",
+Cell[1433, 45, 392, 6, 70, "Notes",ExpressionUUID->"e875711a-00df-496c-9153-d9592922fe58",
  CellID->1798147401],
-Cell[1828, 53, 354, 6, 70, "Notes",ExpressionUUID->"25f37a57-d1c9-486f-a3c2-64f3360da2b3",
+Cell[1828, 53, 354, 6, 70, "Notes",ExpressionUUID->"586baf73-d501-45e6-b59a-57ba667a5bba",
  CellID->844681989],
-Cell[2185, 61, 221, 4, 70, "Notes",ExpressionUUID->"f168258a-1100-40cd-8615-2eb741503d61",
+Cell[2185, 61, 221, 4, 70, "Notes",ExpressionUUID->"6d59bccc-8dbf-441e-85d3-f754ecb64105",
  CellID->2073722686],
-Cell[2409, 67, 222, 4, 70, "Notes",ExpressionUUID->"a7fde3ef-a0b0-4a99-b6a4-09bee1a097c9",
+Cell[2409, 67, 222, 4, 70, "Notes",ExpressionUUID->"5901a57b-e9a2-4abc-8776-56ac6b9192b1",
  CellID->1370450921],
-Cell[2634, 73, 280, 5, 70, "Notes",ExpressionUUID->"3d988ccf-53ee-4642-820e-ad8684cb4f2d",
+Cell[2634, 73, 280, 5, 70, "Notes",ExpressionUUID->"542c6d7e-a4b3-4a14-abb9-315425eaa7a8",
  CellID->1728409084]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[2951, 83, 459, 13, 70, "SeeAlsoSection",ExpressionUUID->"6019c63b-8124-433f-bd7e-253812d6da0e",
  CellID->1559318232],
-Cell[3413, 98, 3220, 89, 70, "SeeAlso",ExpressionUUID->"6236f50d-95ef-47a8-b6e6-f62981af7381",
+Cell[3413, 98, 3220, 89, 70, "SeeAlso",ExpressionUUID->"a11d0fb7-2b89-4b0b-b7e7-b3881432c996",
  CellID->639866715]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[6670, 192, 435, 12, 70, "TechNotesSection",ExpressionUUID->"fc30b7bb-1c24-4df4-b93c-2a46876a3e74",
  CellID->792424486],
-Cell[7108, 206, 252, 5, 70, "Tutorials",ExpressionUUID->"861dbead-c56b-4c23-a73e-b0ce5b910380",
+Cell[7108, 206, 252, 5, 70, "Tutorials",ExpressionUUID->"a639b0b6-fd9c-46d5-9d91-53a8d115882f",
  CellID->125422419]
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[7397, 216, 116, 1, 70, "MoreAboutSection",ExpressionUUID->"090ecd4e-77ab-48e0-ba7a-1f9acccd0dd5",
  CellID->38303248],
-Cell[7516, 219, 326, 7, 70, "MoreAbout",ExpressionUUID->"1314c2af-7978-49a0-89f4-1fcccbef25b1",
+Cell[7516, 219, 326, 7, 70, "MoreAbout",ExpressionUUID->"ae930599-99e0-455d-b0aa-d6e8bbb277f9",
  CellID->993269025]
 }, Open  ]],
 Cell[7857, 229, 471, 13, 70, "RelatedLinksSection",ExpressionUUID->"c8e1cebd-677a-4282-8b17-38a138b1b0ea",
@@ -1623,35 +1623,35 @@ Cell[8887, 262, 198, 3, 70, "ExampleInitialization",ExpressionUUID->"7dcb178c-57
 Cell[CellGroupData[{
 Cell[9122, 270, 442, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"4d971e0b-a467-44b1-b908-78f8a7482a42",
  CellID->880084151],
-Cell[9567, 284, 173, 3, 70, "ExampleText",ExpressionUUID->"0b264a2e-b0cf-486a-9a5a-47f596cc4238",
+Cell[9567, 284, 173, 3, 70, "ExampleText",ExpressionUUID->"e5dfaa2e-aacf-41dd-a167-a0bb74e9304e",
  CellID->1440440268],
 Cell[CellGroupData[{
-Cell[9765, 291, 237, 5, 70, "Input",ExpressionUUID->"d7dadcf3-698a-495b-9f5a-07df2e2aaf37",
+Cell[9765, 291, 237, 5, 70, "Input",ExpressionUUID->"ca787ad4-e062-47f1-872c-58b874e00db3",
  CellID->1885745508],
-Cell[10005, 298, 10679, 218, 70, "Output",ExpressionUUID->"7bf33aa9-a174-4747-9bad-9dc8339fab7a",
+Cell[10005, 298, 10679, 218, 70, "Output",ExpressionUUID->"09b53cf0-339d-4d81-bc8e-0666438960ea",
  CellID->906972661]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[20721, 521, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"5072caea-1aed-4a28-abfd-10693f2a7ccd",
+Cell[20721, 521, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"7295d17f-3470-408e-98ca-b203f3cb46e4",
  CellID->1014704891],
-Cell[20967, 528, 176, 3, 70, "ExampleText",ExpressionUUID->"4e3c2b3e-8b9c-4ed2-8772-a107745c2d2c",
+Cell[20967, 528, 176, 3, 70, "ExampleText",ExpressionUUID->"b0e75cde-e7d4-4f29-9b74-fac7dc9bfa03",
  CellID->1643162295],
 Cell[CellGroupData[{
-Cell[21168, 535, 172, 3, 70, "Input",ExpressionUUID->"0c0ece81-ed1d-48a7-98bf-f5298df9ee49",
+Cell[21168, 535, 172, 3, 70, "Input",ExpressionUUID->"7ab60fff-dbeb-4956-bc55-48a13873af07",
  CellID->466287952],
-Cell[21343, 540, 146, 2, 70, "Output",ExpressionUUID->"7042768d-6f5f-43fc-bdc4-740251497f38",
+Cell[21343, 540, 146, 2, 70, "Output",ExpressionUUID->"b29a5842-1bc3-467c-8e64-2b2790570d38",
  CellID->1219130955]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[21538, 548, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"692b1ab9-facf-4872-877e-ba204654a8fa",
+Cell[21538, 548, 243, 5, 70, "ExampleDelimiter",ExpressionUUID->"50c9758a-0dca-47d8-be67-d26240fd16e6",
  CellID->1231767977],
-Cell[21784, 555, 364, 10, 70, "ExampleText",ExpressionUUID->"9d55f7b6-f498-4ea5-99c2-f512d551cadf",
+Cell[21784, 555, 364, 10, 70, "ExampleText",ExpressionUUID->"510399ea-4517-47a2-8cd8-3f774dd99359",
  CellID->1022834448],
 Cell[CellGroupData[{
-Cell[22173, 569, 201, 4, 70, "Input",ExpressionUUID->"9ce695c3-1330-4f17-bcbd-47e8a04c9dcf",
+Cell[22173, 569, 201, 4, 70, "Input",ExpressionUUID->"007930df-3f1e-46cf-854d-23906b867e67",
  CellID->2079083723],
-Cell[22377, 575, 148, 2, 70, "Output",ExpressionUUID->"e6e204d4-8002-4481-9497-eb1749a5346b",
+Cell[22377, 575, 148, 2, 70, "Output",ExpressionUUID->"a21b726c-414a-401d-b48a-5b224cfe8b7b",
  CellID->1647647956]
 }, Open  ]]
 }, Open  ]]
@@ -1664,38 +1664,38 @@ Cell[CellGroupData[{
 Cell[23098, 601, 242, 5, 70, "ExampleSection",ExpressionUUID->"6d08f999-4c69-4709-9b28-82906be6ee75",
  CellID->1293636265],
 Cell[CellGroupData[{
-Cell[23365, 610, 120, 1, 70, "ExampleSubsection",ExpressionUUID->"4cd88b2a-2b1a-40c1-9daf-b6ed68dfbdb4",
+Cell[23365, 610, 120, 1, 70, "ExampleSubsection",ExpressionUUID->"95df8b8c-b6d4-40e5-92b9-2ac4344a38e6",
  CellID->236636333],
-Cell[23488, 613, 198, 4, 70, "ExampleText",ExpressionUUID->"9a8cbd41-2ab3-4de6-858b-02e1a730bce0",
+Cell[23488, 613, 198, 4, 70, "ExampleText",ExpressionUUID->"9feef2af-02f6-4f31-be68-859812bf3bc4",
  CellID->316971077],
 Cell[CellGroupData[{
-Cell[23711, 621, 246, 5, 70, "Input",ExpressionUUID->"5cfa7006-4a9d-46f9-98bd-039f28483d6b",
+Cell[23711, 621, 246, 5, 70, "Input",ExpressionUUID->"194e0976-f928-4cc8-8a91-31928bb118e1",
  CellID->1940059632],
-Cell[23960, 628, 145, 2, 70, "Output",ExpressionUUID->"b50c1b3e-d61c-4d4b-a388-1813bf943f36",
+Cell[23960, 628, 145, 2, 70, "Output",ExpressionUUID->"09481fe6-a98f-4708-8f48-3bf27192f2fc",
  CellID->607069022]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[24154, 636, 122, 1, 70, "ExampleSubsection",ExpressionUUID->"f44e2e60-890c-49c8-b164-bf79cddc4619",
+Cell[24154, 636, 122, 1, 70, "ExampleSubsection",ExpressionUUID->"b21769c8-1212-4259-8503-44694f573494",
  CellID->778033887],
-Cell[24279, 639, 240, 4, 70, "ExampleText",ExpressionUUID->"1d331235-980f-482e-bb33-bfe231261e0d",
+Cell[24279, 639, 240, 4, 70, "ExampleText",ExpressionUUID->"2a543c3f-713b-4b86-b3c4-c017a5a91a27",
  CellID->584888712],
 Cell[CellGroupData[{
-Cell[24544, 647, 320, 7, 70, "Input",ExpressionUUID->"22df9fdb-b5c6-41c6-8c05-64493ec9f263",
+Cell[24544, 647, 320, 7, 70, "Input",ExpressionUUID->"734fef29-7230-4f9d-a1d7-3a650917e387",
  CellID->122181400],
-Cell[24867, 656, 145, 2, 70, "Output",ExpressionUUID->"df33010a-edb8-4c47-a31d-2750579ffe8b",
+Cell[24867, 656, 145, 2, 70, "Output",ExpressionUUID->"6bfc0822-675d-4a6b-98ff-4e5c06fe3c3f",
  CellID->697178203]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[25061, 664, 128, 1, 70, "ExampleSubsection",ExpressionUUID->"8e03c879-9aa5-4b7b-99e1-f9543499d9eb",
+Cell[25061, 664, 128, 1, 70, "ExampleSubsection",ExpressionUUID->"8bf6cffa-f96a-439e-b8b0-ee4a5a030812",
  CellID->2137773191],
-Cell[25192, 667, 243, 4, 70, "ExampleText",ExpressionUUID->"ccff95ac-083f-4f59-af46-45fb419aac73",
+Cell[25192, 667, 243, 4, 70, "ExampleText",ExpressionUUID->"6eaa9fba-e69d-4967-af24-613e5a988523",
  CellID->309654430],
 Cell[CellGroupData[{
-Cell[25460, 675, 572, 15, 70, "Input",ExpressionUUID->"17473529-7f97-4ce4-9e25-f7f7eb8c3724",
+Cell[25460, 675, 572, 15, 70, "Input",ExpressionUUID->"f68dcff5-2387-4183-83cf-036071ac7746",
  CellID->705999891],
-Cell[26035, 692, 272, 6, 70, "Output",ExpressionUUID->"cf64b837-15b3-46fd-ad1d-11a4bc153414",
+Cell[26035, 692, 272, 6, 70, "Output",ExpressionUUID->"80520428-88a8-4228-8647-cefa1434b6ad",
  CellID->1529790625]
 }, Open  ]]
 }, Open  ]]
@@ -1703,12 +1703,12 @@ Cell[26035, 692, 272, 6, 70, "Output",ExpressionUUID->"cf64b837-15b3-46fd-ad1d-1
 Cell[CellGroupData[{
 Cell[26368, 705, 265, 5, 70, "ExampleSection",ExpressionUUID->"85bb6475-fccb-4f83-9c4c-95411a492aa7",
  CellID->1020263627],
-Cell[26636, 712, 244, 4, 70, "ExampleText",ExpressionUUID->"aae5a85a-d89f-4172-b115-aff57d9e1b18",
+Cell[26636, 712, 244, 4, 70, "ExampleText",ExpressionUUID->"a4a0f542-93e9-4e8d-94a6-ff5f9d6b1a71",
  CellID->1835215168],
 Cell[CellGroupData[{
-Cell[26905, 720, 637, 16, 70, "Input",ExpressionUUID->"af5ac407-310a-48ce-97b1-1a5481886575",
+Cell[26905, 720, 637, 16, 70, "Input",ExpressionUUID->"6b4174dc-aaf5-4465-bb51-057e7d2fff79",
  CellID->672101769],
-Cell[27545, 738, 695, 18, 70, "Output",ExpressionUUID->"6a7658f1-50ee-4769-81c2-e9a59c48f17b",
+Cell[27545, 738, 695, 18, 70, "Output",ExpressionUUID->"73fbd9b0-753a-4664-ba77-f8a413d53c88",
  CellID->1448509852]
 }, Open  ]]
 }, Open  ]],
@@ -1717,23 +1717,23 @@ Cell[28267, 760, 244, 5, 70, "ExampleSection",ExpressionUUID->"3276b1d7-cf51-4f3
 Cell[CellGroupData[{
 Cell[28536, 769, 248, 5, 70, "ExampleSection",ExpressionUUID->"1cd6234d-1e3c-431d-9989-71f3025eee95",
  CellID->258228157],
-Cell[28787, 776, 256, 4, 70, "ExampleText",ExpressionUUID->"1a39ebcc-96cd-4d4d-99d9-00db54a5d49e",
+Cell[28787, 776, 256, 4, 70, "ExampleText",ExpressionUUID->"37a7ecd6-e4f6-43d9-9a56-ef4f8491a2e7",
  CellID->1266982074],
 Cell[CellGroupData[{
-Cell[29068, 784, 516, 14, 70, "Input",ExpressionUUID->"05abf9fd-6418-4af4-add9-5b00c90cb114",
+Cell[29068, 784, 516, 14, 70, "Input",ExpressionUUID->"45ddbde9-c3c4-4452-b30b-96b15d75a60b",
  CellID->970884424],
-Cell[29587, 800, 147, 2, 70, "Output",ExpressionUUID->"dc46b3f1-f2b2-432f-9c9b-60e0e49421cc",
+Cell[29587, 800, 147, 2, 70, "Output",ExpressionUUID->"f79f2855-ecf3-41ca-b53b-fd3b1b9fb7ed",
  CellID->916113430]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[29771, 807, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"ed121d3f-5868-465b-b9b1-8965d7d07539",
+Cell[29771, 807, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"d6c8841a-327b-4c6b-b720-61691adb23a3",
  CellID->362502813],
-Cell[30016, 814, 202, 4, 70, "ExampleText",ExpressionUUID->"8b3ff62f-7484-43e9-b8fe-b69bb83009d9",
+Cell[30016, 814, 202, 4, 70, "ExampleText",ExpressionUUID->"1025e735-93b3-4f5f-831d-3ff65e2a7281",
  CellID->134641590],
 Cell[CellGroupData[{
-Cell[30243, 822, 718, 19, 70, "Input",ExpressionUUID->"24cd7da2-9484-4f62-b22e-cb8a6caae0df",
+Cell[30243, 822, 718, 19, 70, "Input",ExpressionUUID->"54ac53f0-c687-454d-91df-31580e69deac",
  CellID->1061662403],
-Cell[30964, 843, 10473, 246, 70, "Output",ExpressionUUID->"dc2165af-933c-4a90-b991-99f65b5cf567",
+Cell[30964, 843, 10473, 246, 70, "Output",ExpressionUUID->"32af8437-f418-4ff7-bfda-72dbd3936f55",
  CellID->353515415]
 }, Open  ]]
 }, Open  ]]
@@ -1741,35 +1741,35 @@ Cell[30964, 843, 10473, 246, 70, "Output",ExpressionUUID->"dc2165af-933c-4a90-b9
 Cell[CellGroupData[{
 Cell[41498, 1096, 259, 5, 70, "ExampleSection",ExpressionUUID->"0e0d5f37-f3c9-4474-a22b-9f10dcc8b438",
  CellID->2123667759],
-Cell[41760, 1103, 228, 4, 70, "ExampleText",ExpressionUUID->"9cef4ac8-22cb-4bd9-be41-907261c73112",
+Cell[41760, 1103, 228, 4, 70, "ExampleText",ExpressionUUID->"bcf6dc13-1b5e-408f-a856-79454f48cca3",
  CellID->438421512],
 Cell[CellGroupData[{
-Cell[42013, 1111, 239, 5, 70, "Input",ExpressionUUID->"29dc3280-1f01-4fd8-bae7-ea5dc4c35ac4",
+Cell[42013, 1111, 239, 5, 70, "Input",ExpressionUUID->"3b92082b-c08d-415c-a0b9-6cd64660dbf3",
  CellID->1222207036],
-Cell[42255, 1118, 10171, 209, 70, "Output",ExpressionUUID->"1852b828-a23c-4ad5-8d89-add2b1f6cec4",
+Cell[42255, 1118, 10171, 209, 70, "Output",ExpressionUUID->"53b8a6db-40df-4e96-87eb-0e38c9b9d869",
  CellID->1502557250]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[52463, 1332, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"7f04070b-9b08-4af3-a1f1-8b50db9b08cd",
+Cell[52463, 1332, 240, 5, 70, "ExampleDelimiter",ExpressionUUID->"5c79f829-ae29-4945-a091-5936c5db142f",
  CellID->8122978],
-Cell[52706, 1339, 215, 4, 70, "ExampleText",ExpressionUUID->"e29df09e-afa8-4bf0-8fcd-5c723b403b7b",
+Cell[52706, 1339, 215, 4, 70, "ExampleText",ExpressionUUID->"2b56e792-6f9c-4ba4-9ff3-06c55b9836c5",
  CellID->395161749],
 Cell[CellGroupData[{
-Cell[52946, 1347, 418, 9, 70, "Input",ExpressionUUID->"9764cf30-6659-413a-ada3-a8b6dbbccf12",
+Cell[52946, 1347, 418, 9, 70, "Input",ExpressionUUID->"8f7b3607-de92-48b6-a794-abee64f0a8f3",
  CellID->748746049],
-Cell[53367, 1358, 244, 6, 70, "Output",ExpressionUUID->"94842a43-fcae-4527-9c68-070b24154e50",
+Cell[53367, 1358, 244, 6, 70, "Output",ExpressionUUID->"ce6fee84-c535-4b05-90a2-e01eb750bdc5",
  CellID->1720093408]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[53660, 1370, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"6dab656b-3c24-4745-9554-75ab1ac930a5",
+Cell[53660, 1370, 242, 5, 70, "ExampleDelimiter",ExpressionUUID->"b5ebfdf4-1c35-4af9-9443-383564c767b4",
  CellID->205194464],
-Cell[53905, 1377, 223, 4, 70, "ExampleText",ExpressionUUID->"d826d534-7612-4bfb-a5c4-1e21b297c55c",
+Cell[53905, 1377, 223, 4, 70, "ExampleText",ExpressionUUID->"2d568921-cd9f-43bd-b08a-ced5c3ce674e",
  CellID->663949297],
 Cell[CellGroupData[{
-Cell[54153, 1385, 969, 26, 70, "Input",ExpressionUUID->"069f1552-ae94-4634-9a46-e1715d706587",
+Cell[54153, 1385, 969, 26, 70, "Input",ExpressionUUID->"96173837-20e4-436c-813d-34e1e03473f6",
  CellID->2048690527],
-Cell[55125, 1413, 489, 13, 70, "Output",ExpressionUUID->"c9764a13-2f00-4c5c-8700-574c8b1d1824",
+Cell[55125, 1413, 489, 13, 70, "Output",ExpressionUUID->"bbcb8fc2-232e-4335-b10e-5f7009bba298",
  CellID->857532458]
 }, Open  ]]
 }, Open  ]]
@@ -1777,7 +1777,7 @@ Cell[55125, 1413, 489, 13, 70, "Output",ExpressionUUID->"c9764a13-2f00-4c5c-8700
 Cell[CellGroupData[{
 Cell[55675, 1433, 252, 5, 70, "ExampleSection",ExpressionUUID->"9397dd0b-9de4-443a-9371-be2b75148f2f",
  CellID->1305812373],
-Cell[55930, 1440, 203, 4, 70, "ExampleText",ExpressionUUID->"f76d0f2e-f0ff-4258-b277-0454bad8e6f1",
+Cell[55930, 1440, 203, 4, 70, "ExampleText",ExpressionUUID->"f95d5281-52c6-4482-b26c-08bc5ec91988",
  CellID->1872846089]
 }, Open  ]],
 Cell[56148, 1447, 257, 5, 70, "ExampleSection",ExpressionUUID->"c5507407-1b71-491f-84b6-3f5747264ef7",
@@ -1799,7 +1799,7 @@ Cell[57933, 1502, 165, 2, 70, "Categorization",ExpressionUUID->"e9337bb6-80d8-44
  CellID->605800465],
 Cell[58101, 1506, 162, 2, 70, "Categorization",ExpressionUUID->"a09e9c4d-8ab9-4ae7-b585-c517016e8191",
  CellID->468444828],
-Cell[58266, 1510, 182, 3, 70, "Categorization",ExpressionUUID->"c915f99c-1596-4c7a-a020-31b1fa5a9f1c",
+Cell[58266, 1510, 182, 3, 70, "Categorization",ExpressionUUID->"5dbc82d3-4154-4f5a-a2de-9c82c24caff1",
  CellID->1141877058]
 }, Closed]],
 Cell[58463, 1516, 110, 1, 70, "KeywordsSection",ExpressionUUID->"ef06640c-42c9-4c00-9a6c-9b632e3752b6",
